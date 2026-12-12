@@ -10,6 +10,17 @@
     }).format(today);
   }
 
+  document.querySelectorAll('[data-spirit-scroll]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      const target = document.getElementById(link.dataset.spiritScroll);
+      if (!target) return;
+      event.preventDefault();
+      if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+      target.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      target.focus({ preventScroll: true });
+    });
+  });
+
   let loaded = false;
   async function loadPanchang() {
     if (loaded) return;

@@ -4,6 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>JyotishLab | Vedic Astrology</title>
+    <link rel="canonical" href="https://jyotishlab.in/">
     <script>
       try {
         const savedTheme = localStorage.getItem('jyotishlab_theme');
@@ -19,7 +20,8 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-    <link rel="stylesheet" href="/styles.css?v=consult-7">
+    <link rel="stylesheet" href="/styles.css?v=consult-45">
+    <link rel="stylesheet" href="/gems.css?v=2">
   </head>
   <body>
     <header class="site-header">
@@ -83,12 +85,41 @@
                 <li><a class="dropdown-item" href="#panchang">Daily Panchang</a></li>
               </ul>
             </li>
+            <li class="nav-item dropdown">
+              <button id="lifeAspectsMenuToggle" class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="lifeAspectsMenu"><i class="bi bi-compass nav-link-icon" aria-hidden="true"></i><span class="nav-label">Life Aspects<i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i></span></button>
+              <ul id="lifeAspectsMenu" class="dropdown-menu dropdown-menu-dark" aria-labelledby="lifeAspectsMenuToggle">
+                <li><a class="dropdown-item" href="#lifeCareer">Career</a></li>
+                <li><a class="dropdown-item" href="#lifeMarriage">Marriage</a></li>
+                <li><a class="dropdown-item" href="#lifeHealth">Health</a></li>
+                <li><a class="dropdown-item" href="#lifeEducation">Education</a></li>
+                <li><a class="dropdown-item" href="#lifeFamily">Family</a></li>
+                <li><a class="dropdown-item" href="#lifeLove">Love and Romance</a></li>
+                <li><a class="dropdown-item" href="#lifeGainsIncome">Gains and Income</a></li>
+              </ul>
+            </li>
+            <li class="nav-item dropdown">
+              <button id="healingMenuToggle" class="nav-link dropdown-toggle" type="button" aria-expanded="false" aria-controls="healingMenu"><i class="bi bi-heart-pulse nav-link-icon" aria-hidden="true"></i><span class="nav-label">Healing<i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i></span></button>
+              <ul id="healingMenu" class="dropdown-menu dropdown-menu-dark" aria-labelledby="healingMenuToggle">
+                <li><a class="dropdown-item" href="#healingMantra">Mantra Healing</a></li>
+                <li><a class="dropdown-item" href="#healingYantra">Yantra Healing</a></li>
+                <li><a class="dropdown-item" href="#healingHoma">Homa / Yajna Healing</a></li>
+                <li><a class="dropdown-item" href="#healingCrystal">Crystal Therapy</a></li>
+                <li><a class="dropdown-item" href="#healingColour">Colour Therapy</a></li>
+                <li><a class="dropdown-item" href="#healingSound">Sound Therapy</a></li>
+                <li><a class="dropdown-item" href="#healingRudraksha">Rudraksha Therapy</a></li>
+                <li><a class="dropdown-item" href="#healingAroma">Aroma Therapy</a></li>
+                <li><a class="dropdown-item" href="#healingGemstone">Gemstone Therapy</a></li>
+                <li><a class="dropdown-item" href="#healingDana">Dana (Charity)</a></li>
+                <li><a class="dropdown-item" href="#healingVrata">Vrata / Fasting</a></li>
+                <li><a class="dropdown-item" href="#healingTirtha">Tirtha / Pilgrimage</a></li>
+                <li><a class="dropdown-item" href="#healingSeva">Seva (Service)</a></li>
+              </ul>
+            </li>
             <li class="nav-item" data-nav-overflow-priority="primary"><a class="nav-link" href="#vastu"><i class="bi bi-compass nav-link-icon" aria-hidden="true"></i><span>Vastu</span></a></li>
             <li class="nav-item"><a class="nav-link" href="#numerology"><i class="bi bi-grid-3x3-gap nav-link-icon" aria-hidden="true"></i><span>Numerology</span></a></li>
             <li class="nav-item"><a class="nav-link" href="#palmistry"><i class="bi bi-hand-index-thumb nav-link-icon" aria-hidden="true"></i><span>Palmistry</span></a></li>
-            <li class="nav-item" data-nav-overflow-priority="primary"><a class="nav-link" href="#festivals"><i class="bi bi-flower1 nav-link-icon" aria-hidden="true"></i><span>Festivals</span></a></li>
             <li class="nav-item" data-nav-overflow-priority="primary"><a class="nav-link" href="#spirituality"><i class="bi bi-flower3 nav-link-icon" aria-hidden="true"></i><span>Spirituality</span></a></li>
-            <li class="nav-item dropdown">
+                        <li class="nav-item dropdown">
               <button id="learnMenuToggle" class="nav-link dropdown-toggle" type="button" aria-expanded="false"><i class="bi bi-book nav-link-icon" aria-hidden="true"></i><span class="nav-label">Learn<i class="bi bi-chevron-down nav-chevron" aria-hidden="true"></i></span></button>
               <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="learnMenuToggle">
                 <li><a class="dropdown-item" href="#zodiacGuide">Zodiac Guide</a></li>
@@ -101,6 +132,8 @@
                 <li><a class="dropdown-item" href="#yogaExplorer">Yoga Explorer</a></li>
                 <li><a class="dropdown-item" href="#interactiveChart">Interactive Board</a></li>
                 <li><a class="dropdown-item" href="#bhimshottariCycle">120-Year Bhimshottari Cycle</a></li>
+                <li><a class="dropdown-item" href="#humanLifeStages">Human Life Stages</a></li>
+                <li><a class="dropdown-item" href="#gemsCrystals">Gems &amp; Crystals</a></li>
               </ul>
             </li>
             <li class="nav-item"><a class="nav-link" href="#consult"><i class="bi bi-people nav-link-icon" aria-hidden="true"></i><span>Consultation</span></a></li>
@@ -129,18 +162,86 @@
     </nav>
     </header>
 
-    <header id="home" class="hero text-center text-white py-5 main-section">
-      <div class="container hero-inner">
-        <div class="hero-badge">Ancient Wisdom <span>•</span> Precise Calculations <span>•</span> Deeper Insights</div>
-        <h1 class="display-5 hero-title">JyotishLab</h1>
-        <p class="lead">Vedic Astrology for a Deeper Understanding of Life</p>
-        <p class="hero-description">Explore your birth chart, planetary periods, yogas, and life timing through traditional Jyotisha knowledge and thoughtful astrological analysis.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#chart">Create Your Chart <span aria-hidden="true">→</span></a>
-          <a class="btn btn-outline-primary" href="#panchang">Explore Daily Panchang</a>
+    <section id="home" class="home-page main-section">
+      <header class="hero home-hero">
+        <img class="home-hero-image" src="/images/homepage-hero.png" alt="JyotishLab — Vedic Astrology for a Deeper Understanding of Life. Explore your birth chart, planetary periods, yogas, remedies and life guidance through traditional Jyotisha knowledge and thoughtful astrological analysis, over a sunset mountain landscape." />
+        <h1 class="visually-hidden">JyotishLab — Vedic Astrology for a Deeper Understanding of Life</h1>
+        <div class="container hero-inner">
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#chart">Create Your Chart <span aria-hidden="true">→</span></a>
+            <a class="btn btn-outline-primary" href="#panchang">Explore Daily Panchang</a>
+            <a class="home-intro-link" href="#zodiacGuide"><span aria-hidden="true">▶</span> Discover Jyotisha</a>
+          </div>
         </div>
+      </header>
+      <div class="home-dashboard">
+        <nav class="home-shortcuts" aria-label="Popular astrology tools">
+          <a href="#chart"><i class="bi bi-grid-3x3" aria-hidden="true"></i><span>Birth Chart</span></a>
+          <a href="#bhimshottariCycle"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Dasha &amp; Planet<br>Periods</span></a>
+          <a href="#chart"><i class="bi bi-arrow-repeat" aria-hidden="true"></i><span>Transits<br>(Gochar)</span></a>
+          <a href="#marriageCompatibility"><i class="bi bi-heart" aria-hidden="true"></i><span>Compatibility</span></a>
+          <a href="#panchang"><i class="bi bi-calendar3" aria-hidden="true"></i><span>Muhurta<br>(Auspicious Time)</span></a>
+          <a href="#healingMantra"><i class="bi bi-stars" aria-hidden="true"></i><span>Remedies<br>(Upaya)</span></a>
+          <a href="#vastu"><i class="bi bi-house" aria-hidden="true"></i><span>Vastu<br>Analysis</span></a>
+          <a href="#numerology"><i class="bi bi-calculator" aria-hidden="true"></i><span>Numerology</span></a>
+          <a href="#palmistry"><i class="bi bi-hand-index" aria-hidden="true"></i><span>Palmistry</span></a>
+          <a class="home-shortcut-all" href="#interactiveChart"><i class="bi bi-grid" aria-hidden="true"></i><span>All Tools <b aria-hidden="true">→</b></span></a>
+        </nav>
+
+        <section class="home-section home-reports" aria-labelledby="homeReportsTitle">
+          <div class="home-section-heading">
+            <div><h2 id="homeReportsTitle">Popular Astrology Reports</h2><p>In-depth, personalized reports based on classical Vedic principles</p></div>
+            <a href="#zodiacGuide">View All Reports <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="home-report-grid">
+            <a class="home-report-card report-birth" href="#chart"><span class="home-report-art" aria-hidden="true"></span><span class="home-report-copy"><i class="bi bi-clock-history" aria-hidden="true"></i><span><strong>Detailed Birth Report</strong><small>Complete life analysis</small></span></span></a>
+            <a class="home-report-card report-career" href="#lifeCareer"><span class="home-report-art" aria-hidden="true"></span><span class="home-report-copy"><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span><strong>Career Report</strong><small>Profession, growth &amp; success</small></span></span></a>
+            <a class="home-report-card report-marriage" href="#marriageCompatibility"><span class="home-report-art" aria-hidden="true"></span><span class="home-report-copy"><i class="bi bi-people" aria-hidden="true"></i><span><strong>Marriage Report</strong><small>Compatibility &amp; timing</small></span></span></a>
+            <a class="home-report-card report-health" href="#lifeHealth"><span class="home-report-art" aria-hidden="true"></span><span class="home-report-copy"><i class="bi bi-heart-pulse" aria-hidden="true"></i><span><strong>Health Report</strong><small>Astrological health factors</small></span></span></a>
+            <a class="home-report-card report-wealth" href="#lifeGainsIncome"><span class="home-report-art" aria-hidden="true"></span><span class="home-report-copy"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span><strong>Wealth Report</strong><small>Finance, assets &amp; prosperity</small></span></span></a>
+            <a class="home-report-card report-life" href="#numerology"><span class="home-report-art" aria-hidden="true"></span><span class="home-report-copy"><i class="bi bi-compass" aria-hidden="true"></i><span><strong>Life Path Report</strong><small>Purpose, strengths &amp; key periods</small></span></span></a>
+          </div>
+        </section>
+
+        <div class="home-insight-grid">
+          <section class="home-insight-card" aria-labelledby="homePanchangTitle">
+            <div class="home-insight-heading"><i class="bi bi-calendar3" aria-hidden="true"></i><div><h2 id="homePanchangTitle">Today's Panchang</h2><p>Daily calendar and auspicious timings</p></div><a href="#panchang" aria-label="View today's Panchang">View Details <span aria-hidden="true">→</span></a></div>
+            <div class="home-panchang-preview"><span><small>Tithi</small><strong>Calculate for your location</strong></span><span><small>Nakshatra</small><strong>Daily lunar mansion</strong></span><span><small>Yoga</small><strong>View today's yoga</strong></span><span><small>Karana</small><strong>Local Panchang</strong></span><span><small>Sunrise &amp; Sunset</small><strong>Location-based times</strong></span></div>
+          </section>
+          <section class="home-insight-card" aria-labelledby="homeTransitTitle">
+            <div class="home-insight-heading"><i class="bi bi-globe-asia-australia" aria-hidden="true"></i><div><h2 id="homeTransitTitle">Current Transits</h2><p>Explore planetary movements and their astrological context</p></div><a href="#chart" aria-label="Explore current transits">View Transits <span aria-hidden="true">→</span></a></div>
+            <div class="home-transit-preview"><a href="#planetGuide"><b>♄</b><span><strong>Saturn</strong><small>Planet guide</small></span></a><a href="#planetGuide"><b>♃</b><span><strong>Jupiter</strong><small>Planet guide</small></span></a><a href="#planetGuide"><b>♂</b><span><strong>Mars</strong><small>Planet guide</small></span></a><a href="#planetGuide"><b>☿</b><span><strong>Mercury</strong><small>Planet guide</small></span></a><a href="#planetGuide"><b>♀</b><span><strong>Venus</strong><small>Planet guide</small></span></a></div>
+          </section>
+        </div>
+
+        <section class="home-section home-life-areas" aria-labelledby="homeLifeAreasTitle">
+          <div class="home-section-heading">
+            <div><h2 id="homeLifeAreasTitle">Explore by Life Area</h2><p>Astrological insights for important areas of your life</p></div>
+            <a href="#lifeCareer">View All <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="home-life-grid">
+            <a href="#lifeCareer"><i class="bi bi-briefcase" aria-hidden="true"></i><span>Career</span></a>
+            <a href="#lifeMarriage"><i class="bi bi-heart" aria-hidden="true"></i><span>Marriage</span></a>
+            <a href="#lifeGainsIncome"><i class="bi bi-cash-coin" aria-hidden="true"></i><span>Finance</span></a>
+            <a href="#lifeHealth"><i class="bi bi-heart-pulse" aria-hidden="true"></i><span>Health</span></a>
+            <a href="#lifeEducation"><i class="bi bi-mortarboard" aria-hidden="true"></i><span>Education</span></a>
+            <a href="#lifeFamily"><i class="bi bi-people" aria-hidden="true"></i><span>Family</span></a>
+            <a href="#spirituality"><i class="bi bi-flower1" aria-hidden="true"></i><span>Spirituality</span></a>
+            <a href="#healingTirtha"><i class="bi bi-airplane" aria-hidden="true"></i><span>Travel</span></a>
+            <a href="#vastu"><i class="bi bi-house-heart" aria-hidden="true"></i><span>Property</span></a>
+            <a href="#lifeCareer"><i class="bi bi-bank" aria-hidden="true"></i><span>Legal</span></a>
+            <a href="#lifeFamily"><i class="bi bi-emoji-smile" aria-hidden="true"></i><span>Children</span></a>
+            <a href="#lifeLove"><i class="bi bi-three-dots" aria-hidden="true"></i><span>More</span></a>
+          </div>
+        </section>
+
+        <section class="home-promo-grid" aria-label="Explore JyotishLab">
+          <a class="home-promo-card promo-learning" href="#zodiacGuide"><span><strong>Learn Astrology</strong><small>Articles, tutorials, and classical texts</small><b>Start Learning <i class="bi bi-arrow-right" aria-hidden="true"></i></b></span></a>
+          <a class="home-promo-card promo-remedies" href="#healingMantra"><span><strong>Astrological Remedies</strong><small>Mantras, gemstones, yantras &amp; more</small><b>Explore Remedies <i class="bi bi-arrow-right" aria-hidden="true"></i></b></span></a>
+          <a class="home-promo-card promo-consult" href="#consult"><span><strong>Consult an Astrologer</strong><small>Get personalized guidance from experienced astrologers</small><b>Book Consultation <i class="bi bi-arrow-right" aria-hidden="true"></i></b></span></a>
+        </section>
       </div>
-    </header>
+    </section>
 
     <main class="container my-5">
       <section id="chart" class="mb-5 main-section">
@@ -525,6 +626,13 @@
               <div id="navataraChakraArtwork" class="navatara-chakra-image" role="img" aria-label="Navatara Chakra with nine Tara segments, 27 Nakshatras, and planetary rulers"></div>
             </div>
           </details>
+
+          <details id="chartYogas" class="chart-output-panel mt-4 d-none">
+            <summary class="chart-output-toggle"><span class="chart-output-title">Yogas Present in the Chart</span></summary>
+            <div class="chart-output-content">
+              <div id="chartYogasContent" aria-live="polite"><p class="yoga-note">Prepare a chart to see the yogas formed by the planetary positions.</p></div>
+            </div>
+          </details>
         </div>
       </section>
 
@@ -766,7 +874,7 @@
           </section>
           <div id="askChatCompletion" class="ask-chat-completion d-none" role="status" aria-live="polite">
             <p>Your Vedic birth chart is ready.</p>
-            <a class="btn btn-primary" href="/jyotishlab.in/home">View My Chart</a>
+            <a class="btn btn-primary" href="/#home">View My Chart</a>
           </div>
         </div>
         </aside>
@@ -1004,6 +1112,56 @@
         </div>
       </section>
 
+      <section id="temples" class="main-section temple-page d-none" aria-labelledby="templePageTitle">
+        <div class="temple-shell">
+          <nav class="spirit-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">›</span><a href="#spirituality">Spirituality</a><span aria-hidden="true">›</span><span aria-current="page">Temples &amp; Pilgrimage</span></nav>
+          <header class="temple-hero">
+            <div class="temple-hero-copy">
+              <h1 id="templePageTitle">Temples &amp; Pilgrimage</h1>
+              <p class="temple-hero-sub">Sacred Destinations of the Divine</p>
+              <p>Explore renowned temples, powerful pilgrimage sites and sacred abodes across Bharat. Discover the presiding deity, spiritual significance, history and astrological relevance.</p>
+            </div>
+            <div class="temple-hero-art" aria-hidden="true"><span class="temple-hero-sun"></span><i class="bi bi-bank2"></i><span class="temple-hero-ridge"></span></div>
+          </header>
+
+          <form class="temple-finder" role="search" aria-label="Find a temple" onsubmit="return false">
+            <h2><i class="bi bi-search" aria-hidden="true"></i> Find a Temple</h2>
+            <input id="templeSearch" class="temple-field temple-field-search" type="search" placeholder="Search temple by name (e.g., Kashi Vishwanath, Tirupati)" aria-label="Search temple by name">
+            <select id="templeCountry" class="temple-field" aria-label="Country"></select>
+            <select id="templeState" class="temple-field" aria-label="State or province"></select>
+            <select id="templeCity" class="temple-field" aria-label="City"></select>
+            <select id="templeDeity" class="temple-field" aria-label="Deity"></select>
+            <button id="templeSearchButton" class="temple-search-btn" type="button">Search</button>
+          </form>
+
+          <div id="templeDeityChips" class="temple-chips" role="group" aria-label="Filter by deity"></div>
+
+          <div class="temple-layout">
+            <section class="temple-main" aria-labelledby="templeListTitle">
+              <div class="temple-heading-row">
+                <h2 id="templeListTitle"><i class="bi bi-bank2" aria-hidden="true"></i> Renowned Temples of India</h2>
+                <span id="templeCount" class="temple-count" aria-live="polite"></span>
+                <button id="templeReset" class="temple-link-btn" type="button">Clear filters</button>
+              </div>
+              <div id="templeGrid" class="temple-grid"></div>
+              <nav id="templePager" class="temple-pager d-none" aria-label="Temple pages"></nav>
+              <p id="templeEmpty" class="temple-empty d-none">No temples match these filters. Try clearing a filter.</p>
+              <div id="templeDetail" class="temple-detail d-none" aria-live="polite"></div>
+            </section>
+            <aside class="temple-aside">
+              <section class="temple-panel" aria-labelledby="templeRegionTitle">
+                <h2 id="templeRegionTitle"><i class="bi bi-geo-alt" aria-hidden="true"></i> Pilgrimage by Region</h2>
+                <div id="templeRegions" class="temple-regions"></div>
+              </section>
+              <section id="templeInsight" class="temple-panel" aria-labelledby="templeInsightTitle">
+                <div class="temple-heading-row"><h2 id="templeInsightTitle"><i class="bi bi-calendar3" aria-hidden="true"></i> Today’s Sacred Insight</h2><span id="templeInsightDate" class="temple-count"></span></div>
+                <p></p>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </section>
+
       <section id="spirituality" class="main-section spirit-page d-none" aria-labelledby="spiritPageTitle">
         <div class="spirit-shell">
           <nav class="spirit-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">›</span><span aria-current="page">Spirituality</span></nav>
@@ -1027,14 +1185,14 @@
           </header>
 
           <nav class="spirit-categories" aria-label="Spirituality categories">
-            <a href="#spirituality" class="spirit-category"><i class="bi bi-flower2" aria-hidden="true"></i><span>Sanatana Dharma</span></a>
-            <a href="#spirituality" class="spirit-category"><i class="bi bi-book" aria-hidden="true"></i><span>Hindu Scriptures</span></a>
-            <a href="#spirituality" class="spirit-category"><i class="bi bi-music-note-beamed" aria-hidden="true"></i><span>Mantras &amp; Stotras</span></a>
-            <a href="#festivals" class="spirit-category"><i class="bi bi-bank" aria-hidden="true"></i><span>Festivals &amp; Rituals</span></a>
-            <a href="#spirituality" class="spirit-category"><i class="bi bi-triangle" aria-hidden="true"></i><span>Temples &amp; Pilgrimage</span></a>
-            <a href="#spirituality" class="spirit-category"><i class="bi bi-person-arms-up" aria-hidden="true"></i><span>Yoga &amp; Meditation</span></a>
-            <a href="#spirituality" class="spirit-category"><i class="bi bi-flower1" aria-hidden="true"></i><span>Bhakti &amp; Devotion</span></a>
-            <a href="#spirituality" class="spirit-category"><i class="bi bi-tree" aria-hidden="true"></i><span>Spiritual Stories</span></a>
+            <a href="#sanatanaDharma" class="spirit-category"><i class="bi bi-flower2" aria-hidden="true"></i><span>Sanatana Dharma</span></a>
+            <a href="#hinduScriptures" class="spirit-category"><i class="bi bi-book" aria-hidden="true"></i><span>Hindu Scriptures</span></a>
+            <a href="#mantraStotras" class="spirit-category"><i class="bi bi-music-note-beamed" aria-hidden="true"></i><span>Mantras &amp; Stotras</span></a>
+            <a href="#festivalRituals" class="spirit-category"><i class="bi bi-bank" aria-hidden="true"></i><span>Festivals &amp; Rituals</span></a>
+            <a href="#temples" class="spirit-category"><i class="bi bi-triangle" aria-hidden="true"></i><span>Temples &amp; Pilgrimage</span></a>
+            <a href="#yogaMeditation" class="spirit-category"><i class="bi bi-person-arms-up" aria-hidden="true"></i><span>Yoga &amp; Meditation</span></a>
+            <a href="#bhaktiDevotion" class="spirit-category"><i class="bi bi-flower1" aria-hidden="true"></i><span>Bhakti &amp; Devotion</span></a>
+            <a href="#spiritualStories" class="spirit-category"><i class="bi bi-tree" aria-hidden="true"></i><span>Spiritual Stories</span></a>
             <a href="#consult" class="spirit-category"><i class="bi bi-brightness-high" aria-hidden="true"></i><span>Life Guidance</span></a>
           </nav>
 
@@ -1067,7 +1225,7 @@
                     <div class="spirit-feature-body">
                       <h3>Meditation for a Peaceful Mind</h3>
                       <p>Learn simple meditation techniques for clarity, health and inner peace.</p>
-                      <a href="#spirituality" class="spirit-card-link">Read Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+                      <a href="#yogaMeditation" class="spirit-card-link">Read Now <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
                     </div>
                   </article>
                 </div>
@@ -1076,13 +1234,1017 @@
               <section class="spirit-topics" aria-labelledby="spiritTopicsTitle">
                 <h2 id="spiritTopicsTitle">Explore by Topic</h2>
                 <div class="spirit-topic-grid">
-                  <a href="#spirituality" class="spirit-topic"><span class="spirit-topic-art spirit-art-vedic" aria-hidden="true"><i class="bi bi-journal-text"></i></span><span class="spirit-topic-name">Vedic Wisdom</span></a>
-                  <a href="#spirituality" class="spirit-topic"><span class="spirit-topic-art spirit-art-upanishads" aria-hidden="true"><i class="bi bi-tree"></i></span><span class="spirit-topic-name">Upanishads</span></a>
-                  <a href="#spirituality" class="spirit-topic"><span class="spirit-topic-art spirit-art-puranas" aria-hidden="true"><i class="bi bi-stars"></i></span><span class="spirit-topic-name">Puranas</span></a>
-                  <a href="#spirituality" class="spirit-topic"><span class="spirit-topic-art spirit-art-devi" aria-hidden="true"><i class="bi bi-flower3"></i></span><span class="spirit-topic-name">Devi Upasana</span></a>
-                  <a href="#spirituality" class="spirit-topic"><span class="spirit-topic-art spirit-art-shiva" aria-hidden="true"><i class="bi bi-moon-stars"></i></span><span class="spirit-topic-name">Shiva Sadhana</span></a>
-                  <a href="#spirituality" class="spirit-topic"><span class="spirit-topic-art spirit-art-rama" aria-hidden="true"><i class="bi bi-brightness-alt-high"></i></span><span class="spirit-topic-name">Rama Bhakti</span></a>
+                  <a href="#spirituality" class="spirit-topic" data-spirit-scroll="vedicWisdomGuide" aria-controls="vedicWisdomGuide"><span class="spirit-topic-art spirit-art-vedic" aria-hidden="true"><i class="bi bi-journal-text"></i></span><span class="spirit-topic-name">Vedic Wisdom <span aria-hidden="true">↓</span></span></a>
+                  <a href="#spirituality" class="spirit-topic" data-spirit-scroll="upanishadsGuide" aria-controls="upanishadsGuide"><span class="spirit-topic-art spirit-art-upanishads" aria-hidden="true"><i class="bi bi-tree"></i></span><span class="spirit-topic-name">Upanishads <span aria-hidden="true">↓</span></span></a>
+                  <a href="#spirituality" class="spirit-topic" data-spirit-scroll="puranasGuide" aria-controls="puranasGuide"><span class="spirit-topic-art spirit-art-puranas" aria-hidden="true"><i class="bi bi-stars"></i></span><span class="spirit-topic-name">Puranas <span aria-hidden="true">↓</span></span></a>
+                  <a href="#spirituality" class="spirit-topic" data-spirit-scroll="deviUpasanaGuide" aria-controls="deviUpasanaGuide"><span class="spirit-topic-art spirit-art-devi" aria-hidden="true"><i class="bi bi-flower3"></i></span><span class="spirit-topic-name">Devi Upasana <span aria-hidden="true">↓</span></span></a>
+                  <a href="#spirituality" class="spirit-topic" data-spirit-scroll="shivaSadhanaGuide" aria-controls="shivaSadhanaGuide"><span class="spirit-topic-art spirit-art-shiva" aria-hidden="true"><i class="bi bi-moon-stars"></i></span><span class="spirit-topic-name">Shiva Sadhana <span aria-hidden="true">↓</span></span></a>
+                  <a href="#spirituality" class="spirit-topic" data-spirit-scroll="ramaBhaktiGuide" aria-controls="ramaBhaktiGuide"><span class="spirit-topic-art spirit-art-rama" aria-hidden="true"><i class="bi bi-brightness-alt-high"></i></span><span class="spirit-topic-name">Rama Bhakti <span aria-hidden="true">↓</span></span></a>
                 </div>
+              </section>
+
+              <section id="yogaMeditationGuide" class="spirit-puranas-guide spirit-yoga-guide" aria-labelledby="yogaMeditationTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Practice · Self-discipline · Contemplation</span>
+                  <h2 id="yogaMeditationTitle">Yoga &amp; Meditation</h2>
+                  <p>Yoga is a family of Indian philosophical and spiritual disciplines concerned with attention, conduct, embodied practice and freedom from suffering. In Hindu traditions it is not limited to physical postures: meditation, devotion, selfless action, discernment, breath discipline and ethical living may all be part of a yogic path. The aims and methods differ across texts, schools and teachers, so no single modern class represents every meaning of yoga.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="yogaMeditationPaths">Explore the major paths <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-yoga-facts">
+                  <article><strong>Yoga</strong><span>A disciplined path that can integrate ethics, attention, knowledge, devotion and embodied practice.</span></article>
+                  <article><strong>Dhyana</strong><span>Sustained meditation or contemplation, described in different ways across traditions.</span></article>
+                  <article><strong>Many lineages</strong><span>Teachings and practices vary; learn their context rather than treating them as interchangeable.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="yogaMeaningTitle">
+                  <h3 id="yogaMeaningTitle">What does yoga mean?</h3>
+                  <p>The Sanskrit word <em>yoga</em> is associated with joining, application or disciplined practice, but its meaning depends on context. In the <em>Bhagavad Gita</em>, yoga includes equanimity in action and several approaches to spiritual life. In Patañjali’s <em>Yoga Sutras</em>, yoga is presented as a disciplined settling of the fluctuations of the mind, with a framework for concentration, meditation and liberation. In other Hindu schools, yoga may emphasize devotion to a chosen form of the Divine, inquiry into the Self, breath and subtle-body practices, or a combination of methods.</p>
+                  <p>Physical postures (āsana) are one part of some yoga systems. Contemporary posture-based classes often adapt practices for exercise, mobility or wellbeing; they can be valuable in their own context, but they should not be confused with the full range of classical and living Hindu yoga traditions.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="yogaSourcesTitle">
+                  <h3 id="yogaSourcesTitle">Important scriptural and practice contexts</h3>
+                  <div class="spirit-yoga-sources">
+                    <article><strong>Upanishads</strong><span>Explore the Self, consciousness, breath and contemplative knowledge. Particular texts use different methods and philosophical language.</span></article>
+                    <article><strong>Bhagavad Gita</strong><span>Places yoga within life and responsibility, discussing disciplined action, devotion, knowledge, meditation and equanimity.</span></article>
+                    <article><strong>Yoga Sutras</strong><span>Organize a classical discipline around ethical restraints, observances, posture, breath, withdrawal, concentration, meditation and samadhi.</span></article>
+                    <article><strong>Haṭha traditions</strong><span>Texts such as the <em>Haṭha Yoga Pradīpikā</em> describe bodily, breath and meditative disciplines in specific historical and initiatory contexts.</span></article>
+                  </div>
+                  <p class="spirit-purana-note">These works do not form one identical manual. Their aims, vocabulary and practices differ, and translations and commentaries reflect particular interpretive traditions.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="yogaEightLimbsTitle">
+                  <h3 id="yogaEightLimbsTitle">The eight limbs in Patañjali’s Yoga Sutras</h3>
+                  <p>The aṣṭāṅga (eight-limbed) framework is commonly read as an integrated discipline. It is not simply a sequence of increasingly difficult postures; the first limbs concern conduct and the later limbs refine attention.</p>
+                  <ol class="spirit-yoga-limbs">
+                    <li><strong>Yama</strong><span>Ethical restraints, traditionally including non-harming, truthfulness, non-stealing, wise use of energy and non-grasping.</span></li>
+                    <li><strong>Niyama</strong><span>Personal observances such as cleanliness, contentment, disciplined effort, self-study and dedication to the Divine.</span></li>
+                    <li><strong>Āsana</strong><span>A steady, comfortable seat in the Yoga Sutras; later yoga systems develop a broader range of postures.</span></li>
+                    <li><strong>Prāṇāyāma</strong><span>Regulation of breath and vital energy, traditionally approached with care and suitable preparation.</span></li>
+                    <li><strong>Pratyāhāra</strong><span>Turning the senses inward so attention is less governed by external distractions.</span></li>
+                    <li><strong>Dhāraṇā</strong><span>Gathering and holding attention on a chosen object, place, sound or principle.</span></li>
+                    <li><strong>Dhyāna</strong><span>Meditative continuity in which attention remains steadily directed toward its object.</span></li>
+                    <li><strong>Samādhi</strong><span>Deep absorption described in varied ways in the text and its commentarial traditions.</span></li>
+                  </ol>
+                </section>
+
+                <section id="yogaMeditationPaths" class="spirit-purana-block" aria-labelledby="yogaPathsTitle">
+                  <h3 id="yogaPathsTitle">Major paths and complementary practices</h3>
+                  <div class="spirit-yoga-paths">
+                    <article><strong>Karma Yoga</strong><p>Acts with care and responsibility while loosening possessiveness about outcomes. The Gita’s teaching is not indifference: it asks for considered action without making personal reward the sole measure.</p></article>
+                    <article><strong>Bhakti Yoga</strong><p>Devotion expressed through remembrance, prayer, worship, singing, service or surrender to the Divine. Forms of devotion and theology vary widely among communities.</p></article>
+                    <article><strong>Jñāna Yoga</strong><p>Inquiry, study and discernment directed toward knowledge of reality and the Self. It relies on careful reflection and, in many traditions, guidance from a qualified teacher.</p></article>
+                    <article><strong>Rāja / Dhyāna Yoga</strong><p>A broad label often used for disciplined meditation and mental training. Its meaning varies by lineage and should not be assumed to refer to one universally fixed system.</p></article>
+                  </div>
+                  <p>These are helpful categories rather than sealed compartments. A practitioner may combine study, ethical conduct, devotion, meditation and service according to their tradition, capacity and stage of life.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="meditationFormsTitle">
+                    <h3 id="meditationFormsTitle">Meditation: forms and foundations</h3>
+                    <p>Meditation is a family of attentional practices, not a single technique or a requirement to stop all thought. Some practices train steady attention; others cultivate insight, devotion, mantra remembrance or contemplative absorption.</p>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Breath awareness:</strong> observe natural breathing without forcing its rhythm.</li>
+                      <li><strong>Mantra or name repetition:</strong> repeat a sacred sound or divine name according to one’s tradition and instruction.</li>
+                      <li><strong>Contemplation:</strong> reflect on a teaching, question or scriptural passage with patience.</li>
+                      <li><strong>Devotional meditation:</strong> remember or contemplate the Divine through prayer, image, qualities or sacred story.</li>
+                      <li><strong>Focused attention:</strong> return gently to a chosen support such as the breath, sound or visual point.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="meditationRoutineTitle">
+                    <h3 id="meditationRoutineTitle">A simple beginner’s routine</h3>
+                    <ol class="spirit-yoga-routine">
+                      <li>Choose a quiet, safe place and a comfortable, supported posture.</li>
+                      <li>Set a modest time, such as five to ten minutes, and let the breath remain natural.</li>
+                      <li>Rest attention on the breath, a simple prayer or a chosen mantra that is appropriate for you.</li>
+                      <li>When attention wanders, notice it without self-criticism and gently return to the support.</li>
+                      <li>Close gradually, notice how you feel, and carry one intention—such as patience—into daily activity.</li>
+                    </ol>
+                    <p>Consistency and gentleness are generally more useful for beginners than long sessions or forceful techniques. A teacher can help adapt a practice to your tradition and circumstances.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="yogaSafetyTitle">
+                  <h3 id="yogaSafetyTitle">Safety, access and respectful practice</h3>
+                  <ul class="spirit-purana-themes">
+                    <li>Choose movement within your current ability; use props, modifications, rest or a chair as needed. Pain is a signal to stop or adapt, not a test of commitment.</li>
+                    <li>Avoid forceful breath retention or advanced breathing techniques without qualified instruction. Stop if you feel dizzy, distressed, faint or unwell.</li>
+                    <li>Meditation can feel uncomfortable for some people. Keep sessions brief, use grounding, open your eyes or discontinue; seek support if distress persists.</li>
+                    <li>Yoga and meditation are not substitutes for medical or mental-health care. Consult an appropriate clinician about health concerns, pregnancy, injuries or significant symptoms.</li>
+                    <li>Respect cultural and religious origins. Learn Sanskrit terms carefully, acknowledge teachers and traditions, and avoid presenting one school as the only authentic form.</li>
+                  </ul>
+                  <p class="spirit-purana-note">This guide is educational, not individualized medical advice or a substitute for instruction from a suitably qualified yoga or meditation teacher.</p>
+                </section>
+
+                <section class="spirit-purana-reading" aria-labelledby="yogaReadingTitle">
+                  <i class="bi bi-book-half" aria-hidden="true"></i>
+                  <div><h3 id="yogaReadingTitle">How to continue learning</h3><p>Begin with a reliable translation of the <em>Bhagavad Gita</em> or Yoga Sutras that identifies its translator and interpretive approach. Read with attention to the work’s setting and commentary, and consult teachers rooted in the tradition you wish to learn. Let practice support steadiness, compassion and discernment rather than become a measure of status or perfection.</p></div>
+                </section>
+              </section>
+
+              <section id="bhaktiDevotionGuide" class="spirit-puranas-guide spirit-bhakti-guide" aria-labelledby="bhaktiDevotionTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Love · Remembrance · Service</span>
+                  <h2 id="bhaktiDevotionTitle">Bhakti &amp; Devotion</h2>
+                  <p><em>Bhakti</em> is a path of loving devotion, reverence and relationship with the Divine. It may be expressed through prayer, worship, singing, remembrance, service, study or surrender. Hindu devotional life is richly diverse: people and communities understand the Divine in different ways—as personal deity, sacred presence, supreme reality, or through several forms—and devotional practices take shape within particular texts, regions and lineages.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="bhaktiForms">Explore forms of devotion <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-bhakti-facts">
+                  <article><strong>Relationship</strong><span>Devotion may be intimate, reverent, familial, friendly or shaped by service.</span></article>
+                  <article><strong>Practice</strong><span>Prayer, puja, japa, kirtan, pilgrimage and seva are among many possible expressions.</span></article>
+                  <article><strong>Living traditions</strong><span>Devotional forms and teachings differ across sampradayas, regions and households.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="bhaktiMeaningTitle">
+                  <h3 id="bhaktiMeaningTitle">What is bhakti?</h3>
+                  <p>The word <em>bhakti</em> is commonly associated with devotion, participation and loving attachment. It can describe an inward orientation as well as outward practices. In many traditions, bhakti means remembering and serving the Divine with sincerity; it may be grounded in a theology of grace, a personal relationship with a deity, or a wider understanding of the sacred.</p>
+                  <p>Bhakti is not one uniform doctrine. Vaishnava, Shaiva, Shakta, Smarta and other Hindu traditions have developed distinct devotional texts, rituals and interpretations. Some understand devotion as a path in its own right; others unite it with knowledge, disciplined action, meditation or ritual. A person’s practice may also be shaped by family custom, language, teacher and local community.</p>
+                  <p>Devotion need not be measured by public display or emotional intensity. Regular remembrance, ethical conduct, humility, compassion and care for others can be important dimensions of a devotional life.</p>
+                </section>
+
+                <section id="bhaktiForms" class="spirit-purana-block" aria-labelledby="bhaktiFormsTitle">
+                  <h3 id="bhaktiFormsTitle">Forms of devotional practice</h3>
+                  <div class="spirit-bhakti-practices">
+                    <article><strong>Puja and arati</strong><p>Worship may include offerings, flowers, lamps, water, food, prayer and praise. Household and temple procedures differ; simple forms can be meaningful when practiced respectfully.</p></article>
+                    <article><strong>Nama japa and remembrance</strong><p>Repeating or recollecting a divine name can steady attention and nurture closeness. Names, methods and counts are tradition-specific; some mantras require instruction.</p></article>
+                    <article><strong>Bhajan and kirtan</strong><p>Devotional songs and shared chanting bring voice, rhythm and community into worship. Repertoires often carry regional languages, histories and distinct musical traditions.</p></article>
+                    <article><strong>Seva and compassion</strong><p>Service offered without seeking recognition can express devotion through care for people, animals and community. The meaning and appropriate form of seva depend on circumstance.</p></article>
+                    <article><strong>Svādhyāya and katha</strong><p>Reading, hearing or reflecting on sacred texts and stories can deepen understanding and keep a devotional tradition alive across generations.</p></article>
+                    <article><strong>Vrata, pilgrimage and festival</strong><p>Vows, sacred journeys and festivals may focus attention and build community. Their rules vary, and observances should be adapted to health, access and family tradition.</p></article>
+                  </div>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="navadhaBhaktiTitle">
+                  <h3 id="navadhaBhaktiTitle">The nine forms of bhakti</h3>
+                  <p>A well-known teaching in the <em>Bhagavata Purana</em> describes nine forms of devotion. These are often presented as complementary approaches, not as a required checklist or a ranking of devotees.</p>
+                  <ol class="spirit-bhakti-nine">
+                    <li><strong>Śravaṇa</strong><span>Listening to sacred names, teachings and stories.</span></li>
+                    <li><strong>Kīrtana</strong><span>Singing, reciting or praising the Divine.</span></li>
+                    <li><strong>Smarana</strong><span>Remembering and contemplating the Divine.</span></li>
+                    <li><strong>Pāda-sevana</strong><span>Service expressed through reverence and care.</span></li>
+                    <li><strong>Arcana</strong><span>Worship through offerings and ritual attention.</span></li>
+                    <li><strong>Vandana</strong><span>Prayer, reverence and heartfelt salutations.</span></li>
+                    <li><strong>Dāsya</strong><span>Serving the Divine with the attitude of a devoted servant.</span></li>
+                    <li><strong>Sakhya</strong><span>Approaching the Divine with trust and friendship.</span></li>
+                    <li><strong>Ātma-nivedana</strong><span>Offering oneself and one’s actions in surrender.</span></li>
+                  </ol>
+                  <p class="spirit-purana-note">Names and explanations can differ across translations and traditions. This framework is especially prominent in Vaishnava readings and should be understood in that textual context.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="bhaktiTextsTitle">
+                    <h3 id="bhaktiTextsTitle">Texts and devotional voices</h3>
+                    <p>Devotional ideas appear across a wide range of Hindu literature. The <em>Bhagavad Gita</em> discusses devotion alongside action, knowledge and meditation. The <em>Bhagavata Purana</em> is especially influential in many Vaishnava traditions for its narratives of Vishnu and Krishna and its teachings on bhakti. The <em>Ramayana</em>, hymns to Shiva and Devi, temple traditions and regional-language poetry have also shaped devotional life.</p>
+                    <p>Saint-poets and teachers composed in languages including Tamil, Kannada, Telugu, Marathi, Bengali, Hindi and others. Their work reflects particular historical communities and theological positions; no short list can represent the full breadth of Hindu devotional literature.</p>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="bhaktiAttitudesTitle">
+                    <h3 id="bhaktiAttitudesTitle">Ways of relating to the Divine</h3>
+                    <p>Some bhakti traditions describe devotional relationships through familiar human bonds—for example, reverence, service, friendship, parental care or loving intimacy. Such classifications are interpreted differently and are not universal across Hindu schools.</p>
+                    <p>Stories of devotees often teach qualities such as trust, courage, humility, compassion and steadfastness. Read them within their literary and theological setting rather than assuming every narrative is a single historical account or a rule for every person.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="bhaktiDailyTitle">
+                  <h3 id="bhaktiDailyTitle">A simple, respectful daily practice</h3>
+                  <ol class="spirit-bhakti-routine">
+                    <li>Choose a form of remembrance that fits your tradition and circumstances: a short prayer, a few minutes of japa, reading, singing or quiet reflection.</li>
+                    <li>Begin with a clear intention and practice without pressuring yourself to produce a particular emotion or experience.</li>
+                    <li>Let devotion inform conduct: act truthfully, practice patience and offer practical care where it is welcome.</li>
+                    <li>If you are learning a specific mantra, vrata or ritual, ask a trusted teacher or consult your family or community tradition about its instructions.</li>
+                    <li>Keep the practice accessible and sustainable. Participation can be adapted for age, disability, health, time and personal belief.</li>
+                  </ol>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="bhaktiRespectTitle">
+                  <h3 id="bhaktiRespectTitle">Learning across traditions with respect</h3>
+                  <ul class="spirit-purana-themes">
+                    <li>Use reliable translations and note which tradition or commentary is being represented.</li>
+                    <li>Do not assume all Hindus worship the same deities, use the same scriptures or interpret devotion in the same way.</li>
+                    <li>Ask before joining or photographing worship, and follow the customs of the temple or community you visit.</li>
+                    <li>Do not treat devotion as a substitute for medical, psychological or practical support; spiritual practice can complement, not replace, appropriate care.</li>
+                    <li>Approach differences with curiosity, avoiding claims that one community’s practice is the only authentic expression of bhakti.</li>
+                  </ul>
+                </section>
+
+                <section class="spirit-purana-reading" aria-labelledby="bhaktiReadingTitle">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                  <div><h3 id="bhaktiReadingTitle">A thoughtful way to begin</h3><p>Start with a text, hymn or practice that belongs to a tradition you wish to understand. Read an introductory translation with notes, listen to knowledgeable teachers from that lineage, and allow questions and reflection to be part of learning. Bhakti is expressed in many ways; sincerity, respect and care matter more than comparison.</p></div>
+                </section>
+              </section>
+
+              <section id="spiritualStoriesGuide" class="spirit-puranas-guide spirit-stories-guide" aria-labelledby="spiritualStoriesTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Itihasa · Purana · Devotional traditions</span>
+                  <h2 id="spiritualStoriesTitle">Spiritual Stories</h2>
+                  <p>Explore stories of courage, wisdom, devotion, compassion and discernment from Hindu epics, Puranas and other classical traditions. These are concise original summaries, not direct quotations. Story details and interpretations can vary between texts, recensions, regions and communities.</p>
+                </header>
+                <div class="spirit-stories-tools" role="search" aria-label="Find a spiritual story">
+                  <label>
+                    <span>Search stories</span>
+                    <input id="spiritStoriesSearch" type="search" class="form-control" placeholder="Search a character, theme or title" autocomplete="off">
+                  </label>
+                  <label>
+                    <span>Choose a tradition</span>
+                    <select id="spiritStoriesCategory" class="form-select">
+                      <option value="all">All traditions</option>
+                      <option value="Ramayana">Ramayana</option>
+                      <option value="Mahabharata">Mahabharata</option>
+                      <option value="Bhagavata Purana">Bhagavata Purana</option>
+                      <option value="Vishnu and other Puranas">Vishnu and other Puranas</option>
+                      <option value="Shiva traditions">Shiva traditions</option>
+                      <option value="Devi traditions">Devi traditions</option>
+                      <option value="Sages and seekers">Sages and seekers</option>
+                    </select>
+                  </label>
+                </div>
+                <p id="spiritStoriesCount" class="spirit-stories-count" role="status" aria-live="polite"></p>
+                <div id="spiritStoriesGrid" class="spirit-stories-grid"></div>
+                <p id="spiritStoriesEmpty" class="spirit-stories-empty" hidden>No stories match your search. Try another word or choose a different tradition.</p>
+              </section>
+
+              <section id="festivalRitualGuide" class="spirit-puranas-guide spirit-festival-guide" aria-labelledby="festivalRitualTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Calendar · Worship · Community traditions</span>
+                  <h2 id="festivalRitualTitle">Hindu Festivals &amp; Rituals: Detailed Notes</h2>
+                  <p>Hindu festivals and rituals bring together worship, seasonal cycles, sacred stories, family customs and community life. Their dates and forms are not uniform: regional calendars, local traditions, temple practice and sampradaya all shape how an observance is kept. This guide offers cultural and religious context, while the separate Festivals page provides the festival finder and calendar.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="festivalWays">Explore festival observances <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-festival-facts">
+                  <article><strong>Time and calendar</strong><span>Many observances follow lunar tithis, solar transitions or regional Panchang conventions.</span></article>
+                  <article><strong>Worship and meaning</strong><span>Puja, prayer, fasting, stories, music and offerings vary by festival and community.</span></article>
+                  <article><strong>Shared celebration</strong><span>Family, temple and public celebrations connect generations and local communities.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="festivalCalendarTitle">
+                  <h3 id="festivalCalendarTitle">How Hindu festival dates are determined</h3>
+                  <p>Many Hindu calendars are lunisolar. A <em>tithi</em> is a lunar day measured by the angular relationship between the Sun and Moon; it does not always begin at midnight or last exactly 24 hours. Some festivals are tied to a particular tithi, while others are associated with a solar ingress, a lunar month, a nakshatra, a season or a combination of rules.</p>
+                  <p>Regional Panchangs may use different conventions for month beginnings, sunrise, local time and observance decisions. A festival date can therefore differ between regions or calendars without either community necessarily being “wrong.” For an actual observance, consult a trusted local Panchang, temple or family tradition.</p>
+                  <p class="spirit-purana-note">Dates shown in general calendars are helpful guides, not a substitute for local Panchang verification—especially for observances requiring a specific tithi at sunrise, moonrise or another prescribed time.</p>
+                </section>
+
+                <section id="festivalWays" class="spirit-purana-block" aria-labelledby="festivalWaysTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="festivalWaysTitle">Ways festivals are observed</h3><p>One festival may include several of these practices, but no single list applies to every household or region.</p></div>
+                    <span class="spirit-purana-count" aria-label="Six observance forms">6 observance forms</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-festival-list">
+                    <details><summary>Puja and arati</summary><p>Worship may include invocation, offerings, flowers, lamps, food, prayer and arati. Procedures differ across deities, temples, families and ritual traditions; simple household puja need not imitate a full temple ceremony.</p></details>
+                    <details><summary>Vrata and fasting</summary><p>A vrata is a religious observance or vow that may include prayer, dietary practice, restraint or a dedicated act. Rules vary substantially. Fasting is not suitable for everyone; health, age, pregnancy, medication and medical advice should take priority.</p></details>
+                    <details><summary>Parayana, katha and remembrance</summary><p>Reading or listening to a sacred story, reciting a hymn, hearing a discourse or remembering a deity can be central to an observance. The text and its interpretation may differ by community.</p></details>
+                    <details><summary>Seva, dana and hospitality</summary><p>Service, generosity, feeding guests or supporting community needs express the ethical and social dimensions of many celebrations. Local practice determines what is appropriate.</p></details>
+                    <details><summary>Processions, music and public celebration</summary><p>Bhajan, kirtan, dance, theatre, decorated shrines and processions make festivals communal and visible. These living traditions often carry local histories and distinctive art forms.</p></details>
+                    <details><summary>Home and seasonal customs</summary><p>Cleaning, lamps, rangoli or kolam, preparing special foods, visiting relatives and exchanging gifts can mark a festival. Customs vary from place to place and between households.</p></details>
+                  </div>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="festivalCycleTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="festivalCycleTitle">A year of festivals: selected examples</h3><p>This is an illustrative selection, not a complete calendar. The same festival can be celebrated differently across India and the diaspora.</p></div>
+                    <a class="spirit-puranas-jump" href="#festivals">Open Festivals &amp; Rituals calendar <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                  </div>
+                  <div class="spirit-festival-examples">
+                    <article><strong>Makar Sankranti / Pongal</strong><span>Solar transition and harvest-season observances marked through regional customs, gratitude and seasonal foods.</span></article>
+                    <article><strong>Maha Shivaratri</strong><span>A night dedicated to Shiva, often observed with prayer, temple worship, vigil or fasting according to local practice.</span></article>
+                    <article><strong>Holi</strong><span>Spring celebrations that include regional stories, bonfires, colour and community gatherings in varied forms.</span></article>
+                    <article><strong>Rama Navami</strong><span>Honours the birth of Rama through prayer, readings, singing and temple or household observances.</span></article>
+                    <article><strong>Janmashtami</strong><span>Celebrates Krishna’s birth, often with devotional singing, readings, night worship and regional customs.</span></article>
+                    <article><strong>Ganesh Chaturthi</strong><span>Honours Ganesha with household and public worship; installation and immersion practices differ by region.</span></article>
+                    <article><strong>Navaratri and Durga Puja</strong><span>Nine-night Goddess observances include distinct regional forms such as Durga Puja, Garba, and Golu traditions.</span></article>
+                    <article><strong>Diwali / Deepavali</strong><span>A family of festivals associated with lamps, worship and renewal; the stories and principal observance vary across regions.</span></article>
+                  </div>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="festivalRitualsTitle">
+                    <h3 id="festivalRitualsTitle">Rituals across the stages of life</h3>
+                    <p>Alongside annual festivals, Hindu traditions include <em>samskaras</em>—rites that mark transitions in life. Lists and procedures differ across Grihya Sutras, Dharmashastra, regions and communities. Examples include naming a child, beginning formal learning, marriage and funeral rites.</p>
+                    <p>These rites may express blessing, belonging, responsibility and remembrance. Some are widely practiced; others are adapted, simplified or not observed. A family’s tradition and the wishes and wellbeing of those involved matter.</p>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="festivalConductTitle">
+                    <h3 id="festivalConductTitle">Respectful and accessible celebration</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Learn the local meaning:</strong> ask which story, deity or seasonal event the community is marking.</li>
+                      <li><strong>Follow venue customs:</strong> dress, photography, offerings and participation rules differ by temple and gathering.</li>
+                      <li><strong>Keep safety in mind:</strong> use lamps, fireworks, food and crowds responsibly; participation can be adapted.</li>
+                      <li><strong>Make observance inclusive:</strong> fasting, spending, travel and ritual duties should respect health and personal circumstances.</li>
+                      <li><strong>Value service:</strong> celebration can include care for neighbours, guests and community.</li>
+                    </ul>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="festivalReadingTitle">
+                  <i class="bi bi-calendar-heart" aria-hidden="true"></i>
+                  <div><h3 id="festivalReadingTitle">A thoughtful way to participate</h3><p>Start by learning the festival’s local story and calendar basis, then join a household or community observance in a way that feels sincere and safe. Ask before photographing sacred ceremonies, avoid assuming one regional custom is universal, and use reliable local guidance for dates and ritual details.</p></div>
+                </section>
+              </section>
+
+              <section id="mantraStotraGuide" class="spirit-puranas-guide spirit-mantra-guide" aria-labelledby="mantraStotraTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Sacred sound · Prayer · Devotional poetry</span>
+                  <h2 id="mantraStotraTitle">Mantras &amp; Stotras: Detailed Notes</h2>
+                  <p>Mantras and stotras are important forms of sacred speech in Hindu traditions. A <em>mantra</em> may be a Vedic verse, a divine name, a syllable or a lineage-taught formula; a <em>stotra</em> is generally a hymn of praise or prayer. Their languages, settings and purposes differ across Vedic, devotional, temple and Tantric traditions.</p>
+                  <a class="spirit-puranas-jump" href="#mantraStotraExamples" data-spirit-scroll="mantraStotraExamples">Explore familiar examples <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-mantra-facts">
+                  <article><strong>Mantra</strong><span>A sacred utterance or formula, learned and used according to a text or tradition.</span></article>
+                  <article><strong>Stotra</strong><span>A hymn of praise, devotion, supplication or contemplation.</span></article>
+                  <article><strong>Practice varies</strong><span>Pronunciation, ritual setting and guidance depend on the particular text and lineage.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="mantraMeaningTitle">
+                  <h3 id="mantraMeaningTitle">Mantra and stotra: what is the difference?</h3>
+                  <p>The word <em>mantra</em> is used for different kinds of sacred utterance. Vedic mantras belong to specific textual and recitational traditions; devotional name-mantras focus on remembrance of a deity; and some bija or Tantric mantras are taught within a particular lineage, sometimes with initiation and prescribed preparation.</p>
+                  <p>A <em>stotra</em> is usually a structured hymn that praises or addresses a deity. It may include names, descriptions, requests, philosophical reflection or expressions of surrender. Some stotras are part of larger scriptures; others have their own devotional history and attribution.</p>
+                  <p>These are useful general distinctions, not rigid universal definitions. Traditions may use the terms differently, and a text can combine mantra, praise, prayer and contemplation.</p>
+                  <p class="spirit-purana-note">A mantra is not simply a motivational phrase, and a stotra is not merely a song. Their significance comes from the particular tradition, text, understanding and practice in which they are received.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="mantraTypesTitle">
+                  <h3 id="mantraTypesTitle">Common forms and contexts</h3>
+                  <div class="spirit-mantra-types">
+                    <article><strong>Vedic mantras</strong><span>Verses preserved in Vedic Samhitas and recited in defined contexts with attention to sound, accent and lineage.</span></article>
+                    <article><strong>Nama japa</strong><span>Repetition or remembrance of a divine name, practiced privately or communally in many bhakti traditions.</span></article>
+                    <article><strong>Stotra and sahasranama</strong><span>Hymns and litany-style works that praise a deity through attributes, stories and names.</span></article>
+                    <article><strong>Bija and Tantric mantras</strong><span>Specialized formulas used in particular traditions; instruction, initiation and ritual context may be essential.</span></article>
+                    <article><strong>Shanti and prayer mantras</strong><span>Prayers for peace, clarity or auspicious beginnings found in different scriptural and community settings.</span></article>
+                    <article><strong>Bhajan and kirtan</strong><span>Devotional singing and collective name-chanting, often shaped by regional language, music and community practice.</span></article>
+                  </div>
+                </section>
+
+                <section id="mantraStotraExamples" class="spirit-purana-block" aria-labelledby="mantraExamplesTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="mantraExamplesTitle">Selected examples and textual context</h3><p>These are orientation notes, not full recitation instructions or a ranking of sacred works.</p></div>
+                    <span class="spirit-purana-count" aria-label="Eight examples">8 examples</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-mantra-list">
+                    <details><summary>Gayatri mantra</summary><p>A celebrated Vedic mantra found in Rig Veda 3.62.10 and associated with Savitr. Recitation traditions differ in eligibility, initiation, pronunciation and daily practice; learn the form appropriate to your tradition.</p></details>
+                    <details><summary>Purusha Sukta</summary><p>A Vedic hymn found in Rig Veda 10.90 and in other Vedic recensions. It presents a cosmic vision of the Purusha; its ritual use and interpretation vary across traditions.</p></details>
+                    <details><summary>Sri Rudram (Namakam and Chamakam)</summary><p>A major set of Vedic hymns to Rudra preserved in the Krishna Yajur Veda tradition. Its recitation is associated with specific Vedic training and ritual contexts.</p></details>
+                    <details><summary>Vishnu Sahasranama</summary><p>A litany of a thousand names of Vishnu in the Mahabharata’s Anushasana Parva. It is widely recited and interpreted devotionally in Vaishnava and other Hindu communities.</p></details>
+                    <details><summary>Lalita Sahasranama</summary><p>A thousand-name hymn to Lalita Tripurasundari transmitted in the Brahmanda Purana tradition and important in Sri Vidya worship. Its ritual use belongs to a particular theological and lineage context.</p></details>
+                    <details><summary>Aditya Hridayam</summary><p>A hymn to the Sun taught to Rama in the Yuddha Kanda of the Valmiki Ramayana. It is recited devotionally in several communities, with variations among editions.</p></details>
+                    <details><summary>Hanuman Chalisa</summary><p>A widely loved Awadhi devotional hymn attributed to Tulsidas, praising Hanuman and expressing trust in his protection and service to Rama.</p></details>
+                    <details><summary>Vishnu, Shiva, Devi and regional stotras</summary><p>Many traditions preserve hymns to different forms of the Divine, composed in Sanskrit and regional languages. Their authorship, textual history and use should be checked in a reliable edition rather than assumed from a popular attribution.</p></details>
+                  </div>
+                  <p class="spirit-purana-note">Textual references identify common source traditions; recensions, wording, transliteration and ritual use may differ. Check the edition or teacher associated with the version you are studying.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="mantraPracticeTitle">
+                    <h3 id="mantraPracticeTitle">Approaching practice respectfully</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Know the source:</strong> learn the text’s name, language, deity or theme, and the tradition that preserves it.</li>
+                      <li><strong>Use a reliable text:</strong> prefer editions with accurate script, transliteration, translation and notes.</li>
+                      <li><strong>Attend to pronunciation:</strong> sound and accent matter especially in Vedic recitation; learn from a qualified teacher where appropriate.</li>
+                      <li><strong>Keep a steady, suitable routine:</strong> a short prayer or hymn can be meaningful without elaborate vows or promises.</li>
+                      <li><strong>Respect context:</strong> follow family, temple or lineage customs and avoid presenting one community’s practice as universal.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="mantraCautionsTitle">
+                    <h3 id="mantraCautionsTitle">Guidance, claims and wellbeing</h3>
+                    <p>Some mantras—particularly Vedic recitations and specialized Tantric formulas—require instruction or initiation within a living tradition. Online text alone may not convey pronunciation, preparation, ritual meaning or restrictions. Do not assume every mantra is appropriate for every person or setting.</p>
+                    <p>Devotional practice can support meaning, discipline or comfort for practitioners, but spiritual claims are not medical evidence. Mantras and stotras should not replace professional medical or mental-health care, and no guaranteed material or astrological result should be promised.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="mantraReadingTitle">
+                  <i class="bi bi-music-note-beamed" aria-hidden="true"></i>
+                  <div><h3 id="mantraReadingTitle">A simple way to begin</h3><p>Choose a familiar, publicly available hymn or prayer from a tradition you respect. Read its translation and source, listen to a trusted recitation if useful, and begin with a modest practice that fits your circumstances. For Vedic chanting, initiation-based mantras or formal ritual, learn from a qualified teacher in the relevant lineage.</p></div>
+                </section>
+              </section>
+
+              <section id="hinduScripturesGuide" class="spirit-puranas-guide spirit-scriptures-guide" aria-labelledby="hinduScripturesTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Sacred literature · Text, interpretation and living tradition</span>
+                  <h2 id="hinduScripturesTitle">Hindu Scriptures: A Detailed Guide</h2>
+                  <p>Hindu sacred literature is vast, multilingual and internally diverse. It includes Vedic revelation, philosophical dialogues, epics, Puranas, ritual manuals, devotional poetry, commentaries and regional works. No single book or list represents every Hindu community; texts are read and practiced through distinct sampradayas, languages and intellectual traditions.</p>
+                  <a class="spirit-puranas-jump" href="#hinduScriptureFamilies" data-spirit-scroll="hinduScriptureFamilies">Explore the major text families <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-scripture-facts">
+                  <article><strong>Many genres</strong><span>Hymn, dialogue, epic, ritual instruction, philosophy, law, poetry and commentary.</span></article>
+                  <article><strong>Oral and written</strong><span>Texts were preserved through recitation, manuscripts, print and living performance.</span></article>
+                  <article><strong>Interpretive traditions</strong><span>Meaning and authority are shaped by language, school, lineage and community.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="scriptureAuthorityTitle">
+                  <h3 id="scriptureAuthorityTitle">How traditions classify sacred texts</h3>
+                  <p>A common broad distinction is between <em>Shruti</em> (“heard”) and <em>Smriti</em> (“remembered”). Vedas and Upanishads are generally classified as Shruti; epics, Puranas and many other works are commonly grouped as Smriti. This is a traditional framework, not a complete account of how every community understands scripture or authority.</p>
+                  <p>Some traditions also give special authority to Agamas, Tantras, particular devotional works, a teacher’s lineage, or regional texts. There is no single universally accepted canon, and “scripture” can include texts with very different roles: revelation, ritual guidance, philosophical inquiry, ethical teaching, devotional inspiration or communal memory.</p>
+                  <p class="spirit-purana-note">The categories overlap in lived practice. A text’s status, interpretation and use may differ between schools, regions and historical periods.</p>
+                </section>
+
+                <section id="hinduScriptureFamilies" class="spirit-purana-block" aria-labelledby="scriptureFamiliesTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="scriptureFamiliesTitle">Major families of Hindu literature</h3><p>Open each topic for an orientation to its genre, subject and place in tradition. These are broad summaries; individual works and recensions vary.</p></div>
+                    <span class="spirit-purana-count" aria-label="Eight text families">8 text families</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-scripture-list">
+                    <details><summary>Vedas and Vedic Samhitas</summary><p>The Rig, Yajur, Sama and Atharva Vedas are collections with distinct recensions and branches (shakhas). Their associated literature includes hymns, ritual formulas and chants. Vedic learning also includes traditions of exact recitation and supporting disciplines called Vedangas. For an introduction to the four Vedas, see the Vedic Wisdom guide on this page.</p></details>
+                    <details><summary>Upanishads and Vedanta texts</summary><p>The Upanishads are philosophical and contemplative works associated with Vedic traditions. They explore the Self, Brahman, consciousness, knowledge and liberation through dialogues, instruction and reflection. Vedanta schools interpret these teachings differently; later commentaries are essential to understanding those systems.</p></details>
+                    <details><summary>Itihasa: the great epics</summary><p>The Ramayana and Mahabharata combine narrative with reflections on dharma, leadership, kinship, devotion and social life. The Bhagavad Gita is a dialogue within the Mahabharata. Both epics have multiple recensions, regional retellings and performance traditions rather than one identical version read everywhere.</p></details>
+                    <details><summary>Puranas and Upapuranas</summary><p>Puranic literature presents stories of deities, creation and cosmic cycles, genealogies, pilgrimage geography, worship and teachings. The commonly cited eighteen Mahapuranas are an important list, but enumerations, textual contents and regional forms differ. Explore the Puranas guide for introductions to the Mahapuranas.</p></details>
+                    <details><summary>Agamas and Tantras</summary><p>Agamic and Tantric scriptures guide temple construction, iconography, consecration, worship, mantra, meditation and theology in particular Shaiva, Shakta and Vaishnava traditions. These are diverse textual corpora, not one uniform system; initiation and lineage can be central to their practice.</p></details>
+                    <details><summary>Dharmasutras and Dharmashastra</summary><p>These works discuss conduct, ritual, social responsibilities, life stages and legal or political matters from specific historical contexts. They are prescriptive and debated sources—not straightforward descriptions of how all people lived, nor one timeless code followed uniformly across Hindu communities.</p></details>
+                    <details><summary>Darshana Sutras and philosophical commentaries</summary><p>Compact sutra works and their commentaries developed systematic inquiry in traditions commonly grouped as Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa and Vedanta. Their definitions, arguments and conclusions need to be read with the commentarial tradition that explains them.</p></details>
+                    <details><summary>Stotras, bhakti poetry and regional literature</summary><p>Devotional hymns and poetry in Sanskrit, Tamil, Kannada, Telugu, Marathi, Bengali, Hindi and many other languages have shaped worship and religious experience. Works such as the Tevaram, Divya Prabandham and regional Ramayanas belong to specific devotional and literary histories.</p></details>
+                  </div>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="scriptureStudyTitle">
+                  <h3 id="scriptureStudyTitle">Ways scriptures are studied</h3>
+                  <div class="spirit-scripture-methods">
+                    <article><strong>Patha and recitation</strong><span>Preserving sound, metre and recitational form; especially significant in Vedic traditions.</span></article>
+                    <article><strong>Adhyayana</strong><span>Structured study with a teacher, including grammar, context and inherited explanations.</span></article>
+                    <article><strong>Bhashya and tika</strong><span>Commentaries and sub-commentaries that explain, debate and develop a school’s reading.</span></article>
+                    <article><strong>Parayana and katha</strong><span>Devotional reading, listening and public narration in household and community settings.</span></article>
+                  </div>
+                  <p class="spirit-purana-note">These modes may overlap. A recitation practice, philosophical study and devotional reading can approach the same text with different aims.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="scriptureReadingTitle">
+                    <h3 id="scriptureReadingTitle">A practical reading method</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Identify the work:</strong> note its language, genre, recension, translator and edition.</li>
+                      <li><strong>Read in context:</strong> place a verse within its speaker, audience, narrative and surrounding passage.</li>
+                      <li><strong>Compare commentary:</strong> distinguish the text from interpretations by different schools and teachers.</li>
+                      <li><strong>Check translation choices:</strong> key Sanskrit terms may not have one exact English equivalent.</li>
+                      <li><strong>Respect living use:</strong> understand how practitioners receive and use the text today, not only how it appears in a textbook.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="scriptureJyotishaTitle">
+                    <h3 id="scriptureJyotishaTitle">Scriptures and Jyotisha</h3>
+                    <p>Hindu texts may refer to time, nakshatras, celestial bodies, calendars, ritual timing or cosmology. Those references belong to different genres and purposes. Technical methods of astronomical calculation and horoscopic astrology are developed across Jyotisha-specific scholarly traditions and should not be inferred from a narrative passage alone.</p>
+                    <p>When studying an astrological claim, identify its actual source, date, textual context and interpretive lineage. A traditional attribution is not the same as a verified quotation or a universally accepted rule.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="scriptureFurtherTitle">
+                  <i class="bi bi-book-half" aria-hidden="true"></i>
+                  <div><h3 id="scriptureFurtherTitle">Choosing reliable editions</h3><p>Look for a named translator, an introduction to the text and its recension, notes on difficult terms, and a bibliography. For a traditional interpretation, consult commentaries from the relevant school; for historical study, compare reputable academic editions. The summaries here are introductory notes—not quotations—and do not replace a full translation or guidance from a qualified teacher.</p></div>
+                </section>
+              </section>
+
+              <section id="sanatanaDharmaGuide" class="spirit-puranas-guide spirit-sanatan-guide" aria-labelledby="sanatanaDharmaTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Hindu traditions · Dharma · Sacred learning</span>
+                  <h2 id="sanatanaDharmaTitle">Sanātana Dharma: Detailed Notes from Hindu Classics</h2>
+                  <p><em>Sanātana Dharma</em> is commonly rendered as “eternal” or “perennial dharma.” Today it is widely used as a name for Hindu traditions, though its meaning and use vary by historical and community context. Hindu traditions are not a single uniform system: they encompass many scriptures, philosophies, forms of worship, regional cultures and ways of life.</p>
+                  <a class="spirit-puranas-jump" href="#sanatanaScriptures" data-spirit-scroll="sanatanaScriptures">Explore the scriptural sources <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-sanatan-facts">
+                  <article><strong>Dharma</strong><span>Right conduct, responsibility, order and teaching—understood in context, not as one simple rule.</span></article>
+                  <article><strong>Many paths</strong><span>Devotion, knowledge, disciplined action, meditation and community practice can all be significant.</span></article>
+                  <article><strong>Plural traditions</strong><span>Hindu communities interpret shared texts and inherited practices in diverse ways.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="sanatanaMeaningTitle">
+                  <h3 id="sanatanaMeaningTitle">Understanding dharma</h3>
+                  <p><em>Dharma</em> can refer to sustaining order, ethical conduct, duties, teachings, law, virtue or the characteristic nature of something. In epics and philosophical texts, what is appropriate may depend on role, relationship, circumstance and the consequences of action. The Mahabharata repeatedly presents dharma as difficult to resolve through slogans alone.</p>
+                  <p>The word <em>sanātana</em> means enduring or eternal. The compound <em>Sanātana Dharma</em> is used in modern contexts to describe Hindu religious life and, in some textual or devotional settings, enduring principles of conduct and spiritual truth. Its use has changed over time; avoid assuming the phrase had one fixed meaning in every period.</p>
+                  <p class="spirit-purana-note">These notes are an introductory map, not a declaration of one universal Hindu doctrine. Scriptural interpretation is shaped by language, school, lineage, region and lived practice.</p>
+                </section>
+
+                <section id="sanatanaScriptures" class="spirit-purana-block" aria-labelledby="sanatanaScripturesTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="sanatanaScripturesTitle">A map of major scriptural sources</h3><p>Hindu traditions draw on different bodies of literature. The distinction between categories is useful, but traditions differ in how they rank and interpret them.</p></div>
+                  </div>
+                  <div class="spirit-purana-list spirit-sanatan-scriptures">
+                    <details><summary>Vedas and Shruti</summary><p>The Rig, Yajur, Sama and Atharva Vedas are revered as Shruti (“that which is heard”) in many traditions. Their associated literature includes Samhitas, Brahmanas, Aranyakas and Upanishads. The texts encompass hymns, ritual, recitation, reflection and philosophical inquiry; their branches and arrangements vary.</p></details>
+                    <details><summary>Upanishads and Vedanta</summary><p>The Upanishads explore the Self, ultimate reality, knowledge, consciousness and liberation. Vedanta schools—including Advaita, Vishishtadvaita and Dvaita—offer distinct readings of these sources and of the relationship between the individual self and Brahman.</p></details>
+                    <details><summary>Itihasa: Ramayana and Mahabharata</summary><p>The epics combine narrative, ethics, devotion, political thought and teaching. The Bhagavad Gita is a dialogue within the Mahabharata. The Ramayana has many Sanskrit, regional-language and performance traditions; tellings can differ substantially.</p></details>
+                    <details><summary>Puranas and Agamas</summary><p>Puranas preserve narrative, cosmology, genealogies, pilgrimage traditions, worship and teachings, with different texts emphasising different deities and communities. Agamas and related Tantric scriptures guide temple worship, iconography, ritual and contemplative practice in particular Shaiva, Shakta and Vaishnava traditions.</p></details>
+                    <details><summary>Dharmashastra and Sutra literature</summary><p>Dharmasutras and Dharmashastra works discuss conduct, social responsibilities, life stages, legal procedure and ritual from particular historical settings. They are interpreted differently across time and communities and should not be treated as a single timeless civil code.</p></details>
+                    <details><summary>Philosophical and devotional works</summary><p>Darshana literature, commentaries, stotras, bhakti poetry and works in Sanskrit and regional languages expand Hindu intellectual and devotional life. Their authority may be specific to a school, sampradaya or community rather than universally shared.</p></details>
+                  </div>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="sanatanaGoalsTitle">
+                  <h3 id="sanatanaGoalsTitle">The four purusharthas: aims of life</h3>
+                  <p>A widely taught framework describes four human aims. They are not always presented as equal in every school or stage of life; dharma provides an ethical context for pursuing worldly aims, while moksha is the central liberating goal in many philosophical traditions.</p>
+                  <div class="spirit-sanatan-aims">
+                    <article><strong>Dharma</strong><span>Ethical responsibility, right conduct and sustaining order.</span></article>
+                    <article><strong>Artha</strong><span>Material wellbeing, resources and responsible livelihood.</span></article>
+                    <article><strong>Kama</strong><span>Love, pleasure, beauty and legitimate human enjoyment.</span></article>
+                    <article><strong>Moksha</strong><span>Liberation from ignorance and bondage; its exact meaning varies by school.</span></article>
+                  </div>
+                  <p class="spirit-purana-note">This framework is a broad teaching model. It should not be used to reduce every Hindu life or text to the same sequence of goals.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="sanatanaPathsTitle">
+                  <h3 id="sanatanaPathsTitle">Paths of practice in the Bhagavad Gita and later traditions</h3>
+                  <p>The Bhagavad Gita presents multiple interrelated approaches to spiritual life. Later teachers and communities develop these paths in different ways; they are not mutually exclusive boxes.</p>
+                  <div class="spirit-sanatan-paths">
+                    <article><strong>Karma Yoga</strong><p>Disciplined action and responsibility, offering the fruits of work without being ruled by attachment. See Bhagavad Gita 2.47–48 and 3.19.</p></article>
+                    <article><strong>Bhakti Yoga</strong><p>Devotion, trust, remembrance and loving dedication to the Divine. The Gita discusses devotion especially in chapters 9–12.</p></article>
+                    <article><strong>Jnana Yoga</strong><p>Inquiry and discernment concerning the self, reality and the sources of ignorance. The Gita develops knowledge and wisdom across chapters 4 and 13–18.</p></article>
+                    <article><strong>Dhyana Yoga</strong><p>Meditative discipline and steadiness of mind, set out particularly in Bhagavad Gita chapter 6 and interpreted through many practices.</p></article>
+                  </div>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="sanatanaConceptsTitle">
+                    <h3 id="sanatanaConceptsTitle">Ideas often encountered</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Karma:</strong> action and its consequences; accounts differ on how karma shapes experience and how freedom is possible.</li>
+                      <li><strong>Samsara:</strong> the cycle of birth and death described in many Hindu traditions.</li>
+                      <li><strong>Moksha:</strong> liberation, understood as realisation, freedom, or loving nearness to the Divine depending on the school.</li>
+                      <li><strong>Atman and Brahman:</strong> central concepts in Upanishadic and Vedanta thought, interpreted differently across philosophical schools.</li>
+                      <li><strong>Ishvara and Devi:</strong> personal forms of the Divine are central to many devotional traditions; some schools understand ultimate reality in non-personal terms as well.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="sanatanaDiversityTitle">
+                    <h3 id="sanatanaDiversityTitle">Many schools, not one creed</h3>
+                    <p>Hindu traditions include the six classical darshanas commonly listed as Nyaya, Vaisheshika, Samkhya, Yoga, Mimamsa and Vedanta, as well as many Shaiva, Shakta, Vaishnava, Smarta and regional lineages. These labels overlap and do not capture every community.</p>
+                    <p>There is no single central authority or one universally accepted canon. Practices may be theistic, non-theistic, devotional, philosophical, ritual, contemplative or combinations of these. Respectful study makes room for disagreement and local practice.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="sanatanaLivingTitle">
+                  <h3 id="sanatanaLivingTitle">Dharma in daily life</h3>
+                  <div class="spirit-sanatan-living">
+                    <article><strong>Ahimsa</strong><span>Non-harm is an important ideal in many Hindu, Jain and Buddhist contexts, interpreted in relation to action and circumstance.</span></article>
+                    <article><strong>Satya</strong><span>Truthfulness is praised in many texts, alongside discernment about how truth is spoken and acted upon.</span></article>
+                    <article><strong>Dana and seva</strong><span>Giving, hospitality and service express generosity and responsibility in many traditions.</span></article>
+                    <article><strong>Sadhana</strong><span>Prayer, worship, study, meditation, pilgrimage and observance are practiced in diverse forms.</span></article>
+                  </div>
+                  <p class="spirit-purana-note">These are examples of recurring ideals, not a checklist that defines every Hindu. Duties and practices are understood through personal, family, community and philosophical contexts.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="sanatanaReferencesTitle">
+                  <h3 id="sanatanaReferencesTitle">Selected classical references for further study</h3>
+                  <div class="spirit-sanatan-references">
+                    <article><strong>Bhagavad Gita</strong><span>Chapters 2–3 on action and steadiness; 4 on knowledge; 6 on meditation; 9–12 on devotion; 13–18 on discernment, duty and liberation.</span></article>
+                    <article><strong>Principal Upanishads</strong><span>Chandogya 6 and Brihadaranyaka explore the Self and reality through dialogue; Katha considers death and the good; Isha reflects on renunciation and action.</span></article>
+                    <article><strong>Mahabharata</strong><span>Includes extended reflections on dharma, especially in the Shanti and Anushasana Parvas; the epic often presents ethical dilemmas rather than easy formulas.</span></article>
+                    <article><strong>Ramayana traditions</strong><span>Valmiki Ramayana and regional retellings explore duty, kingship, devotion, family and difficult choices through distinct literary and theological lenses.</span></article>
+                    <article><strong>Dharmasutras and Dharmashastra</strong><span>Historical sources for discussions of conduct, law and social duty; read with attention to their period, genre and later interpretation.</span></article>
+                    <article><strong>Bhakti and Agamic sources</strong><span>Puranas, Agamas, stotras and vernacular devotional works show how worship and theology developed within particular traditions.</span></article>
+                  </div>
+                </section>
+
+                <section class="spirit-purana-reading" aria-labelledby="sanatanaReadingTitle">
+                  <i class="bi bi-book-half" aria-hidden="true"></i>
+                  <div><h3 id="sanatanaReadingTitle">How to study these traditions responsibly</h3><p>Choose reputable translations with introductions and notes. Identify the text, genre, language, school and community in view; distinguish a passage’s setting from later commentary and modern interpretation. Compare sources, acknowledge disagreement, and approach living practices with respect. These notes are educational and do not replace guidance from a qualified teacher or community.</p></div>
+                </section>
+              </section>
+
+              <section id="ramaBhaktiGuide" class="spirit-puranas-guide spirit-rama-guide" aria-labelledby="ramaBhaktiTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Ramayana traditions · Devotion to Rama</span>
+                  <h2 id="ramaBhaktiTitle">A Detailed Guide to Rama Bhakti</h2>
+                  <p>Rama Bhakti is devotion to Rama, celebrated in many Hindu traditions as an embodiment of dharma, compassion, courage and ideal kingship, and revered by Vaishnava traditions as an avatar of Vishnu. The Ramayana has been retold in Sanskrit and many regional languages; its devotional meanings, characters and emphases vary across communities and lineages.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="ramaRamayanaTraditions">Explore Ramayana traditions <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-rama-facts">
+                  <article><strong>Bhakti and remembrance</strong><span>Devotion may be expressed through prayer, singing, reading, service and remembrance of Rama.</span></article>
+                  <article><strong>Dharma in action</strong><span>The Ramayana invites reflection on duty, loyalty, compassion, leadership and difficult choices.</span></article>
+                  <article><strong>Many retellings</strong><span>Regional Ramayanas carry distinct literary, theological and performance traditions.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="ramaBhaktiMeaningTitle">
+                  <h3 id="ramaBhaktiMeaningTitle">What is Rama Bhakti?</h3>
+                  <p><em>Bhakti</em> means devotion or loving dedication. Rama Bhakti can centre on Rama as a personal Lord, the righteous hero of the Ramayana, an accessible name for prayer, or an expression of Vishnu’s divine presence. Hanuman is honoured as an exemplary devotee in many traditions, while Sita is revered for her strength, dignity and devotion.</p>
+                  <p>For devotees, the Ramayana is more than a sequence of adventures: it is a source of prayer, ethical reflection, poetry, music, theatre and communal memory. Different tellings do not always agree on details, and each deserves to be understood in its own cultural setting.</p>
+                  <p class="spirit-purana-note">This guide offers a broad introduction rather than a single definitive interpretation. Rama, Sita and the Ramayana are understood in diverse ways across religious, regional and literary traditions.</p>
+                </section>
+
+                <section id="ramaRamayanaTraditions" class="spirit-purana-block" aria-labelledby="ramaTextsTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="ramaTextsTitle">Ramayana texts and traditions</h3><p>These are influential examples, not an exhaustive list. Language, structure, theology and performance differ from one retelling to another.</p></div>
+                    <span class="spirit-purana-count" aria-label="Six traditions">6 traditions</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-rama-list">
+                    <details><summary>Valmiki Ramayana</summary><p>A foundational Sanskrit epic traditionally attributed to Valmiki. Its kandas narrate Rama’s life, Sita’s abduction and search, the alliance with Hanuman and the vanara forces, the conflict in Lanka and Rama’s return. Recensions and scholarly readings vary.</p></details>
+                    <details><summary>Ramcharitmanas</summary><p>Tulsidas’s influential Awadhi retelling, especially cherished in North India. Its devotional vision, musical recitation and public performance have shaped Rama worship and popular religious culture.</p></details>
+                    <details><summary>Kamba Ramayanam</summary><p>Kamban’s celebrated Tamil epic, known for its poetic richness and distinctive Tamil literary and devotional imagination. It is not simply a word-for-word translation of Valmiki.</p></details>
+                    <details><summary>Adhyatma Ramayana</summary><p>A Sanskrit devotional and philosophical retelling associated with the Brahmanda Purana tradition. It presents Rama through a theological lens and is influential in several later retellings.</p></details>
+                    <details><summary>Regional and vernacular Ramayanas</summary><p>Works such as the Bengali Krittivasi Ramayana and other regional tellings adapt the story through local language, poetry, performance and devotional settings. Their variations are part of the tradition’s richness.</p></details>
+                    <details><summary>Living performance traditions</summary><p>Ramlila, Harikatha, bhajan, folk theatre, dance and temple storytelling bring Ramayana narratives into community life. Performances may draw on several texts and local customs.</p></details>
+                  </div>
+                  <p class="spirit-purana-note">A retelling may rearrange episodes, add or omit characters, or express a distinct theology. Compare versions with curiosity rather than assuming one is merely a copy of another.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="ramaCharactersTitle">
+                  <h3 id="ramaCharactersTitle">People and ideals in the story</h3>
+                  <div class="spirit-rama-characters">
+                    <article><strong>Rama</strong><p>Often portrayed as an exemplar of duty and kingship, while devotional traditions also revere him as divine.</p></article>
+                    <article><strong>Sita</strong><p>Remembered for courage, resolve and dignity; her story has inspired many interpretations and conversations.</p></article>
+                    <article><strong>Hanuman</strong><p>A beloved model of service, strength, humility, discernment and unwavering devotion to Rama.</p></article>
+                    <article><strong>Bharata and Lakshmana</strong><p>Figures through whom the epic explores loyalty, responsibility, kinship and difficult choices.</p></article>
+                  </div>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="ramaPracticesTitle">
+                    <h3 id="ramaPracticesTitle">Ways people practise Rama Bhakti</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Name remembrance:</strong> repeat or sing Rama’s name in a way that fits your personal or community tradition.</li>
+                      <li><strong>Reading and listening:</strong> read a trusted translation or listen to a recitation with context.</li>
+                      <li><strong>Bhajan and kirtan:</strong> join devotional singing at home, in a temple or in a community gathering.</li>
+                      <li><strong>Puja and festivals:</strong> observe household worship, Rama Navami or Diwali according to local custom.</li>
+                      <li><strong>Seva:</strong> express devotion through kindness, service, honesty and care for others.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="ramaReflectionTitle">
+                    <h3 id="ramaReflectionTitle">Reflecting on dharma with care</h3>
+                    <p>The Ramayana includes choices made under extraordinary pressures. Readers and traditions have interpreted these episodes differently, including questions about duty, justice, gender and leadership. A thoughtful reading makes room for these questions and for the voices of the different characters.</p>
+                    <p>Rather than reducing the epic to a single slogan, consider the dialogue, setting, consequences and the interpretation offered by the particular text or community you are studying.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="ramaReadingTitle">
+                  <i class="bi bi-brightness-alt-high" aria-hidden="true"></i>
+                  <div><h3 id="ramaReadingTitle">A respectful way to begin</h3><p>Choose a reliable translation or a retelling from a tradition you want to understand. Read its introduction, notice which version it follows, and explore differences without treating regional variations as errors. If joining a temple or community observance, follow local customs; for a personal practice, start simply with a prayer, reading or act of service.</p></div>
+                </section>
+              </section>
+
+              <section id="shivaSadhanaGuide" class="spirit-puranas-guide spirit-shiva-guide" aria-labelledby="shivaSadhanaTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Shaiva traditions · Devotion to Shiva</span>
+                  <h2 id="shivaSadhanaTitle">A Detailed Guide to Shiva Sadhana</h2>
+                  <p>Shiva Sadhana encompasses devotion, worship, meditation and study centred on Shiva. Across Hindu traditions, Shiva is approached as auspicious Lord, compassionate protector, master of yoga, cosmic dancer and the still awareness beyond change. Shaiva traditions are diverse: practices and theological understandings vary among communities, regions and lineages.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="shivaForms">Explore forms and symbols <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-shiva-facts">
+                  <article><strong>Devotion and discipline</strong><span>Prayer, puja, reflection and ethical living can all be part of a devotional path.</span></article>
+                  <article><strong>Many expressions</strong><span>Shiva is revered through forms, stories, sacred sites, the Linga and diverse Shaiva teachings.</span></article>
+                  <article><strong>Lineage matters</strong><span>Formal mantra initiation and advanced ritual practices belong to specific traditions.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="shivaApproachTitle">
+                  <h3 id="shivaApproachTitle">What is Shiva Sadhana?</h3>
+                  <p><em>Sadhana</em> means a disciplined spiritual practice. For some devotees, it is daily remembrance and simple worship; for others, it includes scriptural study, meditation or a lineage-specific observance. Many approach Shiva as a personal Lord and teacher, while philosophical traditions also speak of Shiva in relation to consciousness, reality and liberation.</p>
+                  <p>A steady, sincere practice is generally more meaningful than imitating complex rites. Household worship can be simple and adapted to one’s own custom; there is no single routine followed by every Shaiva or Hindu family.</p>
+                  <p class="spirit-purana-note">The descriptions here are introductory. Shaiva theology and ritual differ across traditions, and the same symbol or practice can carry more than one interpretation.</p>
+                </section>
+
+                <section id="shivaForms" class="spirit-purana-block" aria-labelledby="shivaFormsTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="shivaFormsTitle">Forms and symbols of Shiva</h3><p>These familiar forms offer ways into Shiva’s stories and devotional traditions; they are not an exhaustive list.</p></div>
+                    <span class="spirit-purana-count" aria-label="Seven forms and symbols">7 forms &amp; symbols</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-shiva-list">
+                    <details><summary>Shiva as Mahadeva</summary><p>“Great God,” a widely used name expressing Shiva’s supreme or all-encompassing status in many Shaiva traditions. Stories portray him as both an ascetic and a householder, beyond ordinary oppositions.</p></details>
+                    <details><summary>Nataraja</summary><p>Shiva as Lord of the Dance. The icon’s drum, gesture of protection, fire and dancing form are interpreted in Shaiva traditions as images of cosmic activity, transformation and release from ignorance.</p></details>
+                    <details><summary>Ardhanarishvara</summary><p>A form combining Shiva and Parvati, often contemplated as expressing the inseparability or complementarity of masculine and feminine principles. Interpretations differ by text and school.</p></details>
+                    <details><summary>Dakshinamurti</summary><p>Shiva as the silent teacher, associated with wisdom and instruction. The image is especially important in some Vedantic and Shaiva settings.</p></details>
+                    <details><summary>Bhairava</summary><p>A powerful and protective form of Shiva with distinct temple, regional and tantric traditions. Specific rites and mantras connected with Bhairava should be learned in their proper context.</p></details>
+                    <details><summary>Shiva Linga</summary><p>A sacred emblem and focus of worship, understood in different traditions through ideas such as Shiva’s presence, the unmanifest and the union of transcendent and immanent reality. It is not simply a literal portrait.</p></details>
+                    <details><summary>Mount Kailasa and the river Ganga</summary><p>Kailasa is revered in sacred geography as Shiva’s abode; the descent of Ganga is a celebrated story of Shiva receiving and bearing the river’s force. These images carry devotional, mythic and symbolic meaning.</p></details>
+                  </div>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="shivaTextsTitle">
+                  <h3 id="shivaTextsTitle">Texts and devotional sources</h3>
+                  <div class="spirit-shiva-texts">
+                    <article><strong>Shiva Purana</strong><p>A Purana centred on Shiva, with narratives, accounts of worship and teachings preserved in different recensions.</p></article>
+                    <article><strong>Linga Purana</strong><p>Explores the Linga, cosmology, Shiva’s forms and religious practice through a variety of narratives.</p></article>
+                    <article><strong>Vedic and Upanishadic sources</strong><p>Rudra appears in Vedic literature; later traditions connect Rudra and Shiva in complex ways. The Shvetashvatara Upanishad is particularly important in theistic readings.</p></article>
+                    <article><strong>Hymns and regional bhakti</strong><p>Shaiva devotional poetry includes the Tamil Tevaram and Tiruvacakam, Kashmir Shaiva works and many regional compositions.</p></article>
+                  </div>
+                  <p class="spirit-purana-note">Textual traditions are layered. A later devotional interpretation should not be presented as the only meaning of an earlier Vedic passage.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="shivaPracticesTitle">
+                    <h3 id="shivaPracticesTitle">Simple devotional practices</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Daily remembrance:</strong> offer a quiet prayer, reflection or a moment of gratitude.</li>
+                      <li><strong>Simple puja:</strong> worship an image or Linga according to household or temple custom, keeping the practice clean and respectful.</li>
+                      <li><strong>Hymn or name recitation:</strong> read a familiar stotra or repeat a name such as “Om Namah Shivaya” as a devotional practice.</li>
+                      <li><strong>Meditation:</strong> sit quietly with steady attention; use a method appropriate to your experience and tradition.</li>
+                      <li><strong>Ethical practice:</strong> cultivate truthfulness, compassion, restraint and care for others as part of spiritual life.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="shivaFestivalsTitle">
+                    <h3 id="shivaFestivalsTitle">Festivals and observances</h3>
+                    <p>Maha Shivaratri is a major night of worship for Shiva, observed through varied combinations of prayer, vigil, fasting and temple visits. Shravan month, Pradosha and local temple festivals are also important to many devotees.</p>
+                    <p>Calendar dates and observances depend on regional Panchang conventions. Fasting and night vigils are optional practices, not a measure of devotion; consider health, age and personal circumstances, and follow your family or community tradition.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="shivaReadingTitle">
+                  <i class="bi bi-moon-stars" aria-hidden="true"></i>
+                  <div><h3 id="shivaReadingTitle">A respectful way to begin</h3><p>Begin with a simple prayer, a reputable translation of a Shiva hymn, or a visit to a local temple. Learn the meaning and context of a practice before adopting it. Formal initiation, tantric rites, restricted mantras and elaborate ritual procedures should be learned from a qualified teacher in an established lineage rather than from snippets online.</p></div>
+                </section>
+              </section>
+
+              <section id="deviUpasanaGuide" class="spirit-puranas-guide spirit-devi-guide" aria-labelledby="deviUpasanaTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Shakta traditions · Devotion to the Divine Mother</span>
+                  <h2 id="deviUpasanaTitle">A Detailed Guide to Devi Upasana</h2>
+                  <p>Devi Upasana is worship and contemplative devotion directed toward Devi—the Goddess or Divine Mother. Across Hindu traditions, Devi may be approached as the supreme reality, as the power of the Divine, or through particular forms such as Durga, Lakshmi, Saraswati, Kali and Lalita. The practices, theology and customs are diverse, shaped by scripture, region, family tradition and sampradaya.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="deviForms">Explore forms of Devi <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-devi-facts">
+                  <article><strong>Many forms</strong><span>Goddess forms express different qualities and relationships with devotees.</span></article>
+                  <article><strong>Many paths</strong><span>Devotion may include prayer, puja, recitation, meditation, service or study.</span></article>
+                  <article><strong>Living traditions</strong><span>Regional customs and lineage-specific practices are not all interchangeable.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="deviMeaningTitle">
+                  <h3 id="deviMeaningTitle">What does Devi Upasana mean?</h3>
+                  <p><em>Upasana</em> means drawing near through worship, attention and practice. For many devotees, Devi is compassionate Mother, protector, teacher, source of abundance, or the dynamic power (Shakti) of existence. In Shakta philosophies, the Goddess may be understood as ultimate reality itself; other Hindu traditions honour Devi in relation to a wider understanding of the Divine.</p>
+                  <p>Devotion can be both personal and communal: a simple daily prayer at home, a temple visit, a festival, a study of sacred hymns, or a formal practice learned within a lineage. There is no single practice that represents every Hindu household or Shakta community.</p>
+                  <p class="spirit-purana-note">The descriptions here are introductory. A form of Devi may be understood differently in different texts and traditions; no short summary can define all Shakta theology.</p>
+                </section>
+
+                <section id="deviForms" class="spirit-purana-block" aria-labelledby="deviFormsTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="deviFormsTitle">Forms of Devi and their associations</h3><p>These are common devotional associations, not rigid boundaries. Traditions may identify forms with one another or explain them in distinct ways.</p></div>
+                    <span class="spirit-purana-count" aria-label="Eight forms">8 forms</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-devi-list">
+                    <details><summary>Durga</summary><p>Revered as a protector who confronts forces of disorder and restores balance. Durga Puja and Navaratri celebrations honour her in varied regional forms.</p></details>
+                    <details><summary>Lakshmi</summary><p>Honoured in connection with auspiciousness, flourishing, generosity and wellbeing. Her worship is especially prominent during Diwali and other regional observances.</p></details>
+                    <details><summary>Saraswati</summary><p>Associated with learning, eloquence, music, arts and discernment. Vasant Panchami is a well-known occasion for Saraswati worship in many communities.</p></details>
+                    <details><summary>Kali</summary><p>A powerful form honoured in Shakta traditions, often associated with time, transformation, protection and freedom from fear. Her iconography and theology invite contextual study.</p></details>
+                    <details><summary>Parvati</summary><p>Worshipped as a loving and powerful Goddess, consort of Shiva and mother of Ganesha and Skanda in many traditions. She appears through numerous regional and scriptural forms.</p></details>
+                    <details><summary>Lalita Tripurasundari</summary><p>A central form in Sri Vidya traditions, associated with beauty, sovereignty and the unity of the manifest and transcendent. Formal Sri Vidya practice is lineage-based.</p></details>
+                    <details><summary>Mahishasuramardini</summary><p>The warrior form of the Goddess who defeats Mahishasura, celebrated in the Devi Mahatmya. Her story is central to many Durga Puja and Navaratri traditions.</p></details>
+                    <details><summary>Navadurga</summary><p>The nine celebrated forms of Durga honoured across the nine nights of Sharad Navaratri in many regions. Names, narratives and daily customs can vary.</p></details>
+                  </div>
+                  <p class="spirit-purana-note">The Dashamahavidya—the “ten great wisdom” forms—is another important Shakta grouping. It is a distinct framework, not simply another name for the Navadurga; its teachings and ritual practices are traditionally studied with qualified guidance.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="deviTextsTitle">
+                  <h3 id="deviTextsTitle">Texts and devotional literature</h3>
+                  <div class="spirit-devi-texts">
+                    <article><strong>Devi Mahatmya</strong><p>A celebrated section of the Markandeya Purana, also known as the Durga Saptashati or Chandi Path. It narrates the Goddess’s victories over forces of disorder and is recited in many Navaratri traditions.</p></article>
+                    <article><strong>Devi Bhagavata Purana</strong><p>A Purana with a strong focus on Devi as supreme Goddess, including narratives, theology and devotional instruction. It is distinct from the Bhagavata Purana.</p></article>
+                    <article><strong>Devi Upanishads</strong><p>Texts such as the Devi Upanishad express Goddess-centred theology through the language and contemplative concerns of the Upanishadic tradition.</p></article>
+                    <article><strong>Stotras and regional works</strong><p>Hymns, vrata stories, temple traditions and vernacular poetry carry devotion to Devi across regions and communities.</p></article>
+                  </div>
+                  <p class="spirit-purana-note">Recitation, pronunciation, ritual use and interpretation vary. For formal patha or mantra practice, follow the text’s tradition and seek a knowledgeable teacher.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="deviPracticesTitle">
+                    <h3 id="deviPracticesTitle">Common devotional practices</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Simple puja:</strong> offer a clean space, a lamp or flowers where appropriate, and a sincere prayer according to household custom.</li>
+                      <li><strong>Stotra or name recitation:</strong> read a familiar hymn or names of the Goddess from a reliable edition.</li>
+                      <li><strong>Meditation and reflection:</strong> contemplate qualities such as courage, compassion, wisdom or generosity.</li>
+                      <li><strong>Festival observance:</strong> join local Navaratri, Durga Puja, Lakshmi Puja or Saraswati Puja customs respectfully.</li>
+                      <li><strong>Seva and dana:</strong> express devotion through care, hospitality, learning and service to others.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="deviFestivalsTitle">
+                    <h3 id="deviFestivalsTitle">Festivals and regional observances</h3>
+                    <p>Navaratri is observed in different ways across India and the diaspora: Durga Puja in Bengal and neighbouring regions, Garba and Dandiya in Gujarat, Bommai Golu in parts of South India, and other local forms. Vasant Panchami, Lakshmi Puja, and temple-specific Goddess festivals are also important to many communities.</p>
+                    <p>Dates follow regional lunar calendars and local customs. Fasting rules, offerings, colours and daily observances are family- and community-specific; choose practices suitable for your health and circumstances.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="deviReadingTitle">
+                  <i class="bi bi-flower1" aria-hidden="true"></i>
+                  <div><h3 id="deviReadingTitle">A respectful way to begin</h3><p>Begin with a simple prayer or a reputable introduction to the Devi Mahatmya, and learn the context of the form you are worshipping. Participate in local customs with respect, avoid treating sacred mantras as casual decoration, and do not assume that advanced rites are suitable for self-teaching. When seeking formal mantra, yantra or tantric practice, learn from a qualified teacher in an established tradition.</p></div>
+                </section>
+              </section>
+
+              <section id="vedicWisdomGuide" class="spirit-puranas-guide spirit-vedic-guide" aria-labelledby="vedicWisdomTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Shruti · Vedic traditions</span>
+                  <h2 id="vedicWisdomTitle">A Detailed Guide to Vedic Wisdom</h2>
+                  <p>The Vedas are among the foundational sacred collections of Hindu traditions. Preserved through highly disciplined oral transmission and diverse recensions, they contain hymns, ritual formulas, melodies, explanations of rites and contemplative teachings. “Vedic wisdom” is not one single doctrine: the texts and the many traditions that interpret them have developed across centuries.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="vedicFourVedas">Explore the four Vedas <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-vedic-facts">
+                  <article><strong>Oral preservation</strong><span>Precise recitation methods helped preserve Vedic texts across generations.</span></article>
+                  <article><strong>Many recensions</strong><span>Different shakhas preserve distinct textual and recitational lineages.</span></article>
+                  <article><strong>Text and practice</strong><span>Vedic traditions include ritual, reflection, learning, devotion and philosophical inquiry.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="vedicStructureTitle">
+                  <h3 id="vedicStructureTitle">How Vedic literature is organised</h3>
+                  <p>Each Veda has layers of literature associated with it. These are useful study categories, but their contents and relationships are not identical across every Vedic branch. The Upanishads are often called Vedanta—the “end” or culmination of the Veda—because of their position and philosophical focus.</p>
+                  <div class="spirit-vedic-layers">
+                    <article><span>01</span><strong>Samhitas</strong><p>Collections of mantras, hymns and other sacred verses.</p></article>
+                    <article><span>02</span><strong>Brahmanas</strong><p>Explanations of ritual performance, meaning and ceremonial context.</p></article>
+                    <article><span>03</span><strong>Aranyakas</strong><p>“Forest” texts that often bridge ritual reflection and contemplative interpretation.</p></article>
+                    <article><span>04</span><strong>Upanishads</strong><p>Teachings that inquire into the Self, reality, knowledge and liberation.</p></article>
+                  </div>
+                  <p class="spirit-purana-note">This fourfold outline is a broad teaching framework, not a claim that every Veda or shakha has four separate, neatly bounded books.</p>
+                </section>
+
+                <section id="vedicFourVedas" class="spirit-purana-block" aria-labelledby="vedicFourVedasTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="vedicFourVedasTitle">The four Vedas</h3><p>Each Veda has its own character, while their traditions overlap and are connected through ritual, recitation and later interpretation.</p></div>
+                    <span class="spirit-purana-count" aria-label="Four Vedas">4 Vedas</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-vedic-list">
+                    <details><summary>Rig Veda</summary><p>A collection of hymns (suktas) addressed to deities and powers such as Agni, Indra, Soma, Ushas and Varuna. Its verses include praise, prayer, cosmological reflection and poetic inquiry. It is central to several later Vedic traditions.</p></details>
+                    <details><summary>Yajur Veda</summary><p>Closely associated with the formulas and procedures of Vedic sacrifice (yajna). Its Shukla (White) and Krishna (Black) traditions arrange and explain mantra and ritual material in different ways.</p></details>
+                    <details><summary>Sama Veda</summary><p>Centres on chants and melodies used in liturgical performance. Many of its verses are also found in the Rig Veda, arranged for singing according to the Sama Vedic tradition.</p></details>
+                    <details><summary>Atharva Veda</summary><p>Contains hymns, prayers and ritual material addressing a broad range of concerns, including wellbeing, household life, protection, kingship and philosophical reflection. Its recensions and place in Vedic study have their own history.</p></details>
+                  </div>
+                  <p class="spirit-purana-note">These summaries are introductory. The Vedas are extensive, and no short description can capture their full ritual, poetic, linguistic or theological richness.</p>
+                </section>
+
+                <section class="spirit-purana-block" aria-labelledby="vedangasTitle">
+                  <h3 id="vedangasTitle">The six Vedangas: supporting disciplines</h3>
+                  <p>Vedangas are auxiliary fields traditionally studied to preserve, recite, interpret and apply Vedic learning. Their methods developed across distinct bodies of scholarship.</p>
+                  <div class="spirit-vedic-vedangas">
+                    <article><strong>Shiksha</strong><span>Sounds, pronunciation and recitation.</span></article>
+                    <article><strong>Chandas</strong><span>Meter and the structure of Vedic verse.</span></article>
+                    <article><strong>Vyakarana</strong><span>Grammar and linguistic analysis.</span></article>
+                    <article><strong>Nirukta</strong><span>Explanation of words and Vedic vocabulary.</span></article>
+                    <article><strong>Kalpa</strong><span>Ritual procedure and associated practice.</span></article>
+                    <article><strong>Jyotisha</strong><span>Traditional calendrical and astronomical timing connected with ritual observance.</span></article>
+                  </div>
+                  <p class="spirit-purana-note">Jyotisha is traditionally counted among the six Vedangas. The later development of horoscopy and predictive astrology is a broader history and should not be reduced to the brief ritual-timing role described here.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="vedicThemesTitle">
+                    <h3 id="vedicThemesTitle">Ideas and practices in Vedic traditions</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Rta:</strong> cosmic order and the patterns that sustain life and the world.</li>
+                      <li><strong>Yajna:</strong> offering and reciprocal relationship, expressed through ritual and broader reflections on duty.</li>
+                      <li><strong>Mantra and sound:</strong> carefully transmitted speech, meter, recitation and sacred expression.</li>
+                      <li><strong>Inquiry:</strong> questions about origins, knowledge, the self and the nature of reality.</li>
+                      <li><strong>Transmission:</strong> disciplined learning, teacher-student lineages and community practice.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="vedicContextTitle">
+                    <h3 id="vedicContextTitle">Reading with historical and cultural context</h3>
+                    <p>Vedic texts were composed, arranged and transmitted over a long period in languages and social settings different from our own. Translation choices matter, and not every hymn is a simple statement of one universally agreed belief.</p>
+                    <p>Read reliable translations with scholarly notes and, where useful, traditional commentaries. Distinguish the words of a hymn, its ritual setting, later philosophical interpretation and modern historical analysis.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="vedicReadingTitle">
+                  <i class="bi bi-book-half" aria-hidden="true"></i>
+                  <div><h3 id="vedicReadingTitle">A respectful way to begin</h3><p>Start with a trusted introduction to the Vedas and a small selection of translated hymns, such as the opening Agni hymn of the Rig Veda. Learn about meter, deities and ritual context before drawing conclusions. For recitation or ritual practice, seek guidance from a knowledgeable teacher and respect the distinct traditions that preserve these teachings.</p></div>
+                </section>
+              </section>
+
+              <section id="upanishadsGuide" class="spirit-puranas-guide spirit-upanishads-guide" aria-labelledby="upanishadsGuideTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Vedic wisdom · Vedanta</span>
+                  <h2 id="upanishadsGuideTitle">A Detailed Guide to the Upanishads</h2>
+                  <p>The Upanishads are philosophical and contemplative teachings preserved within the Vedas. Often presented as dialogues between teachers and students, seekers and sages, they explore the nature of the self, ultimate reality, knowledge, action, meditation and liberation. They are foundational sources for Vedanta, whose traditions interpret their teachings in different ways.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="upanishadsMahavakyas">Explore four celebrated teachings <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts spirit-upanishads-facts">
+                  <article><strong>Part of the Vedas</strong><span>Upanishadic texts are associated with Vedic traditions and are revered as Shruti in Hindu traditions.</span></article>
+                  <article><strong>Dialogue and inquiry</strong><span>Questions, stories, teaching conversations and contemplative instructions are common forms.</span></article>
+                  <article><strong>Many interpretations</strong><span>Advaita, Vishishtadvaita, Dvaita and other Vedanta schools read key passages through distinct philosophical frameworks.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="upanishadMeaningTitle">
+                  <h3 id="upanishadMeaningTitle">What does “Upanishad” mean?</h3>
+                  <p>The word is traditionally associated with sitting near a teacher for instruction. Upanishadic literature is not a single book or one uniform system: it consists of many texts attached to different Vedic branches, composed and transmitted over a long period. Some are among the oldest layers of Indian philosophical literature; others are later works with their own devotional, yogic or renunciant focus.</p>
+                  <p class="spirit-purana-note">The common translation “secret teaching” is a traditional interpretive gloss, not a complete account of the word’s history. Texts, dates and classifications vary, and exact dating is often debated.</p>
+                </section>
+
+                <section id="upanishadsMahavakyas" class="spirit-purana-block" aria-labelledby="upanishadsMahavakyaTitle">
+                  <h3 id="upanishadsMahavakyaTitle">Four celebrated Mahavakyas</h3>
+                  <p>These short statements are especially important in Advaita Vedanta teaching lineages. Their meaning is studied in context, and Vedanta schools do not all interpret them in the same way.</p>
+                  <div class="spirit-upanishads-mahavakyas">
+                    <article><span lang="sa">प्रज्ञानं ब्रह्म</span><strong>Prajnanam Brahma</strong><small>“Consciousness is Brahman.”</small><span>Aitareya Upanishad · Rig Veda</span></article>
+                    <article><span lang="sa">अहं ब्रह्मास्मि</span><strong>Aham Brahmasmi</strong><small>“I am Brahman.”</small><span>Brihadaranyaka Upanishad · Shukla Yajur Veda</span></article>
+                    <article><span lang="sa">तत् त्वम् असि</span><strong>Tat Tvam Asi</strong><small>“That thou art.”</small><span>Chandogya Upanishad · Sama Veda</span></article>
+                    <article><span lang="sa">अयम् आत्मा ब्रह्म</span><strong>Ayam Atma Brahma</strong><small>“This self is Brahman.”</small><span>Mandukya Upanishad · Atharva Veda</span></article>
+                  </div>
+                </section>
+
+                <section id="upanishadTexts" class="spirit-purana-block" aria-labelledby="upanishadsTextsTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="upanishadsTextsTitle">Important Upanishads to know</h3><p>These introductions are a starting point, not an exhaustive catalogue. “Principal” lists differ; ten are commonly highlighted in Vedanta study, while broader lists include additional early and later Upanishads.</p></div>
+                    <span class="spirit-purana-count" aria-label="13 introductions">13 introductions</span>
+                  </div>
+                  <div class="spirit-purana-list spirit-upanishads-list">
+                    <details><summary>Isha (Ishavasya) Upanishad</summary><p>A brief text on the relationship between the world, the self and the Divine. Its opening teaching holds together renunciation and responsible engagement, and its verses invite careful reflection on knowledge and action.</p></details>
+                    <details><summary>Kena Upanishad</summary><p>Asks what power enables the mind to think, speech to speak and the senses to function. Through a teaching story about the devas and a mysterious presence, it points beyond ordinary concepts of the ultimate.</p></details>
+                    <details><summary>Katha Upanishad</summary><p>Follows Nachiketas, who questions Yama about death and what lies beyond it. Its chariot image, teaching on the Self and distinction between the pleasant and the truly good make it a widely read introduction.</p></details>
+                    <details><summary>Prashna Upanishad</summary><p>Six students approach the sage Pippalada with questions about life, breath, the cosmic powers, meditation, sleep and the sacred syllable Om. Each answer is given within a structured teacher-student dialogue.</p></details>
+                    <details><summary>Mundaka Upanishad</summary><p>Distinguishes higher knowledge from knowledge of particular subjects, then explores the imperishable reality through the image of two birds on one tree. It is also a source for the well-known image of truth as the final victor.</p></details>
+                    <details><summary>Mandukya Upanishad</summary><p>A concise inquiry into Om and the four states of consciousness: waking, dreaming, deep sleep and the transcendent fourth (turiya). It has a particularly influential place in Advaita Vedanta.</p></details>
+                    <details><summary>Taittiriya Upanishad</summary><p>Includes teachings on education, ethical conduct, bliss and the layers of human experience often called the five koshas. Its student’s benediction is traditionally recited at the completion of study.</p></details>
+                    <details><summary>Aitareya Upanishad</summary><p>Reflects on creation, life and consciousness. Its statement “Prajnanam Brahma” is one of the four Mahavakyas highlighted in Advaita Vedanta traditions.</p></details>
+                    <details><summary>Chandogya Upanishad</summary><p>A large and varied text containing teachings on Om, meditation, ethical life and the nature of reality. The dialogue between Uddalaka and Shvetaketu gives the famous instruction “Tat Tvam Asi.”</p></details>
+                    <details><summary>Brihadaranyaka Upanishad</summary><p>One of the most extensive early Upanishads, with dialogues on the Self, knowledge, ritual and ultimate reality. Its teachers include Yajnavalkya and Maitreyi; “Aham Brahmasmi” appears in its received text.</p></details>
+                    <details><summary>Shvetashvatara Upanishad</summary><p>Explores the source of the cosmos, the Self, meditation and the Divine, using language that has been important in theistic and devotional Vedanta readings as well as other philosophical interpretations.</p></details>
+                    <details><summary>Kaushitaki Upanishad</summary><p>Reflects on consciousness, life-breath and the journey after death through a series of teachings and dialogues. It is associated with the Rig Veda tradition.</p></details>
+                    <details><summary>Maitri (Maitrayaniya) Upanishad</summary><p>A later principal Upanishad with discussions of the self, time, meditation, the qualities of life and liberation. Its chapters reflect a range of philosophical and contemplative concerns.</p></details>
+                  </div>
+                  <p class="spirit-purana-note">Lists of principal Upanishads are not identical. The Muktika tradition, for example, gives a list of 108; that list should not be confused with a universally agreed historical canon.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="upanishadsThemesTitle">
+                    <h3 id="upanishadsThemesTitle">Questions and themes</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Atman and Brahman:</strong> What is the deepest self, and how is it related to ultimate reality?</li>
+                      <li><strong>Knowledge and liberation:</strong> How can understanding, insight and disciplined inquiry free a person from ignorance?</li>
+                      <li><strong>Consciousness and life:</strong> What are waking, dream and deep sleep, and what is the role of prana?</li>
+                      <li><strong>Ethical living:</strong> How should truthfulness, self-restraint, generosity and responsibility guide a life of learning?</li>
+                      <li><strong>Meditation and Om:</strong> How can contemplation and sacred sound support attention and spiritual inquiry?</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="upanishadsPracticeTitle">
+                    <h3 id="upanishadsPracticeTitle">Study, practice and Jyotisha</h3>
+                    <p>The Upanishads are primarily philosophical and contemplative texts, not a handbook for horoscope interpretation. Some passages discuss cosmic order, time, ritual or celestial imagery, but technical Jyotisha methods are treated in their own textual traditions.</p>
+                    <p>Traditional study often combines careful reading, reflection and guidance from a qualified teacher. A quotation is best understood within the whole dialogue and the commentary tradition through which it is being read.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="upanishadsReadingTitle">
+                  <i class="bi bi-book-half" aria-hidden="true"></i>
+                  <div><h3 id="upanishadsReadingTitle">A beginner’s reading path</h3><p>Start with a clear translation and introduction to the Katha or Isha Upanishad, then explore the Kena or Mundaka. Read the Chandogya and Brihadaranyaka with a guide, since their length and layered dialogues reward context. Compare reputable commentaries, note where schools differ, and treat concise statements such as the Mahavakyas as invitations to study rather than stand-alone slogans.</p></div>
+                </section>
+              </section>
+
+              <section id="puranasGuide" class="spirit-puranas-guide" aria-labelledby="puranasGuideTitle" tabindex="-1">
+                <header class="spirit-puranas-header">
+                  <span class="spirit-puranas-kicker">Hindu Scriptures · Itihasa-Purana tradition</span>
+                  <h2 id="puranasGuideTitle">A Detailed Guide to the Puranas</h2>
+                  <p>The Puranas are a broad and living body of Sanskrit and vernacular sacred literature. Through stories, dialogue, cosmology, genealogies, pilgrimage traditions and teachings on dharma and devotion, they make religious ideas accessible to different communities and eras.</p>
+                  <a class="spirit-puranas-jump" href="#spirituality" data-spirit-scroll="puranasMahapuranas">Explore the 18 Mahapuranas <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+                </header>
+
+                <div class="spirit-puranas-facts">
+                  <article><strong>Many traditions</strong><span>Different sampradayas and regions preserve distinct readings and emphases.</span></article>
+                  <article><strong>Story and teaching</strong><span>Narratives often explain ideals through the lives of devas, sages, kings and devotees.</span></article>
+                  <article><strong>Living texts</strong><span>Manuscripts and editions can differ; a Purana is not always one uniform, fixed text.</span></article>
+                </div>
+
+                <section class="spirit-purana-block" aria-labelledby="puranasLakshanaTitle">
+                  <h3 id="puranasLakshanaTitle">What makes a Purana? The five lakshanas</h3>
+                  <p>A familiar definition describes five subjects (pancha-lakshana). Individual works vary: some include these themes at length, while others develop a much broader set of teachings.</p>
+                  <ol class="spirit-purana-lakshanas">
+                    <li><strong>Sarga</strong><span>Primary creation and the emergence of the cosmos.</span></li>
+                    <li><strong>Pratisarga</strong><span>Cycles of renewal, dissolution and re-creation.</span></li>
+                    <li><strong>Vamsha</strong><span>Lineages of devas, sages and other ancestral figures.</span></li>
+                    <li><strong>Manvantara</strong><span>The successive eras associated with Manus and cosmic cycles.</span></li>
+                    <li><strong>Vamshanucharita</strong><span>Accounts of dynasties and the deeds of their rulers.</span></li>
+                  </ol>
+                  <p class="spirit-purana-note">This is a traditional framework, not a checklist that every Purana follows in the same way. Some texts describe ten characteristics or organise their material differently.</p>
+                </section>
+
+                <section id="puranasMahapuranas" class="spirit-purana-block" aria-labelledby="puranasListTitle">
+                  <div class="spirit-purana-heading">
+                    <div><h3 id="puranasListTitle">The 18 Mahapuranas</h3><p>Select a title for a brief introduction. The list below follows a commonly used enumeration; order, naming and textual contents vary across traditions.</p></div>
+                    <span class="spirit-purana-count" aria-label="18 texts">18 texts</span>
+                  </div>
+                  <div class="spirit-purana-list">
+                    <details><summary>Brahma Purana</summary><p>A wide-ranging work covering creation, sacred geography, pilgrimage and devotional subjects. Its received text includes extensive material on holy places.</p></details>
+                    <details><summary>Padma Purana</summary><p>Explores creation, dharma, pilgrimage, sacred observances and devotion. Its books and recensions show substantial variation.</p></details>
+                    <details><summary>Vishnu Purana</summary><p>A major Vaishnava Purana presenting cosmology, cycles of time, lineages, accounts of Vishnu's avatars and teachings on dharma and liberation.</p></details>
+                    <details><summary>Shiva Purana</summary><p>Centres on Shiva, his forms and stories, worship, sacred places and teachings. Its divisions and readings differ among editions and Shaiva traditions.</p></details>
+                    <details><summary>Bhagavata Purana</summary><p>Celebrated for its devotional accounts of Vishnu and Krishna, teachings on bhakti, the stories of devotees, and its account of the nine forms of devotion.</p></details>
+                    <details><summary>Narada Purana</summary><p>A devotional and encyclopedic work associated with Narada, with material on worship, sacred observances, pilgrimage and religious learning.</p></details>
+                    <details><summary>Markandeya Purana</summary><p>A diverse collection of teachings and narratives. It is especially known for the Devi Mahatmya, a foundational text of Goddess devotion included in its received tradition.</p></details>
+                    <details><summary>Agni Purana</summary><p>An encyclopedic Purana framed as instruction from Agni. Its subjects include ritual, iconography, polity, literature and other branches of traditional learning.</p></details>
+                    <details><summary>Bhavishya Purana</summary><p>Contains material on dharma, observances and dynastic or historical traditions. Its layered textual history means claims framed as predictions need careful context.</p></details>
+                    <details><summary>Brahmavaivarta Purana</summary><p>A Vaishnava work especially associated with Krishna and Radha, alongside accounts of creation, divine forms and the Goddess.</p></details>
+                    <details><summary>Linga Purana</summary><p>Explores Shiva and the symbolism of the Linga through cosmology, myths, worship instructions and accounts of sacred practice.</p></details>
+                    <details><summary>Varaha Purana</summary><p>Uses the Varaha form of Vishnu as a narrative frame for teachings on dharma, sacred places, worship and cosmological themes.</p></details>
+                    <details><summary>Skanda Purana</summary><p>A very large and diverse Purana connected with Shiva and Skanda. Its many sections include extensive pilgrimage and sacred-place traditions, often preserved in regional forms.</p></details>
+                    <details><summary>Vamana Purana</summary><p>Includes the account of Vishnu's Vamana avatar as well as narratives and teachings connected with Shiva, sacred geography and dharma.</p></details>
+                    <details><summary>Kurma Purana</summary><p>Framed through Vishnu's Kurma avatar, it brings together cosmology, religious teaching, worship and accounts of Shaiva and Vaishnava traditions.</p></details>
+                    <details><summary>Matsya Purana</summary><p>Known for the Matsya avatar and the survival of sacred knowledge through a cosmic flood, as well as material on kingship, ritual and temple traditions.</p></details>
+                    <details><summary>Garuda Purana</summary><p>Presented as dialogue between Vishnu and Garuda, it discusses cosmology, devotion, rites and beliefs about death and the afterlife. Its funeral passages are influential in some Hindu communities.</p></details>
+                    <details><summary>Brahmanda Purana</summary><p>Addresses the cosmic whole, creation and lineages. Some recensions include the Lalitopakhyana, an important narrative in Goddess traditions.</p></details>
+                  </div>
+                  <p class="spirit-purana-note">These introductions are brief orientation, not a substitute for a translation or a teacher. The boundaries and contents of Purana texts may vary by manuscript, edition and community.</p>
+                </section>
+
+                <div class="spirit-purana-columns">
+                  <section class="spirit-purana-block" aria-labelledby="puranasThemesTitle">
+                    <h3 id="puranasThemesTitle">Themes you will encounter</h3>
+                    <ul class="spirit-purana-themes">
+                      <li><strong>Cosmos and time:</strong> creation, dissolution, yugas and recurring cycles.</li>
+                      <li><strong>Dharma and leadership:</strong> duties, ethical choices, generosity and the responsibilities of rulers and householders.</li>
+                      <li><strong>Bhakti and worship:</strong> devotion, vows, festivals, prayers and forms of divine grace.</li>
+                      <li><strong>Sacred geography:</strong> tirthas, rivers, temples and the traditions attached to particular places.</li>
+                      <li><strong>Lineage and memory:</strong> genealogies and stories that connect communities to a sacred past.</li>
+                    </ul>
+                  </section>
+                  <section class="spirit-purana-block spirit-purana-jyotisha" aria-labelledby="puranasJyotishaTitle">
+                    <h3 id="puranasJyotishaTitle">Puranas and Jyotisha</h3>
+                    <p>Some Puranas discuss cosmic time, celestial bodies, calendars, auspicious observances or the symbolism of the grahas. These references offer religious and cosmological context; they are not a replacement for technical Jyotisha works when studying calculation methods, chart interpretation or predictive rules.</p>
+                    <p>For a thoughtful reading, distinguish narrative, theology, ritual instruction and technical astronomy or astrology. The purpose and genre of a passage matter.</p>
+                  </section>
+                </div>
+
+                <section class="spirit-purana-reading" aria-labelledby="puranasReadingTitle">
+                  <i class="bi bi-book-half" aria-hidden="true"></i>
+                  <div><h3 id="puranasReadingTitle">A respectful way to begin</h3><p>Choose a Purana that speaks to your interest, use a reputable translation with an introduction and notes, and read the story in its context. Compare interpretations where traditions differ, and approach difficult or unfamiliar passages with curiosity rather than treating every episode as a literal historical record.</p></div>
+                </section>
               </section>
             </div>
 
@@ -1334,6 +2496,47 @@
           <p id="accountWelcome" class="account-welcome"></p>
           <dl id="accountProfileDetails" class="account-profile-details"></dl>
           <button id="accountSavedChartsButton" class="btn btn-outline-primary" type="button">My Saved Charts</button>
+        </div>
+      </section>
+
+      <section id="gemsCrystals" class="main-section gems-page d-none" aria-labelledby="gemPageTitle">
+        <div class="gems-shell">
+          <nav class="gems-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">›</span><span>Learn</span><span aria-hidden="true">›</span><span aria-current="page">Gems &amp; Crystals</span></nav>
+          <header class="gems-hero">
+            <span class="gems-hero-planet" aria-hidden="true"></span>
+            <span class="gems-hero-wheel" aria-hidden="true"></span>
+            <div class="gems-hero-copy">
+              <h1 id="gemPageTitle">Gems &amp; Crystals Guide</h1>
+              <p>Vedic Astrology · Properties · Selection · Wearing · Care</p>
+            </div>
+            <div id="gemHeroGems" class="gems-hero-gems" aria-hidden="true"></div>
+          </header>
+          <ul class="gems-features">
+            <li><i class="bi bi-gem" aria-hidden="true"></i><span><strong>Classical Guidance</strong><small>Based on Vedic texts</small></span></li>
+            <li><button type="button" data-quick="recommend"><i class="bi bi-person-check" aria-hidden="true"></i><span><strong>Personalized Suggestion</strong><small>As per your birth chart</small></span></button></li>
+            <li><button type="button" data-quick="identify"><i class="bi bi-shield-check" aria-hidden="true"></i><span><strong>Authenticity Tips</strong><small>Identify genuine stones</small></span></button></li>
+            <li><i class="bi bi-flower1" aria-hidden="true"></i><span><strong>Holistic Wellbeing</strong><small>Gems, crystals and energy balance</small></span></li>
+          </ul>
+          <h2 class="gems-heading"><span>Explore the Guide</span></h2>
+          <div id="gemTabs" class="gem-tabs" role="tablist" aria-label="Gems and crystals guide sections"></div>
+          <div id="gemPanel" class="gem-panel" role="tabpanel" tabindex="-1"></div>
+          <aside class="gems-crystal-banner" aria-label="Crystals">
+            <div id="gemCrystalBanner" class="gems-banner-art" aria-hidden="true"></div>
+            <div class="gems-banner-copy">
+              <h2>Crystals for Mind, Health &amp; Spiritual Growth</h2>
+              <p>Explore natural crystals used for focus, calm, protection and reflection.</p>
+            </div>
+            <button type="button" class="gems-banner-btn" data-open-tab="crystals">Explore Crystals <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+          </aside>
+          <h2 class="gems-heading"><span>Quick Guides</span></h2>
+          <div class="gems-quick-grid">
+            <button type="button" data-quick="references" aria-expanded="false"><i class="bi bi-book" aria-hidden="true"></i><span><strong>Classical References</strong><small>(Brihat Samhita, Ratna Pariksha, etc.)</small></span></button>
+            <button type="button" data-quick="recommend" aria-expanded="false"><i class="bi bi-file-earmark-text" aria-hidden="true"></i><span><strong>Gem Recommendation</strong><small>from Your Kundli</small></span></button>
+            <button type="button" data-quick="identify" aria-expanded="false"><i class="bi bi-shield-check" aria-hidden="true"></i><span><strong>How to Identify</strong><small>Authentic Gems</small></span></button>
+            <button type="button" data-quick="videos" aria-expanded="false"><i class="bi bi-play-circle" aria-hidden="true"></i><span><strong>Videos &amp; Learning</strong><small>Gems, Crystals &amp; Remedies</small></span></button>
+          </div>
+          <div id="gemQuickPanel" class="gem-quick-panel d-none" role="region" aria-label="Quick guide details" aria-live="polite"></div>
+          <p class="gems-disclaimer">This page shares traditional beliefs for learning and reflection. It is not medical, legal or financial advice, and results are not guaranteed. Consult a qualified astrologer before wearing a gemstone.</p>
         </div>
       </section>
 
@@ -1624,11 +2827,12 @@
               <tr><th scope="row">Jupiter</th><td>Guru (Brihaspati)</td><td>Sagittarius, Pisces</td><td>Cancer</td><td>Capricorn</td><td>Thursday</td></tr>
               <tr><th scope="row">Venus</th><td>Shukra</td><td>Taurus, Libra</td><td>Pisces</td><td>Virgo</td><td>Friday</td></tr>
               <tr><th scope="row">Saturn</th><td>Shani</td><td>Capricorn, Aquarius</td><td>Libra</td><td>Aries</td><td>Saturday</td></tr>
-              <tr><th scope="row">Rahu</th><td>Rahu</td><td>Not universally assigned</td><td>Varies by tradition</td><td>Varies by tradition</td><td>No standard weekday</td></tr>
-              <tr><th scope="row">Ketu</th><td>Ketu</td><td>Not universally assigned</td><td>Varies by tradition</td><td>Varies by tradition</td><td>No standard weekday</td></tr>
+              <tr><th scope="row">Rahu</th><td>Rahu</td><td>Aquarius*</td><td>Taurus*</td><td>Scorpio*</td><td>Saturday</td></tr>
+              <tr><th scope="row">Ketu</th><td>Ketu</td><td>Scorpio*</td><td>Scorpio*</td><td>Taurus*</td><td>Tuesday</td></tr>
             </tbody>
           </table>
         </div>
+        <p class="planet-guide-note mt-2">* Rahu and Ketu assignments follow one commonly used scheme and vary across traditions.</p>
       </section>
       <section id="planetsInSigns" class="main-section mb-5 d-none" aria-labelledby="planetsInSignsTitle">
         <nav class="small text-muted mb-2" aria-label="Breadcrumb">
@@ -2122,6 +3326,75 @@
         <p class="planet-guide-note">The durations total 120 years. The sequence begins with the lord of the Moon's birth nakshatra, so the first Mahadasha is commonly experienced only for its remaining balance. Actual interpretations depend on each planet's sign, house, strength, relationships, subperiods, and the full chart; they do not guarantee specific events.</p>
       </section>
 
+      <section id="humanLifeStages" class="main-section human-life-stages-page d-none" aria-labelledby="humanLifeStagesTitle">
+        <div class="human-life-stages-shell">
+          <nav class="human-life-stages-breadcrumb" aria-label="Breadcrumb">
+            <a href="#home">Home</a><span aria-hidden="true">›</span><span>Learn</span><span aria-hidden="true">›</span><span aria-current="page">Human Life Stages</span>
+          </nav>
+          <header class="human-life-stages-header">
+            <p class="human-life-stages-eyebrow">A Vedic astrology perspective</p>
+            <h1 id="humanLifeStagesTitle">Human Life Stages, Planetary Maturity &amp; Their Influence</h1>
+            <p>Explore traditional age-related themes and the concept of Graha Paka (planetary maturity) as reflective Jyotisha frameworks—not as fixed milestones or guaranteed events.</p>
+          </header>
+          <figure class="human-life-stages-infographic">
+            <img src="/images/human-life-stages.png" alt="Infographic showing nine broad human life stages from childhood to spiritual contemplation, alongside traditional planetary maturity ages and themes." loading="lazy" decoding="async">
+            <figcaption>The attached infographic is a visual overview. The detailed guides below explain its stages and planetary maturity ages with appropriate context.</figcaption>
+          </figure>
+
+          <section class="human-life-stages-section" aria-labelledby="humanLifeStagesOverviewTitle">
+            <div class="human-life-stages-section-heading">
+              <span aria-hidden="true">✦</span>
+              <div><h2 id="humanLifeStagesOverviewTitle">Human Life Stages: Ages and Themes</h2><p>These broad age bands are a modern learning framework; individual development and life circumstances vary.</p></div>
+            </div>
+            <div class="human-life-stage-grid">
+              <article class="human-life-stage-card"><span class="human-life-stage-age">0–15</span><h3>Childhood</h3><p class="human-life-stage-focus">Growth, care, foundation, and character</p><p>This stage emphasizes early learning, physical and emotional development, family and community support, and the gradual formation of habits. In a chart reading, childhood themes should be considered with care and never used to limit a young person's potential.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">16–21</span><h3>Learning and Development</h3><p class="human-life-stage-focus">Education, values, skills, and worldview</p><p>Study, training, friendships, and new responsibilities can broaden a person's perspective. Traditional readings may use Mercury, Jupiter, the fourth and fifth houses, and their lords as symbolic learning factors, while real educational choices depend on access, interests, and support.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">22–27</span><h3>Identity and Relationships</h3><p class="human-life-stage-focus">Self-establishment, career start, relationships</p><p>Many people explore independence, work, belonging, and close relationships during these years. This is a prompt for reflection rather than a prediction that everyone will start a career, marry, or follow the same timeline.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">28–35</span><h3>Action and Achievement</h3><p class="human-life-stage-focus">Career growth, competition, results</p><p>Effort may turn toward building experience, pursuing goals, and taking initiative. Jyotisha symbolism can be considered alongside a person's actual opportunities, responsibilities, wellbeing, and changing priorities.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">36–41</span><h3>Responsibility and Stability</h3><p class="human-life-stage-focus">Family, assets, long-term commitment</p><p>This period can invite attention to continuity, stewardship, and commitments. Family structure, property, and financial milestones are not universal; interpret relevant houses and periods without assuming a single life pattern.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">42–47</span><h3>Expansion and Reassessment</h3><p class="human-life-stage-focus">Ambition, new directions, material expansion</p><p>Some people reassess ambitions, seek a new direction, or broaden their responsibilities. The value of change depends on the person's circumstances—not on age alone or an astrological promise of expansion.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">48–59</span><h3>Inner Shift and Wisdom</h3><p class="human-life-stage-focus">Introspection, changing priorities, higher learning</p><p>Experience may encourage reflection, mentoring, renewed study, or a more deliberate use of time. Growth can happen at any age; spiritual or educational interests need not wait for a particular transit or birthday.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">60–72</span><h3>Reflection and Legacy</h3><p class="human-life-stage-focus">Experience, guidance, contribution</p><p>This phase may bring opportunities to share knowledge, nurture community, and consider what matters most. Retirement, caregiving, health, and family roles vary widely and should be approached from lived reality rather than a chart stereotype.</p></article>
+              <article class="human-life-stage-card"><span class="human-life-stage-age">72+</span><h3>Spiritual Contemplation</h3><p class="human-life-stage-focus">Detachment, inner peace, preparation for Moksha</p><p>Some traditions associate later life with contemplation, simplicity, and liberation-oriented inquiry. These are spiritual possibilities, not obligations: meaningful learning, service, relationships, and new beginnings remain possible throughout life.</p></article>
+            </div>
+          </section>
+
+          <section class="human-life-stages-section" aria-labelledby="grahaMaturityTitle">
+            <div class="human-life-stages-section-heading">
+              <span aria-hidden="true">☼</span>
+              <div><h2 id="grahaMaturityTitle">Planetary Maturity (Graha Paka): Key Ages and Themes</h2><p>Commonly cited maturity ages are traditional reference points for when a planet's themes may become more consciously expressed.</p></div>
+            </div>
+            <div class="human-life-maturity-table-wrap" tabindex="0" role="region" aria-label="Planetary maturity ages and symbolic themes; horizontally scrollable on small screens">
+              <table class="human-life-maturity-table">
+                <caption>Traditional planetary maturity ages and associated symbolic themes</caption>
+                <thead><tr><th scope="col">Planet</th><th scope="col">Sanskrit name</th><th scope="col">Maturity age</th><th scope="col">Traditional reflective themes</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Jupiter</th><td>Guru</td><td>16 years</td><td>Learning, wisdom, values, counsel, and guidance.</td></tr>
+                  <tr><th scope="row">Sun</th><td>Surya</td><td>22 years</td><td>Identity, confidence, authority, leadership, and purpose.</td></tr>
+                  <tr><th scope="row">Moon</th><td>Chandra</td><td>24 years</td><td>Emotions, mind, family, care, and belonging.</td></tr>
+                  <tr><th scope="row">Venus</th><td>Shukra</td><td>25 years</td><td>Love, relationships, comfort, art, and harmony.</td></tr>
+                  <tr><th scope="row">Mars</th><td>Mangala</td><td>28 years</td><td>Courage, initiative, energy, competition, and action.</td></tr>
+                  <tr><th scope="row">Mercury</th><td>Budha</td><td>32 years</td><td>Intellect, communication, analysis, learning, and exchange.</td></tr>
+                  <tr><th scope="row">Saturn</th><td>Shani</td><td>36 years</td><td>Discipline, responsibility, patience, endurance, and structure.</td></tr>
+                  <tr><th scope="row">Rahu</th><td>Rahu</td><td>42 years</td><td>Ambition, material desire, unconventional paths, and expansion.</td></tr>
+                  <tr><th scope="row">Ketu</th><td>Ketu</td><td>48 years</td><td>Detachment, spirituality, research, inner inquiry, and liberation.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="human-life-stages-note">
+              <strong>How to use these ages</strong>
+              <ul>
+                <li>Graha Paka describes a traditional age at which a planet's results may become more manifest; it does not mean the planet suddenly becomes fully controlled or guarantees an event.</li>
+                <li>These are commonly cited natural maturity ages, not fixed predictions, deadlines, or a substitute for assessing the full birth chart.</li>
+                <li>Actual experiences are interpreted in context: planetary strength and condition, house rulership and placement, yogas, aspects, divisional charts, and the running Vimshottari Dasha all matter.</li>
+                <li>Life stages are neither universal nor prescriptive. Use them as prompts for reflection, not as a basis for judging someone's development, relationships, finances, health, or spiritual worth.</li>
+              </ul>
+            </div>
+          </section>
+          <p class="human-life-stages-disclaimer">This page presents traditional astrological symbolism for education and reflection. Astrology is not a scientific method for determining a person's life course; these age associations do not provide medical, financial, or other professional advice.</p>
+        </div>
+      </section>
+
       <section id="numerology" class="main-section mb-5 d-none">
         <div id="numerologyCalculatorView">
           <nav class="numerology-breadcrumb" aria-label="Breadcrumb"><a href="#home">Home</a><span aria-hidden="true">›</span><span aria-current="page">Numerology</span></nav>
@@ -2454,6 +3727,20 @@
         <div id="siteSearchResults" class="site-search-results"></div>
       </div>
     </dialog>
+    <dialog id="spiritStoryDialog" class="spirit-story-dialog" aria-labelledby="spiritStoryDialogTitle">
+      <article class="spirit-story-reader">
+        <header class="spirit-story-reader-header">
+          <div>
+            <span id="spiritStoryDialogTradition" class="spirit-story-tradition"></span>
+            <h2 id="spiritStoryDialogTitle"></h2>
+          </div>
+          <button id="spiritStoryDialogClose" class="site-search-close" type="button" aria-label="Close story" title="Close story"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </header>
+        <p id="spiritStoryDialogSource" class="spirit-story-reader-source"></p>
+        <div id="spiritStoryDialogText" class="spirit-story-reader-text"></div>
+        <p class="spirit-story-reader-note">This is an original concise retelling for learning, not a quotation or a substitute for the source text. Details and interpretations may vary across traditions.</p>
+      </article>
+    </dialog>
     <p id="homePageCopyright" class="home-page-copyright d-none">Copyright © 2026 jyotishlab.in. All rights reserved</p>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -2461,9 +3748,14 @@
     <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.4/dist/jspdf.plugin.autotable.min.js"></script>
     <script src="/chart-renderer.js?v=chart-markers-1"></script>
     <script src="/i18n.js?v=locale-9"></script>
-    <script src="/app.js?v=consult-2"></script>
+    <script src="/yogas.js?v=3"></script>
+    <script src="/gems.js?v=1"></script>
+    <script src="/app.js?v=consult-21"></script>
     <script src="/festivals.js?v=2"></script>
     <script src="/vastu.js?v=1"></script>
-    <script src="/spirituality.js?v=2"></script>
+    <script src="/spirituality.js?v=8"></script>
+    <script src="/spiritual-stories.js?v=12"></script>
+    <script src="/temples-data.js?v=3"></script>
+    <script src="/temples.js?v=5"></script>
   </body>
 </html>

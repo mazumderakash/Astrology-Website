@@ -1152,10 +1152,1157 @@ function renderYogaExplorerResults() {
 yogaExplorerSearch?.addEventListener('input', renderYogaExplorerResults);
 renderYogaExplorerResults();
 
-const learnPageIds = ['zodiacGuide', 'nakshatraGuide', 'planetGuide', 'planetsInSigns', 'planetsInHouses', 'conjunctionOfPlanets', 'houseGuide', 'yogaExplorer', 'interactiveChart', 'bhimshottariCycle'];
+const spiritualityGuidePages = [
+  { pageId: 'sanatanaDharma', guideId: 'sanatanaDharmaGuide', title: 'Sanatana Dharma' },
+  { pageId: 'hinduScriptures', guideId: 'hinduScripturesGuide', title: 'Hindu Scriptures' },
+  { pageId: 'mantraStotras', guideId: 'mantraStotraGuide', title: 'Mantras & Stotras' },
+  { pageId: 'festivalRituals', guideId: 'festivalRitualGuide', title: 'Festivals & Rituals' },
+  { pageId: 'yogaMeditation', guideId: 'yogaMeditationGuide', title: 'Yoga & Meditation' },
+  { pageId: 'bhaktiDevotion', guideId: 'bhaktiDevotionGuide', title: 'Bhakti & Devotion' },
+  { pageId: 'spiritualStories', guideId: 'spiritualStoriesGuide', title: 'Spiritual Stories' },
+];
+const spiritualityMain = document.querySelector('main');
+spiritualityGuidePages.forEach(({ pageId, guideId, title }) => {
+  const guide = document.getElementById(guideId);
+  if (!guide || !spiritualityMain || document.getElementById(pageId)) return;
+  const page = document.createElement('section');
+  page.id = pageId;
+  page.className = 'main-section spirit-page d-none';
+  page.setAttribute('aria-labelledby', `${pageId}Title`);
+  const shell = document.createElement('div');
+  shell.className = 'spirit-shell';
+  const breadcrumb = document.createElement('nav');
+  breadcrumb.className = 'spirit-breadcrumb';
+  breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+  const homeLink = document.createElement('a');
+  homeLink.href = '#home';
+  homeLink.textContent = 'Home';
+  const spiritLink = document.createElement('a');
+  spiritLink.href = '#spirituality';
+  spiritLink.textContent = 'Spirituality';
+  const current = document.createElement('span');
+  current.textContent = title;
+  current.setAttribute('aria-current', 'page');
+  const separator = () => {
+    const item = document.createElement('span');
+    item.textContent = '›';
+    item.setAttribute('aria-hidden', 'true');
+    return item;
+  };
+  breadcrumb.append(homeLink, separator(), spiritLink, separator(), current);
+  const heading = document.createElement('h1');
+  heading.id = `${pageId}Title`;
+  heading.className = 'visually-hidden';
+  heading.textContent = title;
+  shell.append(breadcrumb, heading, guide);
+  page.append(shell);
+  spiritualityMain.append(page);
+});
+
+const lifeAspectFactorGuides = [
+  {
+    title: 'Bhava (House)',
+    detail: 'A bhava is a life area read from the chart, not a stand-alone prediction. Identify the relevant houses from the ascendant and assess their occupants, rulers and connections together; house calculation conventions can differ between Jyotisha lineages.',
+  },
+  {
+    title: 'Bhavesh (House Lord)',
+    detail: 'The bhavesh is the planet ruling the sign of a house. Judge its sign, house placement, dignity, associations and aspects, as well as every house it rules; functional benefic or challenging roles depend on the ascendant and cannot be assigned from a planet name alone.',
+  },
+  {
+    title: 'Rashi (Sign)',
+    detail: 'The rashi describes the sign context of a house, its lord and any planets in it. Consider modality, element and planetary rulership as descriptive factors, not fixed personality labels; the rising sign and whole chart matter more here than a Sun-sign-only reading.',
+  },
+  {
+    title: 'Graha (Planet)',
+    detail: 'Assess planets occupying or ruling the relevant houses, alongside natural significators (karakas). A graha’s results depend on its functional lordship, dignity, strength, house placement and relationships, so no planet is universally favourable or unfavourable for every ascendant.',
+  },
+  {
+    title: 'Nakshatra and Pada',
+    detail: 'Examine the nakshatra and pada of the relevant house lord, occupants and, where useful, the Moon. The nakshatra lord adds another dispositor relationship; a pada maps to a Navamsha division. These layers refine a reading but should not be used as deterministic labels.',
+  },
+  {
+    title: 'Drishti (Planetary Aspects)',
+    detail: 'In Parashari practice, grahas cast planetary aspects, with special additional aspects for Mars, Jupiter and Saturn; exact rules for the nodes vary by lineage. Jaimini rashi drishti is a different method. State which system is being used and assess both supportive and demanding connections.',
+  },
+  {
+    title: 'Yoga (Planetary Combinations)',
+    detail: 'A yoga is a defined relationship among planets, houses or lords, and its promised theme must be checked against the actual chart. Confirm all formation conditions, strength, cancellation or modification, and dasha activation; a yoga name alone does not guarantee an event.',
+  },
+  {
+    title: 'Divisional Charts (Vargas)',
+    detail: 'Vargas refine particular topics but depend on an accurate birth time and should be read with the D1 (Rashi) chart, not in isolation. Traditions differ on which varga to prioritize and how much weight to give it, so note the method and avoid overclaiming precision.',
+  },
+  {
+    title: 'Arudha and Special Lagnas',
+    detail: 'Arudha padas describe how a house or its matters may become manifest or perceived, not simply the underlying reality. Arudha Lagna, A10 and Upapada Lagna are used for distinct questions; Hora or Indu Lagna and other special points belong to particular methods and are supplementary.',
+  },
+  {
+    title: 'Planetary Strength and Dignity',
+    detail: 'Consider sign dignity (such as own sign, exaltation or debilitation) alongside Shadbala or other strength measures, avasthas, combustion, retrogression, directional strength and house context where the chosen tradition uses them. Strong does not automatically mean good, nor weak automatically bad.',
+  },
+  {
+    title: 'Dasha and Antardasha',
+    detail: 'A dasha sequence indicates periods in which planets and their connected houses may become more prominent; Vimshottari is widely used and begins from the Moon’s nakshatra, though other dasha systems exist. Assess the period lord’s natal condition and links before discussing timing.',
+  },
+  {
+    title: 'Gochar (Transits)',
+    detail: 'Gochar is judged against the natal chart, commonly from the ascendant and Moon, and alongside the running dasha. Transits of Saturn, Jupiter and the nodes often receive attention, but transit rules vary; they describe traditional timing symbolism, not certainty or a substitute for real-world evidence.',
+  },
+];
+
+const lifeAspectPages = [
+  {
+    pageId: 'lifeCareer', title: 'Career',
+    intro: 'This guide shows how Jyotisha practitioners may synthesize twelve chart factors when reflecting on vocation, work patterns and public contribution. These are interpretive traditions, not guarantees of a job, promotion or income.',
+    careerReferences: [
+      {
+        heading: '20 Different Career Categories in Vedic Astrology',
+        note: 'These are broad traditional associations, not exclusive rules or career predictions. Planetary and house combinations should always be assessed in the full chart and in the context of a person’s interests, training and opportunities.',
+        headers: ['No.', 'Career Category', 'Primary Planets', 'Primary Houses', 'Sign Influences'],
+        rows: [
+          ['1', 'Government & Administration', 'Sun, Saturn, Mars', '6, 9, 10, 11', 'Leo, Capricorn, Aries'],
+          ['2', 'Politics & Public Leadership', 'Sun, Mars, Jupiter, Rahu', '5, 9, 10, 11', 'Leo, Aries, Sagittarius'],
+          ['3', 'Business & Entrepreneurship', 'Mercury, Jupiter, Venus, Saturn', '2, 7, 10, 11', 'Gemini, Virgo, Taurus, Capricorn'],
+          ['4', 'Banking & Finance', 'Jupiter, Mercury, Venus', '2, 5, 9, 10, 11', 'Taurus, Virgo, Sagittarius'],
+          ['5', 'Accounting & Auditing', 'Mercury, Jupiter, Saturn', '2, 6, 10, 11', 'Virgo, Gemini, Capricorn'],
+          ['6', 'Information Technology & Software', 'Mercury, Rahu, Saturn', '3, 5, 6, 10, 11', 'Gemini, Virgo, Aquarius'],
+          ['7', 'Engineering & Manufacturing', 'Mars, Saturn, Mercury', '3, 6, 10, 11', 'Aries, Capricorn, Aquarius'],
+          ['8', 'Medical & Healthcare', 'Sun, Mars, Jupiter, Moon', '1, 6, 8, 10', 'Aries, Virgo, Scorpio, Pisces'],
+          ['9', 'Education & Teaching', 'Jupiter, Mercury, Sun', '2, 4, 5, 9, 10', 'Sagittarius, Pisces, Gemini'],
+          ['10', 'Research & Scientific Investigation', 'Mercury, Ketu, Saturn, Jupiter', '5, 8, 9, 10', 'Scorpio, Aquarius, Virgo'],
+          ['11', 'Law & Judiciary', 'Jupiter, Saturn, Mars, Sun', '6, 9, 10, 11', 'Libra, Sagittarius, Capricorn'],
+          ['12', 'Media, Journalism & Communication', 'Mercury, Venus, Rahu', '3, 5, 10, 11', 'Gemini, Libra, Aquarius'],
+          ['13', 'Arts, Music & Entertainment', 'Venus, Moon, Mercury', '3, 5, 7, 10', 'Taurus, Libra, Pisces'],
+          ['14', 'Defence, Police & Security', 'Mars, Sun, Saturn, Rahu', '3, 6, 8, 10', 'Aries, Scorpio, Capricorn'],
+          ['15', 'Real Estate & Construction', 'Mars, Saturn, Venus', '4, 6, 10, 11', 'Taurus, Cancer, Capricorn'],
+          ['16', 'Agriculture & Natural Resources', 'Moon, Saturn, Mars, Venus', '2, 4, 6, 10', 'Taurus, Cancer, Capricorn'],
+          ['17', 'Hospitality, Tourism & Travel', 'Venus, Moon, Jupiter, Rahu', '3, 7, 9, 10, 12', 'Pisces, Sagittarius, Libra'],
+          ['18', 'Spirituality, Astrology & Occult Sciences', 'Jupiter, Ketu, Saturn, Mercury', '5, 8, 9, 12', 'Scorpio, Sagittarius, Pisces'],
+          ['19', 'Sales, Marketing & Trading', 'Mercury, Venus, Rahu', '3, 7, 10, 11', 'Gemini, Libra, Aquarius'],
+          ['20', 'Defence Technology, Aviation & Space', 'Mars, Rahu, Saturn, Sun', '3, 6, 9, 10, 12', 'Aries, Aquarius, Capricorn'],
+        ],
+      },
+      {
+        heading: 'Important Nakshatra Associations for Career',
+        note: 'Nakshatra associations below are traditional interpretive themes. They should be checked against the nakshatra lord, pada, relevant houses and the full chart rather than used as stand-alone career labels.',
+        headers: ['Nakshatra', 'Traditional Career Associations'],
+        rows: [
+          ['Ashwini', 'Medicine, healing, transport, emergency services'],
+          ['Bharani', 'Administration, management, transformation'],
+          ['Krittika', 'Engineering, military, surgery, metallurgy'],
+          ['Rohini', 'Agriculture, luxury, entertainment, commerce'],
+          ['Mrigashira', 'Research, exploration, sales'],
+          ['Ardra', 'Technology, research, innovation'],
+          ['Punarvasu', 'Education, teaching, consulting'],
+          ['Pushya', 'Administration, banking, education'],
+          ['Ashlesha', 'Psychology, investigation, strategy'],
+          ['Magha', 'Government, authority, leadership'],
+          ['Purva Phalguni', 'Entertainment, hospitality, arts'],
+          ['Uttara Phalguni', 'Management, administration, partnerships'],
+          ['Hasta', 'Craftsmanship, business, technical skills'],
+          ['Chitra', 'Architecture, design, engineering'],
+          ['Swati', 'Trade, business, entrepreneurship'],
+          ['Vishakha', 'Business, ambition, management'],
+          ['Anuradha', 'Networking, diplomacy, organisation'],
+          ['Jyeshtha', 'Leadership, administration, strategic roles'],
+          ['Mula', 'Research, investigation, occult sciences'],
+          ['Purva Ashadha', 'Communication, advocacy, leadership'],
+          ['Uttara Ashadha', 'Government, administration, management'],
+          ['Shravana', 'Education, communication, advisory roles'],
+          ['Dhanishta', 'Music, finance, management'],
+          ['Shatabhisha', 'Medicine, technology, research'],
+          ['Purva Bhadrapada', 'Spirituality, research, philosophy'],
+          ['Uttara Bhadrapada', 'Spirituality, teaching, philosophical studies'],
+          ['Revati', 'Travel, commerce, guidance, education'],
+        ],
+      },
+    ],
+    factorNotes: [
+      'Begin with the tenth house for work, responsibility and public contribution. Relate it to the sixth (service and day-to-day work), second (resources), eleventh (gains), and, where relevant, third (skills and initiative) and ninth (learning and guidance).',
+      'The tenth lord is central, but also inspect the sixth and second lords and their connections to the tenth and eleventh. A lord placed in another house links career themes to that house; it does not by itself specify an occupation.',
+      'Read the sign on the tenth house and the signs occupied by its lord and key planets. Their modality and element may suggest a style of action or environment, but should be tested against the person’s skills, choices and lived work history.',
+      'Consider planets in and ruling the tenth, plus relevant karakas such as the Sun for authority, Saturn for sustained responsibility, Mercury for analysis or exchange, and Mars for technical or decisive work. These are prompts, not job labels.',
+      'The nakshatra lord of the tenth lord or planets influencing the tenth can add a dispositor chain and refine timing through its dasha. The pada may add Navamsha nuance; avoid reading it as a guaranteed profession.',
+      'Assess planetary aspects to the tenth house and lord, clearly distinguishing Parashari graha drishti from Jaimini rashi drishti. Supportive links may describe resources, while difficult links can describe demands to manage rather than career failure.',
+      'Career combinations often discussed include links between the ninth and tenth lords (dharma-karma), kendra/trikona lords and relevant wealth or authority yogas. Check exact formation, strength and activation; a named yoga is not a promise of status.',
+      'The Dashamsha (D10) is widely used for professional contribution and status. First establish a coherent D1 reading, then see whether the D10 supports or qualifies it; birth-time uncertainty can significantly alter divisional placements.',
+      'Arudha Lagna can inform public image, while A10 (the arudha of the tenth) is used by some traditions for visible professional standing. Ghati Lagna may be considered for power or authority in selected methods; none replaces the actual career history.',
+      'Judge the tenth lord and relevant planets by dignity and appropriate strength measures, then account for combustion, retrogression, avasthas and associations as the method requires. A powerful career indicator can bring demanding responsibility as well as opportunity.',
+      'A period of the tenth, sixth, second or eleventh lord—or a planet connected to them—may bring work matters forward if supported in the natal chart and D10. Vimshottari is common, but timing systems and event thresholds vary.',
+      'Transits are assessed against the natal tenth house/lord and from the ascendant and Moon, alongside dasha. Saturn and Jupiter cycles may coincide with reviews or openings in traditional readings, but do not guarantee hiring or promotion.',
+    ],
+  },
+  {
+    pageId: 'lifeMarriage', title: 'Marriage',
+    intro: 'This guide outlines how Jyotisha traditions discuss partnership patterns. The seven categories below are interpretive frameworks, not reliable predictions or verdicts: no chart can determine consent, character, divorce, whether someone will marry, or the number of relationships they will have.',
+    marriageOutcomes: [
+      {
+        title: '1. Successful Marriage',
+        indicationHeader: 'Favourable indications',
+        note: 'In traditional readings, these are considered supportive indications for companionship and shared life—not guarantees of marital happiness. Actual relationships depend on mutual respect, safety, communication and choice.',
+        houses: [
+          ['2nd', 'A supported second house/lord is traditionally linked with family continuity and shared resources.'],
+          ['4th', 'A supported fourth house/lord may be read for domestic comfort and emotional foundations.'],
+          ['5th', 'Benefic support may be considered for affection, warmth and emotional rapport.'],
+          ['7th', 'A well-supported seventh house and lord are central partnership factors.'],
+          ['8th', 'Support to the eighth may be read for resilience through shared changes and responsibilities.'],
+          ['11th', 'A supported eleventh may be considered for fulfilment of hopes and social support.'],
+          ['12th', 'A supported twelfth may be read for privacy, intimacy and mutual comfort.'],
+        ],
+        planets: [
+          ['Jupiter', 'A well-supported Jupiter connected with the seventh may be interpreted as guidance or benefic support, depending on functional lordship.'],
+          ['Venus', 'A well-placed Venus may support affection and mutual enjoyment; it is not a universal guarantee.'],
+          ['Moon', 'A supported Moon may be considered for emotional responsiveness and care.'],
+          ['7th lord', 'Placement in a kendra, trikona or other supportive context may strengthen partnership themes in some methods.'],
+          ['2nd lord', 'A constructive connection with the seventh lord may link partnership with family-building or shared resources.'],
+          ['5th lord', 'A supportive connection with the seventh lord may link affection and committed partnership.'],
+        ],
+        combinations: [
+          'Assess the seventh lord in D1 and D9 together, noting dignity, house, aspects and associations.',
+          'Jupiter’s aspect or other supportive connection to the seventh may be considered in context; lordship and aspect system matter.',
+          'A constructive relationship between the seventh and second lords may connect partnership with family life.',
+          'A supportive connection between the fifth and seventh lords may join romance and commitment themes.',
+          'Benefic support to Venus may be read alongside its dignity, house and functional role.',
+          'A supported Upapada Lagna (UL) and its lord may be considered in Jaimini-oriented approaches.',
+          'The second from UL may be examined for continuity of the partnership image, with the whole chart retained in view.',
+          'Assess the seventh house and its lord in Navamsha (D9), corroborated by D1 rather than read alone.',
+          'Darakaraka in D9 may be considered in Jaimini methods, with care about calculation conventions and chart context.',
+          'A constructive relationship between the seventh lord and D9 ascendant lord may be one supporting factor, not a result guarantee.',
+        ],
+        interpretation: 'Traditionally read as a greater emphasis on supportive partnership themes. It cannot promise marital stability, emotional support or family happiness; those are built through lived choices and circumstances.',
+      },
+      {
+        title: '2. Less Romantic Marriage',
+        note: 'This label describes a traditional symbolic reading of affection or expressiveness, not the worth or quality of a marriage. Couples express care in many ways, and romantic style is not fixed by a chart.',
+        houses: [
+          ['5th', 'A less prominent fifth-house connection may be interpreted as romance being expressed less theatrically; it does not mean lack of love.'],
+          ['7th', 'The seventh house describes partnership broadly, not a required romantic style.'],
+          ['2nd', 'Family duties, speech and shared resources may receive more emphasis than courtship in some readings.'],
+          ['4th', 'Domestic routines and practical comfort may be more visible themes.'],
+          ['11th', 'Friendship, common goals and social support may form a prominent basis for the relationship.'],
+        ],
+        planets: [
+          ['Venus', 'Saturn or other challenging links to Venus may be read as reserve, responsibility or delayed expression—not inability to love.'],
+          ['Moon', 'A restrained or pressured Moon may suggest different emotional communication needs in symbolic readings.'],
+          ['Saturn', 'Saturn connected with the fifth/seventh may emphasize patience, duty or gradual bonding; outcomes vary widely.'],
+          ['Mercury', 'Mercury links may show practical conversation or a friendship-based bond, depending on context.'],
+        ],
+        combinations: [
+          'Compare the fifth and seventh lords in D1 and D9 before describing romance or commitment.',
+          'Assess Venus with its dispositor, aspects and functional lordship; do not reduce it to a single “romance” indicator.',
+          'Saturn’s influence can signify seriousness or caution as well as delay; it does not establish emotional coldness.',
+          'Consider the Moon and its connections when reflecting on how care and feelings may be communicated.',
+          'Links among the second, fourth, seventh and eleventh may emphasize family, home, friendship or shared aims.',
+          'Read D9 together with D1 and with the individuals’ stated preferences and experiences.',
+          'Dasha can bring different relationship themes forward, but cannot create or measure affection.',
+          'Ask partners how they experience romance instead of inferring their feelings from a chart.',
+        ],
+        interpretation: 'A traditional reading might describe a practical, companionate or less demonstrative style. It cannot establish that a marriage is unhappy or that either partner lacks love.',
+      },
+      {
+        title: '3. Difficult Marriage',
+        note: 'Astrological texts may use “difficulty” for tension or responsibilities, but such combinations are not evidence that a relationship is harmful or doomed. Safety and real-world behaviour take priority.',
+        houses: [
+          ['6th', 'Connections with the seventh may be read as disagreements, obligations or conflict-management themes.'],
+          ['7th', 'Affliction or strain to the seventh/lord may indicate areas requiring attention in a traditional framework, not inevitable failure.'],
+          ['8th', 'The eighth may represent shared vulnerability, change and in-law/shared-resource issues.'],
+          ['12th', 'Connections may be interpreted around privacy, distance, expense or differing needs.'],
+          ['2nd / 4th', 'Pressure involving family speech or domestic life may point to practical areas for discussion.'],
+        ],
+        planets: [
+          ['Mars', 'Mars links can be read as assertiveness or conflict; context, dignity and constructive expression are essential.'],
+          ['Saturn', 'Saturn may symbolize burdens, patience or distance; it does not prove neglect or incompatibility.'],
+          ['Rahu / Ketu', 'Node contacts can signify unusual, intense or unsettled themes in some lineages; interpretations vary.'],
+          ['Venus / Moon', 'Pressure to Venus or Moon may be discussed as relational or emotional strain, never as a diagnosis of a partner.'],
+        ],
+        combinations: [
+          'Check whether the same tension is indicated across D1 and D9 rather than relying on one placement.',
+          'Evaluate the seventh lord’s strength, dignity, benefic support and dispositor before describing challenge.',
+          'Assess links of the sixth, eighth and twelfth lords to the seventh in the context of all relevant houses.',
+          'Distinguish ordinary disagreement from coercion, abuse or danger; a horoscope cannot make that distinction.',
+          'Consider whether supportive combinations mitigate or redirect a difficult indication.',
+          'Use dasha only as a traditional timing framework, not as proof that a conflict will occur.',
+          'Do not prescribe gemstones, rituals or marriage decisions as a substitute for communication or qualified counseling.',
+          'Prioritize consent, safety and practical support when there is real-world harm.',
+        ],
+        interpretation: 'A traditional synthesis may invite attention to communication, stress and shared responsibilities. It cannot determine that a marriage will be difficult; real behaviour and support systems are more informative.',
+      },
+      {
+        title: '4. Divorce and Separation',
+        note: 'No astrological combination can reliably predict divorce or separation. The factors below are sometimes discussed symbolically as strain, distance or transition, but must never be treated as a verdict or used to pressure a partner.',
+        houses: [
+          ['6th', 'May be examined for recurring disputes or unresolved obligations when strongly connected with partnership factors.'],
+          ['7th', 'The seventh and its lord remain central; one affliction alone does not establish separation.'],
+          ['8th', 'May be considered for major change, shared crises or disruptions, with many possible meanings.'],
+          ['12th', 'Can be discussed for distance, privacy or living apart in some contexts, but is not a divorce indicator by itself.'],
+          ['2nd', 'Family continuity and support may be examined alongside the seventh and UL.'],
+        ],
+        planets: [
+          ['Saturn', 'May symbolize distance, pressure or prolonged strain in some readings; it may also support endurance.'],
+          ['Mars', 'Can signify conflict or strong autonomy; it does not by itself mean separation.'],
+          ['Rahu / Ketu', 'Node links may be interpreted as disruption or unconventional transitions, with wide lineage variation.'],
+          ['Venus / 7th lord', 'Assess actual condition and support; no planet can establish a legal or personal outcome.'],
+        ],
+        combinations: [
+          'Some astrologers look for repeated, independently corroborated stress across D1, D9 and relationship indicators.',
+          'Assess the seventh lord, Venus, UL and their lords with supportive and challenging factors together.',
+          'Evaluate whether dasha periods activate relationship houses, while avoiding event certainty.',
+          'Do not infer separation from Mars, Saturn, nodes, Manglik status or a single “dosha” alone.',
+          'Chart comparisons cannot establish blame, fidelity, abuse or a partner’s intentions.',
+          'Consider actual communication, safety, finances, family pressures and each person’s stated wishes.',
+          'For legal questions, consult a qualified legal professional; for relationship distress, consider qualified counseling where safe.',
+          'Never use an astrological reading to threaten, shame or coerce someone to stay or leave.',
+        ],
+        interpretation: 'At most, a traditional reading may frame periods for reflection or relationship change. Separation is a personal and legal reality shaped by people and circumstances, not a chart certainty.',
+      },
+      {
+        title: '5. No Marriage / Denial of Marriage',
+        note: '“Denial of marriage” is a traditional category, not a reliable or appropriate conclusion about an individual. A chart cannot determine whether someone will marry, and marriage is not required for a meaningful life.',
+        houses: [
+          ['7th', 'Study the house and lord in the full chart; an apparent weakness is not proof of no marriage.'],
+          ['2nd', 'Family formation may be discussed in some methods, but it does not determine relationship status.'],
+          ['5th', 'Romance and personal affection are distinct from the choice to marry.'],
+          ['11th', 'Hopes and social support are contextual factors, not a marriage guarantee.'],
+          ['12th', 'Privacy or independence should not be equated with celibacy or denial.'],
+        ],
+        planets: [
+          ['7th lord', 'Assess strength, dignity, aspects and dispositor; no single condition can prove denial.'],
+          ['Venus', 'Its condition may be part of a reading but cannot decide whether a person marries.'],
+          ['Saturn', 'May be interpreted as caution, delay or responsibility—not a categorical refusal of marriage.'],
+          ['Ketu / nodes', 'Some traditions associate them with nonconformity or detachment; this does not establish life choices.'],
+        ],
+        combinations: [
+          'Avoid declaring “no marriage” from one house, planet, aspect, yoga or compatibility score.',
+          'Read D1 and D9 with reliable birth data, while acknowledging method and timing uncertainty.',
+          'Separate a person’s desire to marry from the timing or availability of a partnership.',
+          'A choice to remain unmarried, celibate or in a non-marital relationship is valid and cannot be diagnosed from a chart.',
+          'Do not treat spiritual practice, independence or career focus as evidence of denial.',
+          'Consider changing circumstances, social context, personal agency and opportunities.',
+          'If discussing timing, use cautious language and never promise that a remedy will produce a spouse.',
+          'Respect the individual’s own goals; no one should be pressured into marriage based on an astrological reading.',
+        ],
+        interpretation: 'A responsible astrologer should not pronounce marriage impossible. The most appropriate conclusion is that a chart cannot settle this question; personal choice and lived circumstances remain decisive.',
+      },
+      {
+        title: '6. Late Marriage',
+        note: '“Late” depends on personal, cultural and social context and has no universal astrological age threshold. This category should not create anxiety or pressure someone to marry.',
+        houses: [
+          ['7th', 'Assess the seventh house/lord and their connections before considering timing.'],
+          ['2nd', 'Family responsibilities or resources may be part of the context, not a fixed obstacle.'],
+          ['5th', 'Romantic development and formal marriage can occur on different timelines.'],
+          ['9th / 10th', 'Education, vocation, travel or responsibilities may shape an individual’s chosen timing.'],
+          ['11th', 'Networks and opportunities can evolve over time and are not fixed by one placement.'],
+        ],
+        planets: [
+          ['Saturn', 'A connection to the seventh may be read as patience, maturity or delay in some lineages; it can also support commitment.'],
+          ['Venus', 'Assess condition and periods without assuming a fixed marriage age.'],
+          ['Jupiter', 'May support partnership themes in some charts, subject to lordship and context.'],
+          ['7th lord', 'Its dasha sequence and natal condition are more relevant than a blanket planet-based age rule.'],
+        ],
+        combinations: [
+          'Check whether timing indications are repeated across D1 and D9 and supported by the relevant dasha.',
+          'Distinguish postponement, personal choice, lack of opportunity and a relationship not yet desired.',
+          'Saturn’s influence is not a universal rule for marriage after a particular age.',
+          'Consider periods of the seventh lord, Venus, second lord or UL only as traditional timing windows.',
+          'Use transits as secondary context; they do not guarantee a proposal, wedding or meeting.',
+          'Avoid fear-based claims, deadlines or remedies sold as guaranteed ways to marry.',
+          'Respect the person’s priorities, readiness, consent and cultural circumstances.',
+          'Discuss timing as a range of possibilities, not a prediction or judgment.',
+        ],
+        interpretation: 'Traditional indicators may be read as emphasizing patience, maturity or later relationship focus. They cannot establish that marriage will be late or define what “late” means for someone.',
+      },
+      {
+        title: '7. Multiple Marriage',
+        note: 'Relationship history is personal and cannot be responsibly counted from a chart. The factors below are discussed by some astrologers as change or multiplicity themes; they do not prove multiple marriages, infidelity or instability.',
+        houses: [
+          ['7th', 'Repeated activation or change to partnership factors may be explored, but does not give a marriage count.'],
+          ['2nd', 'Family continuity and support are considered alongside partnership, not as a numeric indicator.'],
+          ['8th', 'Major transitions may include many life events and cannot be equated automatically with separation.'],
+          ['9th / 11th', 'New circumstances, networks or life directions may alter relationships over time.'],
+          ['12th', 'Distance or privacy themes have multiple meanings and do not establish another union.'],
+        ],
+        planets: [
+          ['Venus', 'Assess relationship significations in context; Venus does not determine fidelity or marriage count.'],
+          ['7th lord', 'Multiple associations may be interpreted as varied partnership themes, not a literal number.'],
+          ['Rahu / Ketu', 'Some lineages read node links as unconventional change; this is not evidence of instability.'],
+          ['Mercury', 'Dual-sign associations are sometimes discussed, but cannot be used alone to claim multiple marriages.'],
+        ],
+        combinations: [
+          'Do not derive a literal number of marriages from dual signs, repeated planets or one yoga.',
+          'Assess D1 and D9 carefully and note that divisional methods and birth-time accuracy vary.',
+          'UL, its lord and the second from UL may be considered in Jaimini methods as partnership indicators, not a counting formula.',
+          'Distinguish remarriage after bereavement, consensual relationship structures and legal marriage; these are not interchangeable.',
+          'A chart cannot prove infidelity, divorce, sexual behaviour or a partner’s intentions.',
+          'Consider personal history, law, culture, consent and the person’s own account before discussing relationship transitions.',
+          'Avoid stigmatizing labels such as “unfaithful” or “marriage failure” based on astrological factors.',
+          'Present any symbolic reading as uncertain and non-deterministic; individuals retain agency.',
+        ],
+        interpretation: 'At most, some traditions may describe changing or unconventional relationship circumstances. No chart can reliably predict multiple marriages or determine a person’s relationship history.',
+      },
+    ],
+    factorNotes: [
+      'The seventh house is the primary partnership house in many readings. Context may include the second (family life), fourth (shared home), eighth (shared vulnerability and change), fifth (affection) and twelfth (private life), without treating any one house as a verdict.',
+      'Assess the seventh lord’s placement, dignity, associations and aspects, then connect it with the second, fifth, eighth and relevant relationship significators. Lordship varies with the ascendant, so generic claims about a planet causing marriage are unreliable.',
+      'The sign on the seventh and signs occupied by its lord and Venus/Jupiter describe chart context, not a fixed spouse profile. Modality or element should not be used to stereotype a partner or prescribe a match.',
+      'Examine planets in the seventh and its lord, alongside Venus as a common relationship karaka and Jupiter in interpretive roles that vary by chart and tradition. Their functional lordship and condition matter more than simplistic benefic/malefic labels.',
+      'The nakshatras and padas of the seventh lord, Venus and Moon can refine the symbolic reading; their nakshatra lords may connect relationship themes to dasha periods. They cannot identify a destined person or override mutual choice.',
+      'Review aspects to the seventh house, seventh lord and Venus, specifying whether Parashari graha drishti or another system is used. A difficult aspect is not proof of separation; interpret it with dignity, benefic support and the whole chart.',
+      'Practitioners may examine combinations linking the seventh lord with kendras/trikonas, Venus, the second lord or Upapada. Verify the classical conditions and mitigating factors; labels such as “marriage yoga” or “dosha” are not certain outcomes.',
+      'Navamsha (D9) is a major relationship and dharma varga in many traditions, read alongside D1 rather than as a stand-alone spouse verdict. Matching systems differ; accurate birth data and clear limits are essential.',
+      'Upapada Lagna (UL) is used in Jaimini-oriented approaches to examine partnership and its manifestation; A7 and Arudha Lagna may add different perspectives. These are method-specific indicators and cannot reveal another person’s private intentions.',
+      'Assess dignity and strength of the seventh lord, Venus and relevant D9 placements, including avasthas and afflictions where used. Strength does not guarantee harmony; communication, safety and shared values remain real-world factors.',
+      'Dasha periods connected with the seventh, second, fifth, Venus or UL may bring partnership decisions into focus when natal promise supports it. A period cannot compel marriage or consent, and different systems yield different timing.',
+      'Transits to the seventh house/lord, Venus and relevant D9 factors may be considered with dasha, often from both ascendant and Moon. They are traditional timing cues, not reliable predictions of a wedding or breakup.',
+    ],
+  },
+  {
+    pageId: 'lifeHealth', title: 'Health',
+    intro: 'This section describes historical Jyotisha symbolism as cultural and astrological study only. Astrology cannot diagnose, predict or prevent disease, assess lifespan, or guide treatment. For health concerns, consult a licensed healthcare professional.',
+    factorNotes: [
+      'Traditional readings may consider the ascendant and first house for general constitution, and the sixth, eighth and twelfth for illness, vulnerability or recovery themes. These symbolic associations cannot identify or forecast a medical condition.',
+      'The ascendant lord and lords of the sixth, eighth and twelfth may be examined as chart factors, not as clinical indicators. Their placements do not establish cause, diagnosis, severity or outcome.',
+      'The signs on relevant houses and the signs occupied by their lords provide traditional context only. Avoid translating a sign into a body diagnosis or assuming that a sign placement makes a person ill.',
+      'Some traditions discuss the Sun and Moon in relation to vitality and other grahas through symbolic correspondences. Planetary combinations are not validated measures of health and must never replace examination or testing.',
+      'Nakshatra and pada may be included in a traditional chart description, but they cannot predict disease, mental-health conditions or lifespan. Do not use star-based labels to stigmatize or frighten someone.',
+      'Traditional drishti analysis may describe how houses and their lords connect symbolically. No aspect pattern can confirm a diagnosis or identify a future medical crisis.',
+      'Some texts name combinations concerning illness or recovery, but definitions and interpretations vary. They are not medical rules; no yoga can determine whether someone will become ill, recover or die.',
+      'D6 (Shashtamsha) and D30 (Trimshamsha) are used in some lineages for challenging themes, with substantial variation in practice. Divisional charts are especially sensitive to birth-time accuracy and cannot diagnose.',
+      'Arudha and special lagnas are not clinical tools. If a lineage uses them in health discussions, treat the result as symbolic and secondary, never as evidence about a person’s actual condition.',
+      'Traditional strength measures describe grahas within an astrological system, not biological health. A strong or weak planet does not mean a body part is medically strong or weak.',
+      'A dasha may be used by astrologers to discuss periods of heightened attention to wellbeing, but it cannot forecast disease or treatment outcomes. Do not start, stop or alter care based on a dasha.',
+      'Transits may be discussed as periods for routine, rest or reflection, never as a medical forecast. Seek urgent care for urgent symptoms and follow evidence-based advice regardless of gochar.',
+    ],
+  },
+  {
+    pageId: 'lifeEducation', title: 'Education',
+    intro: 'This guide applies Jyotisha factors to learning, formal study and educational choices as a reflective framework—not as a measure of intelligence, ability or a limit on achievement.',
+    factorNotes: [
+      'The fourth house is often considered for foundational education and learning environment, the fifth for study and comprehension, and the ninth for higher learning, teachers and guiding principles. The second (speech) and eleventh (goals and networks) may add context.',
+      'Study the lords of the fourth, fifth and ninth, their mutual links and placements, and the condition of Mercury and Jupiter where relevant. A house lord’s connection shows themes to investigate, not an inevitable degree or exam result.',
+      'Signs on the fourth, fifth and ninth houses and those occupied by their lords may suggest varied learning contexts in a symbolic reading. They cannot determine aptitude, intelligence, subject choice or academic potential.',
+      'Mercury is often considered for information processing and communication; Jupiter for teaching and knowledge; the Moon for receptivity and memory in some approaches. Assess each planet’s functional role and chart context rather than relying on keywords.',
+      'Nakshatra and pada of Mercury, Jupiter, the Moon and relevant house lords can add interpretive texture. Their lords may connect learning themes to periods, but cannot predict grades or a student’s capacity.',
+      'Aspects to the fourth, fifth and ninth houses/lords may be read as links between learning, discipline, mentors and opportunity. State the aspect system and avoid treating an affliction as proof of academic difficulty.',
+      'Combinations involving the fifth and ninth lords, Mercury or Jupiter are sometimes described as learning or knowledge yogas. Verify definitions and strength; they do not guarantee admission, scholarships or credentials.',
+      'The Chaturvimshamsha (D24) is consulted for education in some Jyotisha traditions. Read it with D1 and relevant dasha factors; birth-time precision and school access can matter far more in practice.',
+      'A4 or other Arudha padas may be used by some practitioners to discuss the visible circumstances of education, while Arudha Lagna concerns broader perception. Such indicators are secondary and not measures of merit.',
+      'Assess the strength and dignity of Mercury, Jupiter and relevant lords using the chosen system, including associations and avasthas. Strength does not equal intelligence, and a challenging chart does not set a ceiling on learning.',
+      'Periods of Mercury, Jupiter, or lords of the fourth, fifth and ninth may focus attention on study when supported by the natal chart. Dasha timing cannot guarantee examination outcomes or replace preparation.',
+      'Transits can be used to reflect on study routines, mentors or application periods alongside dasha. They do not determine admissions or exam results; consult educators and official requirements.',
+    ],
+  },
+  {
+    pageId: 'lifeFamily', title: 'Family',
+    intro: 'Family readings can bring together home, kinship, caregiving and shared resources. These interpretations are symbolic and must not be used to label relatives, excuse harm or replace direct communication and support.',
+    factorNotes: [
+      'The second house is often read for family of origin, speech and shared resources; the fourth for home and emotional foundations. The ninth and tenth may inform parental or elder themes, while the fifth and seventh can add children and partnership context.',
+      'Assess the second and fourth lords, plus relevant parental or family indicators as defined by the chosen lineage. Do not assign a relative’s character or fate from one lord; chart rules differ on parent significators.',
+      'Signs on the second and fourth, and the signs occupied by their lords, frame traditional interpretations of family life and home. They cannot establish whether a family will be loving, stable or safe.',
+      'The Moon, Sun and lords of the second and fourth may be considered for home and caregiving themes; other planets matter through actual placements and lordship. Avoid assuming that a graha represents one specific relative in every chart.',
+      'Nakshatra and pada of the Moon and relevant house lords may add family-pattern symbolism. They should not be used to blame inherited traits on a child or make deterministic claims about relatives.',
+      'Aspects to the second and fourth houses/lords can show chart connections among family, home, responsibilities and resources. A difficult aspect is not proof of conflict or estrangement.',
+      'Combinations linking the second/fourth lords with the fifth, seventh or ninth can be explored for family formation and support. Validate each yoga and its context; no combination guarantees children, harmony or inheritance.',
+      'D12 (Dwadashamsha) is often used for parents and ancestry; D4 may be consulted for home/property, and D7 for children in some traditions. Varga use varies and must be corroborated with D1.',
+      'Arudha padas such as A2 or A4 may describe visible or socially perceived aspects of family and home in specific systems. They do not reveal private family dynamics; UL can add partnership context, not a verdict.',
+      'Judge relevant lords and karakas by dignity and strength in the chosen method. Strength is not a guarantee of family support, and a weak indicator does not remove a person’s ability to build chosen family and support networks.',
+      'Periods of the second, fourth, fifth, seventh or ninth lords may bring family responsibilities or decisions into focus if supported by the chart. Dasha cannot establish an event or another person’s intentions.',
+      'Transits to family houses and their lords may be used as timing context alongside dasha. For actual conflict, caregiving or safety needs, respond to circumstances and seek appropriate professional support.',
+    ],
+  },
+  {
+    pageId: 'lifeLove', title: 'Love and Romance',
+    intro: 'Jyotisha can offer symbolic prompts for reflecting on affection, courtship and emotional needs. No astrological factor can establish another person’s feelings, consent or future choices.',
+    factorNotes: [
+      'The fifth house is commonly associated with romance, affection and pleasure; the seventh adds committed partnership, while the eleventh may relate to social circles and hopes. The second and twelfth can add family and private-life context.',
+      'Examine the fifth and seventh lords, their placements and links with Venus and the Moon, while noting their functional lordship. These factors describe a chart’s themes, not a guaranteed partner or relationship outcome.',
+      'Signs on the fifth and seventh and those occupied by their lords may suggest different styles of expressing affection in a traditional reading. They cannot define a person’s orientation, compatibility or capacity to love.',
+      'Venus is a common karaka for attraction and pleasure, while the Moon may inform emotional needs; assess both with the fifth/seventh lords and the whole chart. No planet can determine whether someone loves another person.',
+      'Nakshatra and pada of Venus, Moon and the fifth/seventh lords can refine symbolic interpretation; their nakshatra lords may be relevant to dasha. They are not a method for identifying a soulmate or predicting consent.',
+      'Review aspects to the fifth and seventh houses, their lords, Venus and Moon, specifying the drishti system. Supportive or challenging links are interpretive prompts, not proof of romance, rejection or betrayal.',
+      'Combinations among the fifth/seventh lords, Venus and relevant houses are sometimes interpreted for romance or transition to commitment. Check full formation and context; no yoga guarantees a relationship or marriage.',
+      'D9 (Navamsha) is widely used for partnership and dharma, while D1 remains foundational; D7 is used for children, not as a simple romance chart. Varga conclusions differ and must not erase lived experience.',
+      'A7 may be used in Jaimini approaches for partnership manifestation and Upapada for committed union; Arudha Lagna adds public perception. They cannot tell you another person’s private feelings or intentions.',
+      'Assess Venus, Moon and relevant lords by dignity and strength without moralizing desire or relationship status. A strong Venus is not a promise of romance; a difficult placement is not evidence that someone is unlovable.',
+      'Dasha periods connected with the fifth/seventh lords, Venus, Moon or relevant padas may make relationships a focus when natal factors agree. They cannot guarantee meeting, commitment or separation.',
+      'Transits to the fifth or seventh, Venus and Moon may be considered with dasha as traditional timing symbolism. They do not predict another person’s actions; let consent, communication and real circumstances lead.',
+    ],
+  },
+  {
+    pageId: 'lifeGainsIncome', title: 'Gains and Income',
+    intro: 'This guide explains traditional Jyotisha lenses for earnings, savings and gains. Astrology cannot guarantee financial outcomes or replace budgeting, due diligence or qualified financial advice.',
+    factorNotes: [
+      'The second house is commonly considered for accumulated resources, the eleventh for gains, the tenth for work and the sixth for service or employment. The fifth and ninth may enter some wealth-yoga analyses; distinguish income, savings and speculative risk.',
+      'Assess the second, eleventh, tenth and sixth lords, their connections and placements, and the lords of houses involved in a specific income source. A connection is not a guaranteed amount or stable cash flow.',
+      'Signs on wealth-related houses and signs occupied by their lords provide traditional context. They cannot quantify wealth, predict a salary or replace analysis of skills, markets and personal circumstances.',
+      'Jupiter, Mercury, Venus and Saturn may be relevant as significators in different financial contexts, alongside the actual house lords. Natural benefic status alone does not promise wealth; functional lordship and condition matter.',
+      'Nakshatra and pada of the second/eleventh lords and relevant planets may add dispositor and dasha context. They cannot identify a winning investment, windfall or exact income.',
+      'Review aspects to the second, tenth and eleventh houses/lords and the planets linking them, stating the drishti system. Supportive connections can be explored as resource themes, not guarantees of profit.',
+      'Dhana yogas commonly involve links among the second and eleventh lords and other wealth-related houses; Raja yogas can relate to status or opportunity. Verify definitions, cancellation, strength and activation rather than relying on a yoga name.',
+      'Hora (D2) is widely used for wealth and resources; D10 may add vocational context. Read vargas with D1 and the relevant dasha, noting that traditions differ and birth-time accuracy affects divisional charts.',
+      'Hora Lagna and Indu Lagna are used in some wealth assessment methods; A2 and A11 can describe the manifestation or visibility of resources in relevant traditions. These are supplementary, not financial forecasts.',
+      'Assess strength and dignity of the second/eleventh lords and relevant karakas using the selected method. A strong indicator may describe capacity or prominence, not guaranteed wealth, ethical conduct or low risk.',
+      'Periods of the second, eleventh, tenth or sixth lords and planets connected with them may activate earnings themes if supported in D1 and D2. Dasha cannot guarantee profits, employment or solvency.',
+      'Transits can be assessed relative to wealth houses, their lords and the running dasha, often including Jupiter and Saturn cycles. They do not forecast market performance; use financial evidence and professional advice for decisions.',
+    ],
+  },
+];
+function createLifeAspectTable({ headers, rows, label, wide = false }) {
+  const tableWrap = document.createElement('div');
+  tableWrap.className = 'life-aspect-table-wrap';
+  tableWrap.tabIndex = 0;
+  tableWrap.setAttribute('role', 'region');
+  tableWrap.setAttribute('aria-label', label);
+  const table = document.createElement('table');
+  table.className = `life-aspect-table${wide ? ' life-aspect-career-table' : ''}`;
+  const tableHead = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+  headers.forEach((text) => {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = text;
+    headerRow.append(cell);
+  });
+  tableHead.append(headerRow);
+  const tableBody = document.createElement('tbody');
+  rows.forEach((row) => {
+    const tableRow = document.createElement('tr');
+    row.forEach((value, cellIndex) => {
+      const isRowHeader = cellIndex === 0 && ['No.', 'House', 'Planet'].includes(headers[0]);
+      const cell = document.createElement(isRowHeader ? 'th' : 'td');
+      if (isRowHeader) cell.setAttribute('scope', 'row');
+      cell.textContent = value;
+      tableRow.append(cell);
+    });
+    tableBody.append(tableRow);
+  });
+  table.append(tableHead, tableBody);
+  tableWrap.append(table);
+  return tableWrap;
+}
+
+const lifeAspectPageIds = lifeAspectPages.map(({ pageId }) => pageId);
+const lifeAspectMain = document.querySelector('main');
+lifeAspectPages.forEach(({ pageId, title, intro, factorNotes, careerReferences, marriageOutcomes }) => {
+  if (!lifeAspectMain || document.getElementById(pageId)) return;
+  const page = document.createElement('section');
+  page.id = pageId;
+  page.className = 'main-section spirit-page life-aspect-page d-none';
+  page.setAttribute('aria-labelledby', `${pageId}Title`);
+  const shell = document.createElement('div');
+  shell.className = 'spirit-shell life-aspect-shell';
+  const breadcrumb = document.createElement('nav');
+  breadcrumb.className = 'spirit-breadcrumb';
+  breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+  const homeLink = document.createElement('a');
+  homeLink.href = '#home';
+  homeLink.textContent = 'Home';
+  const category = document.createElement('span');
+  category.textContent = 'Life Aspects';
+  const current = document.createElement('span');
+  current.textContent = title;
+  current.setAttribute('aria-current', 'page');
+  const separator = () => {
+    const item = document.createElement('span');
+    item.textContent = '›';
+    item.setAttribute('aria-hidden', 'true');
+    return item;
+  };
+  breadcrumb.append(homeLink, separator(), category, separator(), current);
+  const content = document.createElement('div');
+  content.className = 'life-aspect-content';
+  const eyebrow = document.createElement('p');
+  eyebrow.className = 'life-aspect-eyebrow';
+  eyebrow.textContent = 'Life Aspects';
+  const heading = document.createElement('h1');
+  heading.id = `${pageId}Title`;
+  heading.textContent = title;
+  const introText = document.createElement('p');
+  introText.className = 'life-aspect-intro';
+  introText.textContent = intro;
+  const subnav = document.createElement('nav');
+  subnav.className = 'life-aspect-subnav';
+  subnav.setAttribute('aria-label', 'Life Aspects');
+  lifeAspectPages.forEach((aspect) => {
+    const link = document.createElement('a');
+    link.href = `#${aspect.pageId}`;
+    link.textContent = aspect.title;
+    if (aspect.pageId === pageId) link.setAttribute('aria-current', 'page');
+    subnav.append(link);
+  });
+  content.append(eyebrow, heading, introText, subnav);
+  lifeAspectFactorGuides.forEach(({ title: factorTitle, detail }, index) => {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-panel life-aspect-factor';
+    article.id = `${pageId}Factor${index + 1}`;
+    const subheading = document.createElement('h2');
+    subheading.textContent = `${index + 1}. ${factorTitle}`;
+    article.append(subheading);
+    [detail, factorNotes[index]].forEach((text) => {
+      const paragraph = document.createElement('p');
+      paragraph.textContent = text;
+      article.append(paragraph);
+    });
+    content.append(article);
+  });
+  (careerReferences || []).forEach(({ heading: referenceTitle, note, headers, rows }, index) => {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-panel life-aspect-reference';
+    article.id = `${pageId}CareerReference${index + 1}`;
+    const subheading = document.createElement('h2');
+    subheading.textContent = referenceTitle;
+    const noteText = document.createElement('p');
+    noteText.className = 'life-aspect-reference-note';
+    noteText.textContent = note;
+    const tableWrap = createLifeAspectTable({
+      headers,
+      rows,
+      label: referenceTitle,
+      wide: headers.length > 2,
+    });
+    article.append(subheading, noteText, tableWrap);
+    content.append(article);
+  });
+  marriageOutcomes?.forEach(({ title: outcomeTitle, indicationHeader, note, houses, planets, combinations, interpretation }, index) => {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-panel life-aspect-marriage-outcome';
+    article.id = `${pageId}Outcome${index + 1}`;
+    const subheading = document.createElement('h2');
+    subheading.textContent = outcomeTitle;
+    const noteText = document.createElement('p');
+    noteText.className = 'life-aspect-reference-note';
+    noteText.textContent = note;
+    const tables = document.createElement('div');
+    tables.className = 'life-aspect-marriage-tables';
+    [
+      { title: 'A. House Combinations', rows: houses },
+      { title: 'B. Planetary Combinations', rows: planets },
+    ].forEach(({ title: tableTitle, rows }) => {
+      const tableSection = document.createElement('section');
+      tableSection.className = 'life-aspect-marriage-table-section';
+      const tableHeading = document.createElement('h3');
+      tableHeading.textContent = tableTitle;
+      tableSection.append(tableHeading, createLifeAspectTable({
+        headers: [tableTitle.includes('House') ? 'House' : 'Planet', indicationHeader || 'Possible interpretive themes'],
+        rows,
+        label: `${outcomeTitle}: ${tableTitle}`,
+      }));
+      tables.append(tableSection);
+    });
+    const combinationsHeading = document.createElement('h3');
+    combinationsHeading.textContent = 'C. Important Combinations';
+    const combinationList = document.createElement('ol');
+    combinationList.className = 'life-aspect-marriage-combinations';
+    combinations.forEach((text) => {
+      const item = document.createElement('li');
+      item.textContent = text;
+      combinationList.append(item);
+    });
+    const interpretationText = document.createElement('p');
+    interpretationText.className = 'life-aspect-interpretation';
+    const interpretationLabel = document.createElement('strong');
+    interpretationLabel.textContent = 'Interpretation: ';
+    interpretationText.append(interpretationLabel, document.createTextNode(interpretation));
+    article.append(subheading, noteText, tables, combinationsHeading, combinationList, interpretationText);
+    content.append(article);
+  });
+  shell.append(breadcrumb, content);
+  page.append(shell);
+  lifeAspectMain.append(page);
+});
+
+function createRudrakshaIllustration(mukhi) {
+  const namespace = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(namespace, 'svg');
+  const gradientId = `rudrakshaGradient${mukhi}`;
+  svg.setAttribute('viewBox', '0 0 140 140');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', `${mukhi}-mukhi Rudraksha bead illustration showing ${mukhi} natural ${mukhi === 1 ? 'groove' : 'grooves'}`);
+
+  const title = document.createElementNS(namespace, 'title');
+  title.textContent = `${mukhi}-mukhi Rudraksha bead`;
+  const definitions = document.createElementNS(namespace, 'defs');
+  const gradient = document.createElementNS(namespace, 'linearGradient');
+  gradient.id = gradientId;
+  gradient.setAttribute('x1', '0');
+  gradient.setAttribute('y1', '0');
+  gradient.setAttribute('x2', '1');
+  gradient.setAttribute('y2', '1');
+  [
+    ['0%', '#b87835'],
+    ['48%', '#78451f'],
+    ['100%', '#3f2819'],
+  ].forEach(([offset, color]) => {
+    const stop = document.createElementNS(namespace, 'stop');
+    stop.setAttribute('offset', offset);
+    stop.setAttribute('stop-color', color);
+    gradient.append(stop);
+  });
+  const silhouette = document.createElementNS(namespace, 'path');
+  silhouette.setAttribute('id', `rudrakshaShape${mukhi}`);
+  silhouette.setAttribute('d', 'M70 18 C92 18 115 38 119 62 C124 89 105 116 82 122 C56 129 28 111 22 86 C15 59 34 27 58 20 C62 19 66 18 70 18 Z');
+  const clip = document.createElementNS(namespace, 'clipPath');
+  clip.id = `rudrakshaClip${mukhi}`;
+  const clipShape = silhouette.cloneNode();
+  clipShape.removeAttribute('id');
+  clip.append(clipShape);
+  definitions.append(gradient, clip);
+
+  const bead = silhouette.cloneNode();
+  bead.setAttribute('fill', `url(#${gradientId})`);
+  bead.setAttribute('stroke', '#3b2517');
+  bead.setAttribute('stroke-width', '3');
+
+  const grooves = document.createElementNS(namespace, 'g');
+  grooves.setAttribute('clip-path', `url(#rudrakshaClip${mukhi})`);
+  const grooveCount = Math.max(1, mukhi);
+  for (let index = 0; index < grooveCount; index += 1) {
+    const x = grooveCount === 1 ? 70 : 36 + (index * 68) / (grooveCount - 1);
+    const groove = document.createElementNS(namespace, 'path');
+    groove.setAttribute('d', `M${x} 23 C${x - 9} 47 ${x - 10} 89 ${x} 119`);
+    groove.setAttribute('fill', 'none');
+    groove.setAttribute('stroke', '#321d12');
+    groove.setAttribute('stroke-opacity', '0.72');
+    groove.setAttribute('stroke-width', '2');
+    grooves.append(groove);
+  }
+
+  const cap = document.createElementNS(namespace, 'path');
+  cap.setAttribute('d', 'M59 20 Q70 9 81 20 M66 17 L66 11 M74 17 L74 11');
+  cap.setAttribute('fill', 'none');
+  cap.setAttribute('stroke', '#d2a15d');
+  cap.setAttribute('stroke-linecap', 'round');
+  cap.setAttribute('stroke-width', '3');
+
+  svg.append(title, definitions, bead, grooves, cap);
+  return svg;
+}
+
+const healingPages = [
+  {
+    pageId: 'healingMantra',
+    title: 'Mantra Healing',
+    intro: 'Mantra practice uses repeated sacred syllables, words, or verses as a devotional and contemplative discipline in several Indian traditions.',
+    sections: [
+      ['Traditional context', 'Practitioners may use japa (repetition), kirtan (devotional singing), or a prayer recitation to focus attention, express devotion, and establish a regular spiritual routine. Traditions differ in pronunciation, initiation, and practice.'],
+      ['A respectful practice', 'Choose a mantra from a tradition you understand, learn its pronunciation from a reliable teacher or source, and practice at a comfortable pace. Quiet repetition or listening is also an option.'],
+      ['Wellbeing and care', 'A mantra may be meaningful or calming for some people, but it is not a medical treatment and cannot guarantee healing. Continue prescribed care and seek a qualified clinician for health concerns.']
+    ]
+  },
+  {
+    pageId: 'healingYantra',
+    title: 'Yantra Healing',
+    intro: 'A yantra is a symbolic geometric design used in some Hindu and tantric traditions for worship, meditation, and focused contemplation.',
+    sections: [
+      ['Traditional context', 'Yantras may be associated with a deity, mantra, ritual setting, or philosophical idea. Their meaning and preparation vary across lineages; they are not simply interchangeable decorative objects.'],
+      ['A respectful practice', 'Learn the symbolism and customary use before displaying or meditating on a yantra. Use it as a devotional or reflective aid rather than as a promise of a particular outcome.'],
+      ['Wellbeing and care', 'Yantras have no established role as a substitute for medical or mental-health care. Be cautious of claims that a purchase or ritual will cure illness, remove a diagnosis, or guarantee safety or success.']
+    ],
+    yantraTypes: [
+      ['Śrīcakra / Śrīyantra', 'Classical Śrīvidyā tradition', 'Interlocking triangles, lotuses, and enclosures form a sacred diagram associated with Tripurasundarī and contemplative or ritual worship. Construction and interpretation follow lineage-specific rules.'],
+      ['Deity-specific yantras', 'Classical ritual traditions', 'Diagrams associated with a chosen deity, such as Gaṇeśa, Durgā, or Viṣṇu. They may be used within worship alongside prescribed mantra and ritual, not as generic devices with guaranteed effects.'],
+      ['Mantra and bīja yantras', 'Classical mantra-ritual traditions', 'Letters, seed syllables, or mantra elements may be arranged within a diagram. Their placement and use depend on the relevant text and teacher; some practices require initiation or instruction.'],
+      ['Ritual maṇḍala and enclosure yantras', 'Classical ritual and contemplative use', 'Geometric layouts, lotus petals, and boundary enclosures can map a sacred space or stages of visualization. Their design is context-specific rather than a universal template.'],
+      ['Navagraha yantras', 'Traditional planetary worship; widely adapted today', 'Planet-associated diagrams are used in some devotional and astrological practices. Prescriptions differ, and a yantra should not be treated as a guaranteed way to change planetary outcomes or health.'],
+      ['Vāstu yantras', 'Traditional spatial worship; contemporary household use', 'Yantras may be placed in a building or worship space according to particular customs. Modern advice varies; this should not replace sound building, fire, electrical, or accessibility practices.'],
+      ['Prosperity and protection yantras', 'Traditional motifs with many modern commercial adaptations', 'Names such as Lakṣmī or Kubera yantra are used for devotional intentions around abundance or security. Designs and claims vary; distinguish customary worship from sales promises or assured results.'],
+      ['Meditation and decorative yantras', 'Modern educational and contemplative use', 'Simplified geometric diagrams may be used as visual focal points, in art, or for quiet reflection. These uses need not claim ritual authority or therapeutic effects.']
+    ]
+  },
+  {
+    pageId: 'healingHoma',
+    title: 'Homa / Yajna Healing',
+    intro: 'Homa or yajna is a fire offering performed in a range of Hindu ritual traditions, with offerings, recitations, and procedures shaped by the occasion and lineage.',
+    sections: [
+      ['Traditional context', 'A homa may express devotion, gratitude, a rite of passage, or a communal intention. The ritual meaning is religious and cultural; specific ceremonies and materials should be guided by a knowledgeable officiant.'],
+      ['A respectful practice', 'Participate according to the host tradition and follow the officiant’s instructions. A non-fire prayer or community observance can be a suitable alternative where a flame is not appropriate.'],
+      ['Fire and health safety', 'Use a properly supervised, ventilated and legally permitted setting, keep children and flammable materials at a safe distance, and never leave a fire unattended. Smoke can aggravate asthma or other conditions; avoid exposure if sensitive. Rituals do not replace medical treatment.']
+    ]
+  },
+  {
+    pageId: 'healingCrystal',
+    title: 'Crystal Therapy',
+    intro: 'Crystals and stones appear in many cultural and spiritual practices. Some people use them as objects for reflection, intention-setting, or personal meaning.',
+    sections: [
+      ['Traditional context', 'Beliefs about stones differ widely. Contemporary crystal practices often assign symbolic qualities to particular minerals, but these associations are not established medical properties.'],
+      ['A mindful practice', 'If meaningful to you, choose a stone for its personal or cultural significance and use it as a reminder for a reflective pause. Check that the item is safely finished and keep small pieces away from children and pets.'],
+      ['Evidence and care', 'There is no reliable evidence that crystals diagnose or treat disease. Do not ingest stones, powders, or crystal-infused water; some minerals may be toxic or contaminate water. Keep medical appointments and follow evidence-based care.']
+    ],
+    crystalPracticeTypes: [
+      ['Gem description and appraisal (ratna-parīkṣā)', 'Classical Sanskrit literature, including gemological discussions associated with the Bṛhat Saṃhitā', 'Texts describe gems, qualities, origins, and auspicious or inauspicious interpretations. This is historical gem lore, not evidence that crystals treat illness.'],
+      ['Astrological gem wearing', 'Jyotiṣa traditions and later manuals', 'Some lineages recommend particular gems in relation to planets, often worn as jewelry. Recommendations differ; this is a spiritual or astrological practice and does not establish a medical effect.'],
+      ['Navaratna adornment', 'South Asian courtly, devotional, and astrological traditions', 'Nine-gem arrangements appear in ornaments and ritual objects with varied symbolic associations. Specific designs and meanings depend on tradition; they are not a universal healing prescription.'],
+      ['Mineral and gem preparations', 'Rasaśāstra and related alchemical-medical literature', 'Historical texts discuss processed minerals and gems in medicinal contexts. These preparations are not equivalent to wearing or meditating with crystals, and historical use does not prove safety or efficacy. Do not prepare or consume them without qualified medical oversight; some products may contain toxic metals or contaminants.'],
+      ['Meditation or contemplative object', 'Contemporary wellness writing and personal practice', 'A polished stone may be held or viewed as a tactile or visual reminder during breathing, prayer, or reflection. Any benefit is not a proven property of the mineral and should not be described as treatment.'],
+      ['Crystal grids and intentional placement', 'Modern crystal-healing manuals', 'Arranging stones in geometric patterns or around a space is a contemporary symbolic practice. It may serve as a focus for setting intentions, but claims of energy fields or guaranteed outcomes are not established medical facts.'],
+      ['Body placement and chakra correspondences', 'Modern adaptations drawing on varied subtle-body and wellness systems', 'Some contemporary guides assign stones to body locations or chakra colours. These correspondences are not a single standardized classical system and should not substitute for assessment or care.'],
+      ['Crystal water and elixirs', 'Modern commercial and wellness practice', 'Some sellers promote water exposed to crystals. Avoid placing minerals in drinking water or ingesting crystal preparations: minerals, coatings, and impurities may leach harmful substances. Use ordinary safe drinking water instead.']
+    ]
+  },
+  {
+    pageId: 'healingColour',
+    title: 'Colour Therapy',
+    intro: 'Colour-based practices use colour in surroundings, clothing, art, or meditation to support personal expression and reflection.',
+    sections: [
+      ['Traditional and modern context', 'Colour symbolism varies across cultures and individuals. Some contemporary approaches describe colours as therapeutic, but colour symbolism should not be confused with a proven medical treatment.'],
+      ['A gentle practice', 'You might use a preferred colour in art, décor, or a brief visualization as a creative or calming activity. Keep the practice comfortable and accessible, including for people with colour-vision differences or sensory sensitivities.'],
+      ['Health considerations', 'Colour exposure cannot diagnose or cure illness. Avoid intense lights or flashing effects, particularly if you have light sensitivity or a seizure disorder, and consult a clinician about persistent symptoms.']
+    ]
+  },
+  {
+    pageId: 'healingSound',
+    title: 'Sound Therapy',
+    intro: 'Sound-based practices include devotional singing, mantra, music, and the use of bells or singing bowls in spiritual or relaxation settings.',
+    sections: [
+      ['Traditional context', 'Sound and music can have devotional, communal, and contemplative roles. The meaning of a chant or instrument depends on its tradition and setting.'],
+      ['A comfortable practice', 'Choose a volume and duration that feel comfortable. A quiet recording, gentle singing, or listening to music can be used as a personal reflective practice without special equipment.'],
+      ['Hearing and wellbeing', 'Sound practices are not a replacement for medical care or a guaranteed treatment. Avoid loud or prolonged exposure, keep headphones at a safe volume, and stop if sound causes pain, dizziness, or distress.']
+    ]
+  },
+  {
+    pageId: 'healingRudraksha',
+    title: 'Rudraksha Therapy',
+    intro: 'Rudraksha beads are sacred objects used in several Hindu devotional practices, often as a mala for mantra recitation or prayer.',
+    sections: [
+      ['Traditional context', 'Rudraksha has devotional and cultural significance, and customs for wearing or using beads vary. In some traditions, the beads support counting repetitions or serve as a reminder of spiritual commitments.'],
+      ['Respectful use', 'Learn the customs of the tradition you are following and choose beads from a trustworthy source. They may be used for prayer or reflection according to your practice.'],
+      ['Health and purchasing claims', 'Rudraksha beads are not medical devices and are not proven to treat disease or alter health outcomes. Be wary of costly products or sellers promising guaranteed cures, protection, or results.']
+    ],
+    rudrakshaMukhiTypes: [
+      { mukhi: 1, name: 'Ek Mukhi', deity: 'Shiva; sometimes associated with the formless or singular principle', planet: 'Sun (Surya) in many modern correspondences', themes: 'Focus, inner clarity, renunciation, and spiritual contemplation.', context: 'Often described as exceptionally rare and associated with one-pointed awareness. Forms and identification claims vary; the rarity makes this bead especially vulnerable to counterfeiting and inflated sales claims.' },
+      { mukhi: 2, name: 'Dwi Mukhi', deity: 'Ardhanarishvara, the combined form of Shiva and Parvati', planet: 'Moon (Chandra)', themes: 'Harmony, relationship, balance, and integration of complementary qualities.', context: 'Its two divisions are commonly interpreted through union and duality. This is a symbolic devotional reading, not a way to predict partnership or resolve relationship difficulties.' },
+      { mukhi: 3, name: 'Tri Mukhi', deity: 'Agni, the fire deity', planet: 'Mars (Mangala) in many contemporary lists', themes: 'Transformation, initiative, courage, and learning from past experience.', context: 'The fire association is often used as a metaphor for renewal and purposeful action. Planetary rulership is not uniform across all lineages and should not be treated as a guaranteed Mars remedy.' },
+      { mukhi: 4, name: 'Chatur Mukhi', deity: 'Brahma, associated with creation and knowledge', planet: 'Mercury (Budha)', themes: 'Learning, speech, memory, creativity, and communication.', context: 'The four faces are commonly connected with knowledge and expression. It may be used as a devotional reminder to study or communicate thoughtfully; it does not ensure academic or professional success.' },
+      { mukhi: 5, name: 'Pancha Mukhi', deity: 'Kalagni Rudra, a form of Shiva', planet: 'Jupiter (Guru) in many popular planetary mappings', themes: 'Contemplation, discipline, wisdom, and devotional practice.', context: 'Five-mukhi beads are widely used in malas and are among the most commonly available forms. Some traditions connect this Mukhi with Jupiter, while others emphasize its deity and mantra associations without a single planetary ruler.' },
+      { mukhi: 6, name: 'Shat Mukhi', deity: 'Kartikeya (Skanda), associated with discipline and courage', planet: 'Venus (Shukra) in several contemporary correspondences', themes: 'Skill, composure, learning, responsibility, and purposeful effort.', context: 'The six divisions are traditionally linked with Kartikeya. Venus is a common modern astrological association, but mappings differ; use it as cultural symbolism rather than a prescription for planetary outcomes.' },
+      { mukhi: 7, name: 'Sapta Mukhi', deity: 'Mahalakshmi in many devotional traditions', planet: 'Saturn (Shani)', themes: 'Patience, steadiness, material responsibility, and perseverance.', context: 'Some traditions connect this bead with Lakshmi and Saturn, framing its symbolism around sustained effort and resources. It cannot guarantee prosperity, remove hardship, or alter a Saturn period.' },
+      { mukhi: 8, name: 'Ashta Mukhi', deity: 'Ganesha, remover of obstacles and guardian of beginnings', planet: 'Rahu in many popular mappings', themes: 'Discernment, adaptability, problem-solving, and fresh starts.', context: 'Ganesha is the best-known deity association; Rahu is commonly assigned in contemporary planetary tables. A bead is not a substitute for practical planning, professional advice, or safety measures.' },
+      { mukhi: 9, name: 'Nava Mukhi', deity: 'Durga or Navadurga in many traditions', planet: 'Ketu in several modern correspondences', themes: 'Courage, devotion, resolve, and inward exploration.', context: 'Nine forms of the Goddess provide a common devotional interpretation. Ketu is a frequently cited planetary link, though some sources emphasize the deity without a planet or use different correspondences.' },
+      { mukhi: 10, name: 'Dasha Mukhi', deity: 'Vishnu in many traditions', planet: 'Often described as relating to all nine grahas rather than one planet', themes: 'Protection symbolism, steadiness, and maintaining dharma amid change.', context: 'Some contemporary guides connect it with the Navagrahas collectively. Such claims are devotional symbolism, not evidence that a bead can prevent harm or neutralize every planetary influence.' },
+      { mukhi: 11, name: 'Ekadasha Mukhi', deity: 'Ekadasha Rudra; also associated with Hanuman in some traditions', planet: 'No single planetary ruler is consistently assigned; some modern sources give Jupiter or all grahas', themes: 'Courage, self-discipline, devotion, and purposeful action.', context: 'Associations vary substantially between devotional and commercial guides. Check which lineage or source a seller follows rather than assuming a universal planetary correspondence.' },
+      { mukhi: 12, name: 'Dwadasha Mukhi', deity: 'Surya, the Sun deity', planet: 'Sun (Surya)', themes: 'Vitality as a symbol, confidence, leadership, and responsibility.', context: 'This bead has one of the clearer Sun associations in contemporary Rudraksha lists. The symbolism may support reflection on responsible leadership; it is not a treatment for health concerns or a guarantee of status.' },
+      { mukhi: 13, name: 'Trayodasha Mukhi', deity: 'Indra or Kamadeva in different traditions', planet: 'Venus (Shukra) is a common modern correspondence', themes: 'Refinement, attraction, creativity, social ease, and aspiration.', context: 'Deity descriptions and planetary links differ across sources. Avoid claims that the bead guarantees romance, influence, or material success.' },
+      { mukhi: 14, name: 'Chaturdasha Mukhi', deity: 'Shiva, often called Mahashiva or the eye of Shiva', planet: 'Saturn (Shani) is a common modern association; other mappings occur', themes: 'Discernment, steadiness, insight, and deliberate choices.', context: 'Sometimes called Deva Mani in contemporary literature. The Saturn connection is not universal; compare reputable tradition-specific references and be cautious of claims that it guarantees protection or removes all obstacles.' }
+    ]
+  },
+  {
+    pageId: 'healingAroma',
+    title: 'Aroma Therapy',
+    intro: 'Aroma practices use scents from flowers, herbs, or essential oils in personal-care or relaxation settings. Smell preferences and sensitivities vary considerably.',
+    sections: [
+      ['Traditional and modern context', 'Fragrant materials have roles in worship, hospitality, and personal-care customs. Contemporary aromatherapy commonly uses essential oils, but evidence for health benefits varies by use and should not be overstated.'],
+      ['Safer use', 'Use products as labeled, provide ventilation, and avoid applying undiluted essential oils to skin or ingesting them. Stop if irritation, headache, nausea, coughing, or breathing difficulty occurs.'],
+      ['Extra precautions', 'Some scents can trigger asthma, allergies, or migraine. Ask a clinician before use during pregnancy or around infants; some oils are hazardous to pets. Aromas should not replace prescribed medicine or clinical advice.']
+    ],
+    essentialOilsByLagnaLord: [
+      ['Sun (Surya)', 'Leo', 'Frankincense', 'Rosemary, Orange', 'Confidence, authority, vitality, leadership'],
+      ['Moon (Chandra)', 'Cancer', 'Jasmine', 'Chamomile, Rose', 'Emotional balance, calmness, nurturing'],
+      ['Mars (Mangal)', 'Aries, Scorpio', 'Ginger', 'Black Pepper, Cinnamon', 'Courage, energy, determination, action'],
+      ['Mercury (Budha)', 'Gemini, Virgo', 'Basil', 'Peppermint, Lemongrass', 'Communication, intelligence, concentration'],
+      ['Jupiter (Guru)', 'Sagittarius, Pisces', 'Sandalwood', 'Frankincense, Myrrh', 'Wisdom, spirituality, knowledge, expansion'],
+      ['Venus (Shukra)', 'Taurus, Libra', 'Rose', 'Ylang-Ylang, Geranium', 'Love, beauty, attraction, harmony'],
+      ['Saturn (Shani)', 'Capricorn, Aquarius', 'Vetiver', 'Cedarwood, Patchouli', 'Grounding, discipline, stability, patience'],
+      ['Rahu', 'Not specified in this mapping', 'Clove', 'Eucalyptus, Juniper Berry', 'Transformation, unconventionality, intensity'],
+      ['Ketu', 'Not specified in this mapping', 'Myrrh', 'Frankincense, Cedarwood', 'Detachment, introspection, meditation, spirituality']
+    ],
+    essentialOilsByNakshatra: [
+      ['Ashwini', 'Ketu', 'Eucalyptus', 'Renewal'],
+      ['Bharani', 'Venus', 'Rose', 'Creation'],
+      ['Krittika', 'Sun', 'Rosemary', 'Purification'],
+      ['Rohini', 'Moon', 'Jasmine', 'Growth'],
+      ['Mrigashira', 'Mars', 'Peppermint', 'Exploration'],
+      ['Ardra', 'Rahu', 'Juniper Berry', 'Transformation'],
+      ['Punarvasu', 'Jupiter', 'Sandalwood', 'Restoration'],
+      ['Pushya', 'Saturn', 'Chamomile', 'Nurturing'],
+      ['Ashlesha', 'Mercury', 'Basil', 'Intuition'],
+      ['Magha', 'Ketu', 'Frankincense', 'Ancestry'],
+      ['Purva Phalguni', 'Venus', 'Ylang-Ylang', 'Pleasure'],
+      ['Uttara Phalguni', 'Sun', 'Orange', 'Partnership'],
+      ['Hasta', 'Moon', 'Lavender', 'Skill'],
+      ['Chitra', 'Mars', 'Geranium', 'Creativity'],
+      ['Swati', 'Rahu', 'Bergamot', 'Independence'],
+      ['Vishakha', 'Jupiter', 'Cinnamon Leaf', 'Ambition'],
+      ['Anuradha', 'Saturn', 'Patchouli', 'Devotion'],
+      ['Jyeshtha', 'Mercury', 'Clove', 'Authority'],
+      ['Mula', 'Ketu', 'Vetiver', 'Roots'],
+      ['Purva Ashadha', 'Venus', 'Neroli', 'Invigoration'],
+      ['Uttara Ashadha', 'Sun', 'Cedarwood', 'Victory'],
+      ['Shravana', 'Moon', 'Sandalwood', 'Listening'],
+      ['Dhanishta', 'Mars', 'Ginger', 'Rhythm'],
+      ['Shatabhisha', 'Rahu', 'Eucalyptus', 'Healing symbolism'],
+      ['Purva Bhadrapada', 'Jupiter', 'Myrrh', 'Spiritual intensity'],
+      ['Uttara Bhadrapada', 'Saturn', 'Vetiver', 'Depth'],
+      ['Revati', 'Mercury', 'Lavender', 'Compassion']
+    ]
+  },
+  {
+    pageId: 'healingGemstone',
+    title: 'Gemstone Therapy',
+    intro: 'Gemstones are used in many traditions as adornments and symbols. In Jyotisha, gemstone recommendations are part of particular astrological traditions and vary between practitioners.',
+    sections: [
+      ['Traditional context', 'Astrological gemstone practices often associate stones with planets, but interpretations and recommendations are not uniform. These are cultural or spiritual beliefs, not scientifically established medical interventions.'],
+      ['Informed choices', 'If you choose a gemstone for personal or devotional reasons, consider affordability, sourcing, authenticity, and safe wear. Avoid pressure to buy expensive stones or claims of guaranteed outcomes.'],
+      ['Health and care', 'Gemstones do not diagnose or treat disease. Do not delay medical care, stop medication, or make health decisions based on a gemstone recommendation. Seek advice from a qualified clinician for health concerns.']
+    ]
+  },
+  {
+    pageId: 'healingDana',
+    title: 'Dana (Charity)',
+    intro: 'Dana means giving or generosity and is valued in multiple Indian religious and philosophical traditions. Giving can support people and communities when done thoughtfully.',
+    sections: [
+      ['Traditional context', 'Dana may include food, learning resources, service, or financial support. Traditions often emphasize intention, humility, and giving in ways that genuinely benefit recipients.'],
+      ['Giving responsibly', 'Choose reputable organizations or community-led efforts, respect the wishes and dignity of recipients, and give within your means. Non-financial contributions and practical help can also be valuable.'],
+      ['Clear expectations', 'Charity can be an ethical or spiritual practice, but it should not be presented as a way to purchase a cure, avert a guaranteed misfortune, or replace professional health care. Beware of coercive fundraising.']
+    ]
+  },
+  {
+    pageId: 'healingVrata',
+    title: 'Vrata / Fasting',
+    intro: 'Vrata refers to a religious observance or vow; fasting is one form practiced in some traditions, with rules that differ by community and occasion.',
+    sections: [
+      ['Traditional context', 'A vrata may involve prayer, reflection, restraint, charity, or other observances; fasting is not required in every tradition or for every person. Customs and duration vary.'],
+      ['Safer observance', 'Consider non-food observances if fasting is unsuitable. Avoid extreme restriction and dehydration, and do not change medication schedules without advice from the prescribing clinician.'],
+      ['Who should seek advice', 'Fasting can be unsafe for children, during pregnancy or breastfeeding, and for people with diabetes, eating-disorder history, chronic illness, or medicines affected by food. Ask a clinician first; stop and seek help if you feel unwell.']
+    ]
+  },
+  {
+    pageId: 'healingTirtha',
+    title: 'Tirtha / Pilgrimage',
+    intro: 'Tirtha and pilgrimage refer to sacred journeys and visits to places of religious significance, often undertaken for devotion, learning, community, or reflection.',
+    sections: [
+      ['Traditional context', 'Pilgrimage customs differ by site and tradition and may include prayer, offerings, circumambulation, or communal participation. Respect local guidance, cultural protocols, and the needs of other visitors.'],
+      ['Planning a visit', 'Check accessibility, weather, travel requirements, crowd conditions, and available facilities. Plan rest, food, water, and needed medicines, and consider a virtual or local observance if travel is not suitable.'],
+      ['Health and safety', 'A pilgrimage can be meaningful but does not guarantee a health outcome. Avoid unsafe exertion, follow site safety guidance, and seek medical care when needed rather than delaying it for a journey or ritual.']
+    ],
+    pilgrimagePlaces: [
+      ['Kashi Vishwanath Temple', 'Varanasi, Uttar Pradesh', 'Shiva devotion, prayer, and contemplation on life and renewal'],
+      ['Triveni Sangam', 'Prayagraj, Uttar Pradesh', 'Ritual observance and reflection at the confluence of sacred rivers'],
+      ['Har Ki Pauri', 'Haridwar, Uttarakhand', 'Ganga worship, evening aarti, and devotional reflection'],
+      ['Rishikesh ghats and ashrams', 'Rishikesh, Uttarakhand', 'Meditation, yoga traditions, and time for quiet reflection'],
+      ['Badrinath Temple', 'Badrinath, Uttarakhand', 'Vishnu worship and Himalayan pilgrimage'],
+      ['Kedarnath Temple', 'Kedarnath, Uttarakhand', 'Shiva devotion and pilgrimage in a high-mountain setting'],
+      ['Gangotri Temple', 'Gangotri, Uttarakhand', 'Ganga devotion and reflection on the river’s sacred importance'],
+      ['Yamunotri Temple', 'Yamunotri, Uttarakhand', 'Yamuna worship and Himalayan pilgrimage'],
+      ['Vaishno Devi Shrine', 'Katra, Jammu and Kashmir', 'Shakti devotion, prayer, and a traditional pilgrimage walk'],
+      ['Amarnath Cave Shrine', 'Jammu and Kashmir', 'Seasonal Shiva pilgrimage and devotion'],
+      ['Jagannath Temple', 'Puri, Odisha', 'Krishna devotion, community worship, and the Jagannath tradition'],
+      ['Lingaraja Temple', 'Bhubaneswar, Odisha', 'Shiva worship and the living temple traditions of Odisha'],
+      ['Kamakhya Temple', 'Guwahati, Assam', 'Shakti worship and reflection on the Divine Feminine'],
+      ['Dwarkadhish Temple', 'Dwarka, Gujarat', 'Krishna devotion and pilgrimage to a traditional Char Dham site'],
+      ['Somnath Temple', 'Prabhas Patan, Gujarat', 'Shiva worship and reflection by the Arabian Sea'],
+      ['Sri Venkateswara Temple', 'Tirumala, Andhra Pradesh', 'Vishnu devotion, prayer, and acts of gratitude'],
+      ['Mallikarjuna Temple', 'Srisailam, Andhra Pradesh', 'Shiva and Shakti worship in a forested pilgrimage setting'],
+      ['Ramanathaswamy Temple', 'Rameswaram, Tamil Nadu', 'Rama and Shiva devotion, prayer, and sacred temple rituals'],
+      ['Meenakshi Amman Temple', 'Madurai, Tamil Nadu', 'Meenakshi and Sundareshwarar worship and devotional arts'],
+      ['Thillai Nataraja Temple', 'Chidambaram, Tamil Nadu', 'Nataraja worship and contemplation through sacred dance traditions'],
+      ['Guruvayur Temple', 'Guruvayur, Kerala', 'Krishna devotion, prayer, and community worship'],
+      ['Sabarimala Ayyappa Temple', 'Pathanamthitta, Kerala', 'Ayyappa devotion, pilgrimage discipline, and communal practice'],
+      ['Mahakaleshwar Jyotirlinga', 'Ujjain, Madhya Pradesh', 'Shiva worship and reflection on time and impermanence'],
+      ['Omkareshwar Temple', 'Omkareshwar, Madhya Pradesh', 'Shiva devotion and pilgrimage near the Narmada River'],
+      ['Trimbakeshwar Temple', 'Nashik, Maharashtra', 'Shiva worship and the sacred traditions of the Godavari region'],
+      ['Shirdi Sai Baba Temple', 'Shirdi, Maharashtra', 'Prayer, remembrance, and traditions of compassion and service'],
+      ['Brahma Temple and Pushkar Lake', 'Pushkar, Rajasthan', 'Brahma worship, reflection, and customary lakeside observances']
+    ]
+  },
+  {
+    pageId: 'healingSeva',
+    title: 'Seva (Service)',
+    intro: 'Seva is selfless or devotional service in several Indian traditions. It can take many forms, including community work, care, teaching, and practical assistance.',
+    sections: [
+      ['Traditional context', 'Seva may be offered at a temple, community organization, or in everyday life. Traditions commonly connect service with humility, responsibility, and care for others.'],
+      ['Serving well', 'Choose work that meets a real community need, respect recipients’ autonomy and privacy, and follow the organization’s safeguarding and training practices. Sustainable, consistent help can be more useful than uncoordinated offers.'],
+      ['Healthy boundaries', 'Service should be voluntary and safe. Do not take on work beyond your capacity, replace professional care with untrained intervention, or tolerate exploitation in the name of spirituality.']
+    ]
+  }
+];
+const healingPageIds = healingPages.map(({ pageId }) => pageId);
+const healingMain = document.querySelector('main');
+healingPages.forEach(({ pageId, title, intro, sections, yantraTypes, crystalPracticeTypes, rudrakshaMukhiTypes, essentialOilsByLagnaLord, essentialOilsByNakshatra, pilgrimagePlaces }) => {
+  if (!healingMain || document.getElementById(pageId)) return;
+  const page = document.createElement('section');
+  page.id = pageId;
+  page.className = 'main-section spirit-page life-aspect-page d-none';
+  page.setAttribute('aria-labelledby', `${pageId}Title`);
+  const shell = document.createElement('div');
+  shell.className = 'spirit-shell life-aspect-shell';
+  const breadcrumb = document.createElement('nav');
+  breadcrumb.className = 'spirit-breadcrumb';
+  breadcrumb.setAttribute('aria-label', 'Breadcrumb');
+  const homeLink = document.createElement('a');
+  homeLink.href = '#home';
+  homeLink.textContent = 'Home';
+  const category = document.createElement('span');
+  category.textContent = 'Healing';
+  const currentPage = document.createElement('span');
+  currentPage.setAttribute('aria-current', 'page');
+  currentPage.textContent = title;
+  const separator = () => {
+    const item = document.createElement('span');
+    item.textContent = '›';
+    item.setAttribute('aria-hidden', 'true');
+    return item;
+  };
+  breadcrumb.append(homeLink, separator(), category, separator(), currentPage);
+
+  const content = document.createElement('div');
+  content.className = 'spirit-content life-aspect-content';
+  const heading = document.createElement('h1');
+  heading.id = `${pageId}Title`;
+  heading.textContent = title;
+  const introduction = document.createElement('p');
+  introduction.className = 'life-aspect-intro';
+  introduction.textContent = intro;
+  const notice = document.createElement('p');
+  notice.className = 'life-aspect-intro';
+  const noticeLabel = document.createElement('strong');
+  noticeLabel.textContent = 'Important: ';
+  notice.append(noticeLabel, document.createTextNode('These pages describe spiritual and cultural practices for education and personal reflection. They are not medical advice, and these practices should not replace diagnosis, treatment, or guidance from a qualified health professional.'));
+  content.append(heading, introduction, notice);
+  sections.forEach(([sectionTitle, body]) => {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-factor';
+    const subheading = document.createElement('h2');
+    subheading.textContent = sectionTitle;
+    const paragraph = document.createElement('p');
+    paragraph.textContent = body;
+    article.append(subheading, paragraph);
+    content.append(article);
+  });
+  if (rudrakshaMukhiTypes) {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-factor rudraksha-guide';
+    const subheading = document.createElement('h2');
+    subheading.textContent = 'Mukhi Rudraksha and Planetary Associations';
+    const explanation = document.createElement('p');
+    explanation.className = 'rudraksha-guide-intro';
+    explanation.textContent = 'A Mukhi (face) is traditionally identified by the natural longitudinal clefts running over a Rudraksha bead. The descriptions below summarize commonly encountered devotional and contemporary astrological associations, not one universal classical taxonomy. Deity names, planetary rulers, and interpretations vary by text, region, and lineage; a Mukhi number alone does not determine a birth-chart result.';
+    const cards = document.createElement('div');
+    cards.className = 'rudraksha-mukhi-grid';
+    rudrakshaMukhiTypes.forEach(({ mukhi, name, deity, planet, themes, context }) => {
+      const card = document.createElement('section');
+      card.className = 'rudraksha-mukhi-card';
+      const figure = document.createElement('figure');
+      figure.className = 'rudraksha-mukhi-figure';
+      figure.append(createRudrakshaIllustration(mukhi));
+      const caption = document.createElement('figcaption');
+      caption.textContent = `${mukhi} natural grooves · illustrative`;
+      figure.append(caption);
+
+      const cardBody = document.createElement('div');
+      cardBody.className = 'rudraksha-mukhi-card-body';
+      const heading = document.createElement('h3');
+      heading.textContent = `${name} (${mukhi} Mukhi)`;
+      const detailList = document.createElement('dl');
+      [
+        ['Traditional deity association', deity],
+        ['Common planetary association', planet],
+        ['Symbolic themes', themes],
+      ].forEach(([label, value]) => {
+        const term = document.createElement('dt');
+        term.textContent = label;
+        const description = document.createElement('dd');
+        description.textContent = value;
+        detailList.append(term, description);
+      });
+      const note = document.createElement('p');
+      note.className = 'rudraksha-mukhi-context';
+      note.textContent = context;
+      cardBody.append(heading, detailList, note);
+      card.append(figure, cardBody);
+      cards.append(card);
+    });
+    article.append(subheading, explanation, cards);
+    content.append(article);
+  }
+  if (yantraTypes) {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-factor';
+    const subheading = document.createElement('h2');
+    subheading.textContent = 'Types of Yantra in Classical and Modern Practice';
+    const explanation = document.createElement('p');
+    explanation.textContent = 'There is no single, universal classification of yantras: forms and procedures vary across texts, schools, and lineages. The examples below distinguish classical ritual contexts from contemporary adaptations; a modern label does not necessarily describe one standardized design.';
+    const table = createLifeAspectTable({
+      headers: ['Type', 'Context', 'Description and use'],
+      rows: yantraTypes,
+      label: 'Types of yantra in classical and modern practice',
+      wide: true
+    });
+    article.append(subheading, explanation, table);
+    content.append(article);
+  }
+  if (crystalPracticeTypes) {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-factor';
+    const subheading = document.createElement('h2');
+    subheading.textContent = 'Crystal and Gem Practices in Classical and Modern Sources';
+    const explanation = document.createElement('p');
+    explanation.textContent = '“Crystal therapy” is a broad modern label, not one uniform classical category. Historical sources discuss gem qualities, astrological adornment, and—in separate medical-alchemical contexts—processed minerals. Contemporary crystal-healing methods should not be retroactively presented as instructions from classical texts, and none of these practices is established as a treatment for disease.';
+    const table = createLifeAspectTable({
+      headers: ['Practice', 'Source or context', 'Description and important distinction'],
+      rows: crystalPracticeTypes,
+      label: 'Crystal and gem practices in classical and modern sources',
+      wide: true
+    });
+    article.append(subheading, explanation, table);
+    content.append(article);
+  }
+  if (essentialOilsByLagnaLord) {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-factor';
+    const subheading = document.createElement('h2');
+    subheading.textContent = 'Essential oil as per lagna lord';
+    const explanation = document.createElement('p');
+    explanation.textContent = 'In Vedic astrology, essential oils may be associated with the Lagna (Ascendant) Lord through proposed symbolic correspondences with planetary characteristics, elemental associations, temperament, and fragrance traditions. These associations are cultural or spiritual suggestions, not established therapeutic effects.';
+    const table = createLifeAspectTable({
+      headers: ['Planetary Lord', 'Associated Lagna', 'Essential Oil', 'Alternatives', 'Symbolic Association'],
+      rows: essentialOilsByLagnaLord,
+      label: 'Proposed essential oil correspondences by Lagna lord',
+      wide: true
+    });
+    article.append(subheading, explanation, table);
+    content.append(article);
+  }
+  if (essentialOilsByNakshatra) {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-factor';
+    const subheading = document.createElement('h2');
+    subheading.textContent = 'Essential oils according to 27 Nakshatras';
+    const explanation = document.createElement('p');
+    explanation.textContent = 'The following oil and scent associations are proposed symbolic correspondences for cultural or spiritual reflection. They are not established therapeutic effects or medical recommendations.';
+    const table = createLifeAspectTable({
+      headers: ['Nakshatra', 'Lord', 'Proposed essential oil', 'Symbolic association'],
+      rows: essentialOilsByNakshatra,
+      label: 'Proposed essential oil correspondences for 27 Nakshatras',
+      wide: true
+    });
+    article.append(subheading, explanation, table);
+    content.append(article);
+  }
+  if (pilgrimagePlaces) {
+    const article = document.createElement('article');
+    article.className = 'life-aspect-factor';
+    const subheading = document.createElement('h2');
+    subheading.textContent = '27 Tirtha Places for Spiritual Reflection';
+    const explanation = document.createElement('p');
+    explanation.textContent = 'These sacred destinations may offer opportunities for prayer, reflection, community, and spiritual renewal. “Healing” here refers to a personal or devotional experience; no site can guarantee a health outcome or replace medical care. Customs and access arrangements vary, so check current local guidance before travelling.';
+    const table = createLifeAspectTable({
+      headers: ['No.', 'Tirtha', 'Location', 'Traditional devotional focus'],
+      rows: pilgrimagePlaces.map((place, index) => [String(index + 1), ...place]),
+      label: '27 sacred pilgrimage places and their traditional devotional focus',
+      wide: true
+    });
+    article.append(subheading, explanation, table);
+    content.append(article);
+  }
+  shell.append(breadcrumb, content);
+  page.append(shell);
+  healingMain.append(page);
+});
+
+const learnPageIds = ['zodiacGuide', 'nakshatraGuide', 'planetGuide', 'planetsInSigns', 'planetsInHouses', 'conjunctionOfPlanets', 'houseGuide', 'yogaExplorer', 'interactiveChart', 'bhimshottariCycle', 'humanLifeStages', 'gemsCrystals'];
 const astrologyPageIds = ['chart', 'marriageCompatibility', 'panchang'];
 const accountPageIds = ['myAccount'];
-const standalonePageIds = ['palmistry', 'numerology', 'festivals', 'vastu', 'spirituality'];
+const standalonePageIds = ['palmistry', 'numerology', 'festivals', 'vastu', 'spirituality', 'temples', ...spiritualityGuidePages.map(({ pageId }) => pageId), ...lifeAspectPageIds, ...healingPageIds];
+const spiritualityPageIds = ['spirituality', 'temples', 'festivals', ...spiritualityGuidePages.map(({ pageId }) => pageId)];
 const numerologyCalculatorForm = document.getElementById('numerologyCalculatorForm');
 const numerologyCalculatorView = document.getElementById('numerologyCalculatorView');
 const numerologyNameInput = document.getElementById('numerologyName');
@@ -1866,6 +3013,12 @@ const astrologyNavItem = astrologyMenuToggle?.parentElement;
 const learnMenuToggle = document.getElementById('learnMenuToggle');
 const learnDropdownMenu = learnMenuToggle?.nextElementSibling;
 const learnNavItem = learnMenuToggle?.parentElement;
+const lifeAspectsMenuToggle = document.getElementById('lifeAspectsMenuToggle');
+const lifeAspectsDropdownMenu = lifeAspectsMenuToggle?.nextElementSibling;
+const lifeAspectsNavItem = lifeAspectsMenuToggle?.parentElement;
+const healingMenuToggle = document.getElementById('healingMenuToggle');
+const healingDropdownMenu = healingMenuToggle?.nextElementSibling;
+const healingNavItem = healingMenuToggle?.parentElement;
 const navOverflowItem = document.getElementById('navOverflowItem');
 const navOverflowToggle = document.getElementById('navOverflowToggle');
 const navOverflowMenu = document.getElementById('navOverflowMenu');
@@ -1969,6 +3122,16 @@ function setLearnMenuOpen(isOpen) {
   learnDropdownMenu?.classList.toggle('show', isOpen);
 }
 
+function setLifeAspectsMenuOpen(isOpen) {
+  lifeAspectsMenuToggle?.setAttribute('aria-expanded', String(isOpen));
+  lifeAspectsDropdownMenu?.classList.toggle('show', isOpen);
+}
+
+function setHealingMenuOpen(isOpen) {
+  healingMenuToggle?.setAttribute('aria-expanded', String(isOpen));
+  healingDropdownMenu?.classList.toggle('show', isOpen);
+}
+
 function setAstrologyMenuOpen(isOpen) {
   astrologyMenuToggle?.setAttribute('aria-expanded', String(isOpen));
   astrologyDropdownMenu?.classList.toggle('show', isOpen);
@@ -2008,6 +3171,40 @@ learnDropdownMenu?.querySelectorAll('a').forEach((link) => {
   link.addEventListener('click', () => setLearnMenuOpen(false));
 });
 
+lifeAspectsMenuToggle?.addEventListener('click', (event) => {
+  if (event.detail > 0 && window.matchMedia('(hover: hover)').matches) {
+    setLifeAspectsMenuOpen(true);
+    return;
+  }
+  setLifeAspectsMenuOpen(lifeAspectsMenuToggle.getAttribute('aria-expanded') !== 'true');
+});
+lifeAspectsNavItem?.addEventListener('pointerenter', (event) => {
+  if (event.pointerType === 'mouse' || event.pointerType === 'pen') setLifeAspectsMenuOpen(true);
+});
+lifeAspectsNavItem?.addEventListener('pointerleave', (event) => {
+  if (event.pointerType === 'mouse' || event.pointerType === 'pen') setLifeAspectsMenuOpen(false);
+});
+lifeAspectsDropdownMenu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setLifeAspectsMenuOpen(false));
+});
+
+healingMenuToggle?.addEventListener('click', (event) => {
+  if (event.detail > 0 && window.matchMedia('(hover: hover)').matches) {
+    setHealingMenuOpen(true);
+    return;
+  }
+  setHealingMenuOpen(healingMenuToggle.getAttribute('aria-expanded') !== 'true');
+});
+healingNavItem?.addEventListener('pointerenter', (event) => {
+  if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHealingMenuOpen(true);
+});
+healingNavItem?.addEventListener('pointerleave', (event) => {
+  if (event.pointerType === 'mouse' || event.pointerType === 'pen') setHealingMenuOpen(false);
+});
+healingDropdownMenu?.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => setHealingMenuOpen(false));
+});
+
 const accountMenuToggle = document.getElementById('accountMenuToggle');
 const accountMenu = document.getElementById('accountMenu');
 function setAccountMenuOpen(isOpen) {
@@ -2031,6 +3228,12 @@ document.addEventListener('click', (event) => {
   if (learnMenuToggle?.parentElement && !learnMenuToggle.parentElement.contains(event.target)) {
     setLearnMenuOpen(false);
   }
+  if (lifeAspectsMenuToggle?.parentElement && !lifeAspectsMenuToggle.parentElement.contains(event.target)) {
+    setLifeAspectsMenuOpen(false);
+  }
+  if (healingMenuToggle?.parentElement && !healingMenuToggle.parentElement.contains(event.target)) {
+    setHealingMenuOpen(false);
+  }
   if (!document.getElementById('authNavItem')?.contains(event.target)) setAccountMenuOpen(false);
 });
 document.addEventListener('keydown', (event) => {
@@ -2042,13 +3245,21 @@ document.addEventListener('keydown', (event) => {
     setLearnMenuOpen(false);
     learnMenuToggle.focus();
   }
+  if (event.key === 'Escape' && lifeAspectsMenuToggle?.getAttribute('aria-expanded') === 'true') {
+    setLifeAspectsMenuOpen(false);
+    lifeAspectsMenuToggle.focus();
+  }
+  if (event.key === 'Escape' && healingMenuToggle?.getAttribute('aria-expanded') === 'true') {
+    setHealingMenuOpen(false);
+    healingMenuToggle.focus();
+  }
   if (event.key === 'Escape' && accountMenuToggle?.getAttribute('aria-expanded') === 'true') {
     setAccountMenuOpen(false);
     accountMenuToggle.focus();
   }
 });
 
-function showSection(id) {
+function showSection(id, updateHistory = true) {
   if (id !== 'yogaExplorer') stopBudhaAdityaNarration();
   if (accountPageIds.includes(id) && !getAuthToken()) id = 'login';
   document.body.classList.toggle('auth-page-active', id === 'login');
@@ -2083,17 +3294,41 @@ function showSection(id) {
       ? astrologyPageIds.includes(id)
       : link.id === 'learnMenuToggle'
       ? learnPageIds.includes(id)
+      : link.id === 'lifeAspectsMenuToggle'
+        ? lifeAspectPageIds.includes(id)
+      : link.id === 'healingMenuToggle'
+        ? healingPageIds.includes(id)
       : link.id === 'accountMenuToggle'
         ? accountPageIds.includes(id)
+        : link.getAttribute('href') === '#spirituality'
+          ? spiritualityPageIds.includes(id)
         : link.id === 'navOverflowToggle'
           ? isNavOverflowRouteActive(id)
         : link.getAttribute('href') === `#${id}`;
     link.classList.toggle('active', isActive);
   });
-  history.replaceState(null, '', `#${id}`);
+  if (updateHistory) {
+    // Only the festivals page owns query parameters; drop them elsewhere so Home is a clean URL.
+    const nextUrl = `${location.pathname}${id === 'festivals' ? location.search : ''}#${id}`;
+    if (`${location.pathname}${location.search}${location.hash}` !== nextUrl) {
+      history.pushState(null, '', nextUrl);
+    }
+  }
   // Each menu item swaps the whole page, so show it from the very top instead of aligning the section under the sticky header.
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
 }
+
+window.addEventListener('popstate', () => {
+  const path = window.location.pathname || '/';
+  const requestedHash = (location.hash || '#home').slice(1) || 'home';
+  const id = path === '/chart' || path.endsWith('/chart')
+    ? 'chart'
+    : document.getElementById(requestedHash) ? requestedHash : 'home';
+  showSection(id, false);
+  if (id === 'chart' && (path === '/chart' || path.endsWith('/chart'))) {
+    updateChartBreadcrumb('');
+  }
+});
 
 const siteSearchDialog = document.getElementById('siteSearchDialog');
 const siteSearchInput = document.getElementById('siteSearchInput');
@@ -3462,6 +4697,7 @@ if (panchangPlaceInput) {
 // Internal section links use the same one-section navigation behavior.
 document.querySelectorAll('a[href^="#"]').forEach(a => {
   a.addEventListener('click', (e) => {
+    if (e.defaultPrevented || a.hasAttribute('data-spirit-scroll')) return;
     e.preventDefault();
     const href = a.getAttribute('href') || '#home';
     const id = href.replace('#','') || 'home';
@@ -3564,7 +4800,7 @@ function updateChartBreadcrumb(name) {
 }
 
 function setChartOutputVisibility(isVisible) {
-  ['birthDetails', 'chartSummarySection', 'northChartSection', 'divisionalCharts', 'transitChartSection', 'planets', 'vimshottariDasha', 'houseInterpretation', 'planetaryAspects', 'ashtakavarga', 'navataraChakra'].forEach((id) => {
+  ['birthDetails', 'chartSummarySection', 'northChartSection', 'divisionalCharts', 'transitChartSection', 'planets', 'vimshottariDasha', 'houseInterpretation', 'planetaryAspects', 'ashtakavarga', 'navataraChakra', 'chartYogas'].forEach((id) => {
     const section = document.getElementById(id);
     if (section) {
       section.classList.toggle('d-none', !isVisible);
@@ -4003,10 +5239,12 @@ function restoreChartFromState() {
       renderPlanetsTable(state.chartData.planets);
       const ascendant = state.chartData.chartStructure?.ascendant || state.chartData.chart?.ascendant || null;
       renderPlanetaryAspects(state.chartData.planets, ascendant);
+      window.JyotishYogas?.render(state.chartData.planets, ascendant);
     }
     if (Array.isArray(state.chartData?.dashaPeriods)) {
       latestCurrentDasha = state.chartData.currentDasha || null;
       renderDashaTable(state.chartData.dashaPeriods, state.payload);
+      window.JyotishYogas?.setDasha(state.chartData.dashaPeriods, latestCurrentDasha);
     }
     if (state.chartData && state.chartData.houseRows) {
       renderHouseInterpretation(state.chartData.houseRows);
@@ -4147,10 +5385,16 @@ window.addEventListener('DOMContentLoaded', () => {
       ? astrologyPageIds.includes(hash)
       : link.id === 'learnMenuToggle'
       ? learnPageIds.includes(hash)
+      : link.id === 'lifeAspectsMenuToggle'
+        ? lifeAspectPageIds.includes(hash)
+      : link.id === 'healingMenuToggle'
+        ? healingPageIds.includes(hash)
       : link.id === 'accountMenuToggle'
         ? accountPageIds.includes(hash)
         : link.id === 'navOverflowToggle'
           ? isNavOverflowRouteActive(hash)
+        : href === '#spirituality'
+          ? spiritualityPageIds.includes(hash)
         : href === `#${hash}` || (path === '/chart' && href === '#chart');
     link.classList.toggle('active', isActive);
   });
@@ -6210,7 +7454,9 @@ if (chartForm) {
         const houseRows = buildHouseInterpretation(planetRows, ascendantSign);
         renderHouseInterpretation(houseRows);
         renderPlanetaryAspects(planetRows, ascendantSign);
+        window.JyotishYogas?.render(planetRows, ascendantSign);
         const dashaPeriods = await fetchAndRenderDasha(payload);
+        window.JyotishYogas?.setDasha(dashaPeriods, latestCurrentDasha);
         renderChartSummary(data.chart, data.panchang, data.ayanamsha, planetResult.yogi);
         renderBirthDetails(payload);
         setChartOutputVisibility(true);
@@ -6250,7 +7496,7 @@ if (chartForm) {
         }
         const generatedFromAsk = chartForm.dataset.askJyotishLab === 'true';
         delete chartForm.dataset.askJyotishLab;
-        if (!generatedFromAsk) history.pushState(null, '', '/jyotishlab.in/home');
+        if (!generatedFromAsk) history.pushState(null, '', `${location.pathname}#home`);
         chartResult.className = 'mt-4 alert alert-success';
         chartResult.textContent = 'Chart prepared successfully';
         chartResult.classList.remove('d-none');
