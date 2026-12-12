@@ -5378,6 +5378,20 @@ body.numerology-page-active .navbar .dropdown-item:focus-visible {
   width: 100%;
 }
 
+.numerology-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem max(5.2vw, calc((100vw - 1200px) / 2));
+  background: var(--num-paper);
+  border-bottom: 1px solid var(--num-line);
+  color: var(--num-muted);
+  font-size: 0.78rem;
+}
+.numerology-breadcrumb a { color: var(--num-gold); text-decoration: none; }
+.numerology-breadcrumb a:hover { text-decoration: underline; }
+.numerology-breadcrumb [aria-current="page"] { color: var(--num-ink); font-weight: 600; }
+
 #numerology .numerology-hero {
   position: relative;
   display: grid;
@@ -7430,16 +7444,19 @@ html.marriage-compatibility-page-active {
 }
 
 .compatibility-saved-chart select.form-select {
-  width: 118px;
+  flex: 1 1 auto;
+  width: 100%;
   min-width: 0;
-  height: 30px;
-  min-height: 30px;
-  padding: 0 1.15rem 0 0;
+  height: 40px;
+  min-height: 40px;
+  padding: 0 1.5rem 0 0;
   border: 0;
   background-color: transparent;
-  background-position: right 0.1rem center;
+  background-position: right 0.15rem center;
   color: #67491d;
-  font-size: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
   box-shadow: none;
 }
 
@@ -8506,6 +8523,47 @@ html.marriage-compatibility-page-active {
 @media (prefers-reduced-motion: reduce) {
   .consult-area, .consult-submit { transition: none; }
 }
+
+/* Shared breadcrumb typography and separator across every page */
+nav[aria-label="Breadcrumb"] {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem !important;
+  font-family: "Inter", sans-serif !important;
+  font-size: 0.8rem !important;
+  font-weight: 500 !important;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+nav[aria-label="Breadcrumb"] a { text-decoration: none; }
+nav[aria-label="Breadcrumb"] a:hover { text-decoration: underline; }
+nav[aria-label="Breadcrumb"] [aria-current="page"] { font-weight: 600; }
+nav[aria-label="Breadcrumb"] span[aria-hidden="true"] { font-size: 0; }
+nav[aria-label="Breadcrumb"] span[aria-hidden="true"]::before { content: "›"; font-size: 0.9rem; }
+
+/* Light-themed pages share one breadcrumb palette */
+nav[aria-label="Breadcrumb"] a,
+nav[aria-label="Breadcrumb"] a.chart-breadcrumb-link { color: #9a6715 !important; }
+nav[aria-label="Breadcrumb"] a:hover { color: #7a4f0e !important; }
+nav[aria-label="Breadcrumb"] .chart-breadcrumb-current:not(a),
+nav[aria-label="Breadcrumb"] a[aria-current="page"] { color: #493a29 !important; }
+nav[aria-label="Breadcrumb"] span[aria-hidden="true"] { color: #655748; }
+.numerology-breadcrumb, .vastu-breadcrumb, .festival-breadcrumb, .spirit-breadcrumb, .compatibility-breadcrumb, .consult-breadcrumb {
+  color: #655748;
+}
+.numerology-breadcrumb a, .vastu-breadcrumb a, .festival-breadcrumb a, .spirit-breadcrumb a, .compatibility-breadcrumb a, .consult-breadcrumb a {
+  color: #9a6715;
+}
+.numerology-breadcrumb [aria-current="page"], .vastu-breadcrumb [aria-current="page"], .festival-breadcrumb [aria-current="page"],
+.spirit-breadcrumb [aria-current="page"], .compatibility-breadcrumb [aria-current="page"], .consult-breadcrumb [aria-current="page"] {
+  color: #493a29;
+}
+.consult-breadcrumb { padding: 0.8rem 0 0; }
+
+/* Body copy uses the site sans font; serif is reserved for headings */
+.festival-hero-copy p, .festival-detail-subtitle { font-family: "Inter", sans-serif; }
 
 
 
