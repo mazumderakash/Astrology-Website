@@ -25,7 +25,6 @@ from zoneinfo import ZoneInfo
 import requests
 import pg8000.dbapi as pg8000
 from dotenv import load_dotenv
-from timezonefinder import TimezoneFinder
 from werkzeug.security import check_password_hash, generate_password_hash
 from yogi_calculations import calculate_yogi_points
 
@@ -67,7 +66,11 @@ _timezone_finder = None
 def get_timezone_finder():
     global _timezone_finder
     if _timezone_finder is None:
-        _timezone_finder = TimezoneFinder()
+        try:
+            from timezonefinder import TimezoneFinder
+            _timezone_finder = TimezoneFinder()
+        except (ImportError, OSError) as exc:
+            raise RuntimeError('Timezone lookup is unavailable because its timezone database could not be loaded.') from exc
     return _timezone_finder
 
 
@@ -632,7 +635,10 @@ def timezone_at_coordinates_api():
     if not (-90 <= latitude <= 90 and -180 <= longitude <= 180):
         return jsonify({'success': False, 'error': 'Latitude or longitude is outside the valid range.'}), 400
 
-    timezone_name = get_timezone_finder().timezone_at(lng=longitude, lat=latitude)
+    try:
+        timezone_name = get_timezone_finder().timezone_at(lng=longitude, lat=latitude)
+    except RuntimeError as exc:
+        return jsonify({'success': False, 'error': str(exc)}), 503
     if not timezone_name:
         return jsonify({'success': False, 'error': 'Could not resolve a timezone for that location.'}), 400
 
